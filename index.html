@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>foxraft: coming soon</title>
+<meta name="description" content="foxraft.com is coming soon.">
+<meta name="theme-color" content="#cfe0e6">
+<meta property="og:title" content="foxraft">
+<meta property="og:description" content="Coming soon to foxraft.com.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%8A%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --fog-top: #bfd6de;
+    --fog-mid: #e3edee;
+    --fog-low: #f1ede2;
+    --ink: #0f3b4c;
+    --ink-soft: #2f5d6e;
+    --fox: #e8672b;
+    --focus: #e8672b;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    background: linear-gradient(180deg, var(--fog-top) 0%, var(--fog-mid) 60%, var(--fog-low) 72%);
+    color: var(--ink);
+    font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, system-ui, sans-serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  #river {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding:
+      calc(env(safe-area-inset-top, 0px) + clamp(2.5rem, 12vh, 8rem))
+      clamp(1.5rem, 7vw, 7rem)
+      0;
+    pointer-events: none;
+  }
+
+  .mask {
+    overflow: hidden;
+    padding: 0.06em 0.04em 0.1em 0;
+    margin: 0 0 0 -0.04em;
+  }
+
+  h1 {
+    margin: 0;
+    font-weight: 800;
+    font-size: clamp(4.6rem, 19vw, 16rem);
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+    font-variation-settings: "wdth" 78, "opsz" 96;
+    color: var(--ink);
+    animation: rise 1.1s cubic-bezier(.2, .8, .1, 1) .15s both;
+  }
+
+  .status {
+    margin: clamp(0.75rem, 2vh, 1.5rem) 0 0;
+    font-size: clamp(1.15rem, 2.4vw, 1.75rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    max-width: 22ch;
+    color: var(--ink-soft);
+    animation: settle .9s ease .95s both;
+  }
+
+  .status strong {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  @keyframes rise {
+    from { transform: translateY(104%); }
+    to   { transform: translateY(0); }
+  }
+
+  @keyframes settle {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @media (max-width: 720px) {
+    main { align-items: flex-start; }
+  }
+
+  @media (max-height: 520px) {
+    main { padding-top: 1.25rem; }
+    h1 { font-size: clamp(3rem, 14vw, 7rem); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    h1, .status { animation: none; }
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="river" aria-hidden="true"></canvas>
+
+<main>
+  <div class="mask"><h1>foxraft</h1></div>
+  <p class="status"><strong>Coming soon</strong> to foxraft.com.</p>
+</main>
+
+<script>
+(() => {
+  const cv  = document.getElementById('river');
+  const ctx = cv.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let W, H, dpr, waterY, raftX, s;
+  const ripples = [];
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    cv.width  = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    waterY = H * 0.72;
+    raftX  = W > 720 ? W * 0.7 : W * 0.5;
+    s = Math.max(0.78, Math.min(1.5, W / 900));
+    if (reduce) draw(2.4);
+  }
+
+  /* ---- water layers ---- */
+  const layers = {
+    back:  { off: -18, a1: 5,  k1: 0.0060, s1: 0.50, p: 1.0, a2: 3, k2: 0.0130, s2: 0.70, rip: 0.0 },
+    mid:   { off:   0, a1: 9,  k1: 0.0050, s1: 0.80, p: 0.0, a2: 4, k2: 0.0110, s2: 1.10, rip: 1.0 },
+    front: { off:  20, a1: 8,  k1: 0.0042, s1: 0.60, p: 2.5, a2: 4, k2: 0.0095, s2: 0.90, rip: 0.6 }
+  };
+
+  function surface(x, t, L) {
+    let y = waterY + L.off * (H / 800 + 0.4) * 0.8
+          + L.a1 * Math.sin(x * L.k1 + t * L.s1 + L.p)
+          + L.a2 * Math.sin(x * L.k2 - t * L.s2);
+    if (L.rip) {
+      for (const r of ripples) {
+        const age = t - r.t;
+        if (age < 4.5 && age > 0) {
+          const d = Math.abs(x - r.x);
+          y += L.rip * r.amp * Math.sin(d * 0.045 - age * 7) * Math.exp(-age * 1.1) * Math.exp(-d * 0.003);
+        }
+      }
+    }
+    return y;
+  }
+
+  function fillWater(t, L, top, bottom, crest) {
+    const g = ctx.createLinearGradient(0, waterY - 40, 0, H);
+    g.addColorStop(0, top);
+    g.addColorStop(1, bottom);
+    ctx.beginPath();
+    ctx.moveTo(0, H);
+    for (let x = 0; x <= W + 8; x += 8) ctx.lineTo(x, surface(x, t, L));
+    ctx.lineTo(W, H);
+    ctx.closePath();
+    ctx.fillStyle = g;
+    ctx.fill();
+    if (crest) {
+      ctx.beginPath();
+      for (let x = 0; x <= W + 8; x += 8) {
+        const y = surface(x, t, L);
+        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = crest;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+  }
+
+  /* ---- sun ---- */
+  function drawSun() {
+    const r  = Math.min(W, H) * 0.17;
+    const cx = raftX + (W > 720 ? W * 0.05 : 0);
+    const cy = waterY - r * 0.55;
+    const halo = ctx.createRadialGradient(cx, cy, r * 0.8, cx, cy, r * 2.4);
+    halo.addColorStop(0, 'rgba(250,228,190,0.55)');
+    halo.addColorStop(1, 'rgba(250,228,190,0)');
+    ctx.fillStyle = halo;
+    ctx.fillRect(cx - r * 2.4, cy - r * 2.4, r * 4.8, r * 4.8);
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fillStyle = '#f8e3c0';
+    ctx.fill();
+  }
+
+  /* ---- fox + raft ---- */
+  const FOX = '#e8672b', FOX_DARK = '#b9461a', CREAM = '#fbf3e6', SOCK = '#2a1810';
+
+  function drawFox(t) {
+    /* tail */
+    ctx.save();
+    ctx.translate(-30, -22);
+    ctx.rotate(Math.sin(t * 1.6) * 0.07);
+    ctx.translate(30, 22);
+    const tail = new Path2D();
+    tail.moveTo(-24, -6);
+    tail.bezierCurveTo(-70, 2, -104, -18, -98, -56);
+    tail.bezierCurveTo(-80, -38, -58, -36, -32, -42);
+    tail.closePath();
+    ctx.fillStyle = FOX;
+    ctx.fill(tail);
+    ctx.save();
+    ctx.clip(tail);
+    ctx.beginPath();
+    ctx.arc(-100, -54, 17, 0, Math.PI * 2);
+    ctx.fillStyle = CREAM;
+    ctx.fill();
+    ctx.restore();
+    ctx.restore();
+
+    /* back leg + paw */
+    ctx.fillStyle = FOX_DARK;
+    ctx.beginPath();
+    ctx.roundRect(-34, -14, 18, 14, 4);
+    ctx.fill();
+    ctx.fillStyle = SOCK;
+    ctx.beginPath();
+    ctx.roundRect(-34, -6, 18, 6, 3);
+    ctx.fill();
+
+    /* body */
+    const body = new Path2D();
+    body.moveTo(-34, 0);
+    body.bezierCurveTo(-42, -30, -24, -58, 6, -64);
+    body.bezierCurveTo(22, -66, 32, -50, 30, -30);
+    body.lineTo(30, 0);
+    body.closePath();
+    ctx.fillStyle = FOX;
+    ctx.fill(body);
+
+    /* chest */
+    ctx.save();
+    ctx.clip(body);
+    ctx.beginPath();
+    ctx.moveTo(32, 2);
+    ctx.lineTo(32, -40);
+    ctx.bezierCurveTo(26, -56, 16, -60, 10, -54);
+    ctx.bezierCurveTo(8, -32, 10, -14, 16, 2);
+    ctx.closePath();
+    ctx.fillStyle = CREAM;
+    ctx.fill();
+    ctx.restore();
+
+    /* front paws */
+    ctx.fillStyle = SOCK;
+    ctx.beginPath();
+    ctx.roundRect(12, -9, 18, 9, 4);
+    ctx.fill();
+
+    /* head (gentle nod) */
+    ctx.save();
+    ctx.translate(18, -62);
+    ctx.rotate(Math.sin(t * 0.9) * 0.03);
+    ctx.translate(-18, 62);
+
+    ctx.beginPath();
+    ctx.moveTo(2, -66);
+    ctx.lineTo(0, -104);
+    ctx.lineTo(19, -88);
+    ctx.lineTo(31, -106);
+    ctx.lineTo(37, -84);
+    ctx.lineTo(68, -70);
+    ctx.lineTo(38, -57);
+    ctx.lineTo(16, -56);
+    ctx.closePath();
+    ctx.fillStyle = FOX;
+    ctx.fill();
+
+    /* inner ears */
+    ctx.fillStyle = SOCK;
+    ctx.beginPath();
+    ctx.moveTo(5, -76); ctx.lineTo(4, -95); ctx.lineTo(14, -85); ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(30, -85); ctx.lineTo(31, -99); ctx.lineTo(35, -83); ctx.closePath();
+    ctx.fill();
+
+    /* cheek */
+    ctx.fillStyle = CREAM;
+    ctx.beginPath();
+    ctx.moveTo(17, -56);
+    ctx.lineTo(40, -68);
+    ctx.lineTo(68, -70);
+    ctx.lineTo(38, -57);
+    ctx.closePath();
+    ctx.fill();
+
+    /* eye */
+    ctx.fillStyle = SOCK;
+    ctx.beginPath();
+    ctx.moveTo(34, -76);
+    ctx.quadraticCurveTo(40, -80, 46, -75);
+    ctx.quadraticCurveTo(40, -72, 34, -76);
+    ctx.fill();
+
+    /* nose */
+    ctx.beginPath();
+    ctx.arc(67, -70, 3.6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawRaft(t) {
+    const x = raftX;
+    const slope = (surface(x + 50 * s, t, layers.mid) - surface(x - 50 * s, t, layers.mid)) / (100 * s);
+    const ang = Math.atan(slope) * 0.9 + Math.sin(t * 0.9) * 0.012;
+    const y = surface(x, t, layers.mid) - 8 * s + Math.sin(t * 1.3) * 1.2;
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(ang);
+    ctx.scale(s, s);
+
+    /* logs */
+    ctx.fillStyle = '#7b4f2c';
+    ctx.beginPath(); ctx.roundRect(-122, 12, 244, 18, 9); ctx.fill();
+    ctx.fillStyle = '#93623a';
+    ctx.beginPath(); ctx.roundRect(-122, 12, 244, 8, 4); ctx.fill();
+
+    /* deck */
+    ctx.fillStyle = '#c99a62';
+    ctx.beginPath(); ctx.roundRect(-130, 0, 260, 14, 5); ctx.fill();
+    ctx.fillStyle = 'rgba(70,40,16,.28)';
+    for (const px of [-65, 0, 65]) ctx.fillRect(px - 0.75, 1, 1.5, 12);
+
+    /* rope lashings */
+    ctx.fillStyle = '#efe0bd';
+    for (const px of [-90, 90]) {
+      ctx.fillRect(px - 4, 0, 8, 28);
+      ctx.fillStyle = 'rgba(120,90,40,.35)';
+      ctx.fillRect(px - 4, 6, 8, 1.5);
+      ctx.fillRect(px - 4, 16, 8, 1.5);
+      ctx.fillStyle = '#efe0bd';
+    }
+
+    ctx.save();
+    ctx.translate(10, 0);
+    drawFox(t);
+    ctx.restore();
+
+    ctx.restore();
+  }
+
+  /* ---- frame ---- */
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    drawSun();
+    fillWater(t, layers.back,  '#8fbac6', '#5f9aae', 'rgba(255,255,255,.35)');
+    fillWater(t, layers.mid,   '#4a8ea3', '#1f6179', 'rgba(255,255,255,.4)');
+    drawRaft(t);
+    fillWater(t, layers.front, '#15566e', '#0b2f3f', 'rgba(255,255,255,.28)');
+  }
+
+  /* ---- interaction: ripples ---- */
+  let lastX = -999, lastT = 0;
+  function now() { return performance.now() / 1000; }
+
+  function addRipple(x, amp) {
+    ripples.push({ x, t: now() - t0, amp });
+    if (ripples.length > 8) ripples.shift();
+  }
+
+  window.addEventListener('pointermove', e => {
+    if (reduce) return;
+    if (e.clientY < waterY - 30) return;
+    const t = now();
+    if (Math.abs(e.clientX - lastX) > 70 && t - lastT > 0.12) {
+      addRipple(e.clientX, 6);
+      lastX = e.clientX; lastT = t;
+    }
+  }, { passive: true });
+
+  window.addEventListener('pointerdown', e => {
+    if (reduce) return;
+    addRipple(e.clientX, 16);
+  }, { passive: true });
+
+  /* ---- run ---- */
+  const t0 = now();
+  let raf = null;
+  function loop() {
+    draw(now() - t0);
+    raf = requestAnimationFrame(loop);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+
+  if (!reduce) {
+    loop();
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { cancelAnimationFrame(raf); raf = null; }
+      else if (!raf) loop();
+    });
+  }
+})();
+</script>
+</body>
+</html>
