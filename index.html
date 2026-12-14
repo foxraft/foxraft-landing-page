@@ -22,8 +22,6 @@
     --fog-low: #f1ede2;
     --ink: #0f3b4c;
     --ink-soft: #2f5d6e;
-    --fox: #e8672b;
-    --focus: #e8672b;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -31,6 +29,7 @@
   html, body {
     height: 100%;
     margin: 0;
+    overscroll-behavior: none;
   }
 
   body {
@@ -38,15 +37,30 @@
     color: var(--ink);
     font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, system-ui, sans-serif;
     overflow: hidden;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
+  /* Static scenery: sky, sun, hills, mist. Drawn once, moved by the GPU only. */
+  #bg {
+    position: fixed;
+    left: -4%;
+    top: -2%;
+    width: 108%;
+    height: 104%;
+    display: block;
+    will-change: transform;
+  }
+
+  /* Live water, raft and fox. Only the lower part of the screen. */
   #river {
     position: fixed;
-    inset: 0;
+    left: 0;
     width: 100%;
-    height: 100%;
     display: block;
   }
 
@@ -97,19 +111,30 @@
     color: var(--ink);
   }
 
-  @keyframes rise {
-    from { transform: translateY(104%); }
-    to   { transform: translateY(0); }
+  .hint {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 1.6rem);
+    z-index: 1;
+    margin: 0;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: #d6eaef;
+    opacity: 0;
+    pointer-events: none;
+    animation: settle 1s ease 2.8s forwards;
   }
 
-  @keyframes settle {
-    from { opacity: 0; }
-    to   { opacity: 1; }
+  .touched .hint {
+    animation: leave .5s ease forwards;
   }
 
-  @media (max-width: 720px) {
-    main { align-items: flex-start; }
-  }
+  @keyframes rise   { from { transform: translateY(104%); } to { transform: translateY(0); } }
+  @keyframes settle { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes leave  { to { opacity: 0; } }
 
   @media (max-height: 520px) {
     main { padding-top: 1.25rem; }
@@ -118,16 +143,13 @@
 
   @media (prefers-reduced-motion: reduce) {
     h1, .status { animation: none; }
-  }
-
-  a:focus-visible, button:focus-visible {
-    outline: 3px solid var(--focus);
-    outline-offset: 4px;
+    .hint { display: none; }
   }
 </style>
 </head>
 <body>
 
+<canvas id="bg" aria-hidden="true"></canvas>
 <canvas id="river" aria-hidden="true"></canvas>
 
 <main>
@@ -135,299 +157,501 @@
   <p class="status"><strong>Coming soon</strong> to foxraft.com.</p>
 </main>
 
+<p class="hint" aria-hidden="true">Touch the water.</p>
+
 <script>
 (() => {
-  const cv  = document.getElementById('river');
-  const ctx = cv.getContext('2d');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  'use strict';
 
-  let W, H, dpr, waterY, raftX, s;
-  const ripples = [];
-
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth;
-    H = window.innerHeight;
-    cv.width  = Math.round(W * dpr);
-    cv.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    waterY = H * 0.72;
-    raftX  = W > 720 ? W * 0.7 : W * 0.5;
-    s = Math.max(0.78, Math.min(1.5, W / 900));
-    if (reduce) draw(2.4);
+  /* roundRect fallback for older Safari */
+  if (!CanvasRenderingContext2D.prototype.roundRect) {
+    CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+      r = Math.min(r, w / 2, h / 2);
+      this.moveTo(x + r, y);
+      this.arcTo(x + w, y, x + w, y + h, r);
+      this.arcTo(x + w, y + h, x, y + h, r);
+      this.arcTo(x, y + h, x, y, r);
+      this.arcTo(x, y, x + w, y, r);
+      this.closePath();
+    };
   }
 
-  /* ---- water layers ---- */
-  const layers = {
-    back:  { off: -18, a1: 5,  k1: 0.0060, s1: 0.50, p: 1.0, a2: 3, k2: 0.0130, s2: 0.70, rip: 0.0 },
-    mid:   { off:   0, a1: 9,  k1: 0.0050, s1: 0.80, p: 0.0, a2: 4, k2: 0.0110, s2: 1.10, rip: 1.0 },
-    front: { off:  20, a1: 8,  k1: 0.0042, s1: 0.60, p: 2.5, a2: 4, k2: 0.0095, s2: 0.90, rip: 0.6 }
-  };
+  const cv  = document.getElementById('river');
+  const ctx = cv.getContext('2d');
+  const bg  = document.getElementById('bg');
+  const bctx = bg.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function surface(x, t, L) {
-    let y = waterY + L.off * (H / 800 + 0.4) * 0.8
-          + L.a1 * Math.sin(x * L.k1 + t * L.s1 + L.p)
-          + L.a2 * Math.sin(x * L.k2 - t * L.s2);
-    if (L.rip) {
-      for (const r of ripples) {
-        const age = t - r.t;
-        if (age < 4.5 && age > 0) {
-          const d = Math.abs(x - r.x);
-          y += L.rip * r.amp * Math.sin(d * 0.045 - age * 7) * Math.exp(-age * 1.1) * Math.exp(-d * 0.003);
-        }
+  const STEP = 10;                       // px between wave samples
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  let W, H, dpr, waterY, raftX, s, cvTop, cvH;
+  let dprCap = Math.min(window.devicePixelRatio || 1, 2);
+  let t = 0;
+
+  /* ---------- water layers ---------- */
+  const L = {
+    back:  { off: -18, a1: 5,  k1: 0.0060, s1: 0.50, p: 1.0, a2: 3, k2: 0.0130, s2: 0.70, rip: 0.0,
+             top: '#8fbac6', bot: '#5f9aae', crest: 'rgba(255,255,255,.35)' },
+    mid:   { off:   0, a1: 9,  k1: 0.0050, s1: 0.80, p: 0.0, a2: 4, k2: 0.0110, s2: 1.10, rip: 1.0,
+             top: '#4a8ea3', bot: '#1f6179', crest: 'rgba(255,255,255,.4)' },
+    front: { off:  20, a1: 8,  k1: 0.0042, s1: 0.60, p: 2.5, a2: 4, k2: 0.0095, s2: 0.90, rip: 0.6,
+             top: '#15566e', bot: '#0b2f3f', crest: 'rgba(255,255,255,.28)' }
+  };
+  const layerList = [L.back, L.mid, L.front];
+
+  /* ---------- ripples (parallel arrays, rebuilt per frame) ---------- */
+  const ripples = [];
+  let nr = 0;
+  const rx = [], rk = [], rph = [];
+
+  function addRipple(x, amp) {
+    ripples.push({ x, t, amp });
+    if (ripples.length > 10) ripples.shift();
+  }
+
+  function prepRipples() {
+    nr = 0;
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const age = t - ripples[i].t;
+      if (age > 4.5) { ripples.splice(i, 1); continue; }
+    }
+    for (const r of ripples) {
+      const age = t - r.t;
+      rx[nr]  = r.x;
+      rk[nr]  = r.amp * Math.exp(-age * 1.1);
+      rph[nr] = age * 7;
+      nr++;
+    }
+  }
+
+  function ySurface(x, l) {
+    let y = l.base
+          + l.a1 * Math.sin(x * l.k1 + t * l.s1 + l.p)
+          + l.a2 * Math.sin(x * l.k2 - t * l.s2);
+    if (l.rip && nr) {
+      for (let i = 0; i < nr; i++) {
+        const d = Math.abs(x - rx[i]);
+        y += l.rip * rk[i] * Math.sin(d * 0.045 - rph[i]) / (1 + d * 0.004);
       }
     }
     return y;
   }
 
-  function fillWater(t, L, top, bottom, crest) {
-    const g = ctx.createLinearGradient(0, waterY - 40, 0, H);
-    g.addColorStop(0, top);
-    g.addColorStop(1, bottom);
-    ctx.beginPath();
-    ctx.moveTo(0, H);
-    for (let x = 0; x <= W + 8; x += 8) ctx.lineTo(x, surface(x, t, L));
-    ctx.lineTo(W, H);
-    ctx.closePath();
-    ctx.fillStyle = g;
-    ctx.fill();
-    if (crest) {
-      ctx.beginPath();
-      for (let x = 0; x <= W + 8; x += 8) {
-        const y = surface(x, t, L);
-        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = crest;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-    }
+  /* ---------- colours ---------- */
+  const FOX = '#e8672b', FOX_DARK = '#b9461a', CREAM = '#fbf3e6', SOCK = '#2a1810';
+
+  /* ---------- pre-rendered sprites (raft, tail, fox body) ---------- */
+  let spr = {};
+
+  function makeSprite(w, h, ox, oy, fn) {
+    const c = document.createElement('canvas');
+    c.width  = Math.ceil(w * s * dpr);
+    c.height = Math.ceil(h * s * dpr);
+    const g = c.getContext('2d');
+    g.scale(s * dpr, s * dpr);
+    g.translate(ox, oy);
+    fn(g);
+    return { c, w, h, ox, oy };
   }
 
-  /* ---- sun ---- */
-  function drawSun() {
+  function buildSprites() {
+    spr.raft = makeSprite(264, 34, 132, 2, g => {
+      g.fillStyle = '#7b4f2c';
+      g.beginPath(); g.roundRect(-122, 12, 244, 18, 9); g.fill();
+      g.fillStyle = '#93623a';
+      g.beginPath(); g.roundRect(-122, 12, 244, 8, 4); g.fill();
+      g.fillStyle = '#c99a62';
+      g.beginPath(); g.roundRect(-130, 0, 260, 14, 5); g.fill();
+      g.fillStyle = 'rgba(70,40,16,.28)';
+      for (const px of [-65, 0, 65]) g.fillRect(px - 0.75, 1, 1.5, 12);
+      for (const px of [-90, 90]) {
+        g.fillStyle = '#efe0bd';
+        g.fillRect(px - 4, 0, 8, 28);
+        g.fillStyle = 'rgba(120,90,40,.35)';
+        g.fillRect(px - 4, 6, 8, 1.5);
+        g.fillRect(px - 4, 16, 8, 1.5);
+      }
+    });
+
+    spr.tail = makeSprite(102, 78, 122, 78, g => {
+      const tail = new Path2D();
+      tail.moveTo(-24, -6);
+      tail.bezierCurveTo(-70, 2, -104, -18, -98, -56);
+      tail.bezierCurveTo(-80, -38, -58, -36, -32, -42);
+      tail.closePath();
+      g.fillStyle = FOX;
+      g.fill(tail);
+      g.save();
+      g.clip(tail);
+      g.beginPath();
+      g.arc(-100, -54, 17, 0, Math.PI * 2);
+      g.fillStyle = CREAM;
+      g.fill();
+      g.restore();
+    });
+
+    spr.fox = makeSprite(110, 112, 38, 110, g => {
+      /* back leg */
+      g.fillStyle = FOX_DARK;
+      g.beginPath(); g.roundRect(-34, -14, 18, 14, 4); g.fill();
+      g.fillStyle = SOCK;
+      g.beginPath(); g.roundRect(-34, -6, 18, 6, 3); g.fill();
+
+      /* body */
+      const body = new Path2D();
+      body.moveTo(-34, 0);
+      body.bezierCurveTo(-42, -30, -24, -58, 6, -64);
+      body.bezierCurveTo(22, -66, 32, -50, 30, -30);
+      body.lineTo(30, 0);
+      body.closePath();
+      g.fillStyle = FOX;
+      g.fill(body);
+
+      /* chest */
+      g.save();
+      g.clip(body);
+      g.beginPath();
+      g.moveTo(32, 2);
+      g.lineTo(32, -40);
+      g.bezierCurveTo(26, -56, 16, -60, 10, -54);
+      g.bezierCurveTo(8, -32, 10, -14, 16, 2);
+      g.closePath();
+      g.fillStyle = CREAM;
+      g.fill();
+      g.restore();
+
+      /* front paws */
+      g.fillStyle = SOCK;
+      g.beginPath(); g.roundRect(12, -9, 18, 9, 4); g.fill();
+
+      /* head */
+      g.beginPath();
+      g.moveTo(2, -66);
+      g.lineTo(0, -104);
+      g.lineTo(19, -88);
+      g.lineTo(31, -106);
+      g.lineTo(37, -84);
+      g.lineTo(68, -70);
+      g.lineTo(38, -57);
+      g.lineTo(16, -56);
+      g.closePath();
+      g.fillStyle = FOX;
+      g.fill();
+
+      /* inner ears */
+      g.fillStyle = SOCK;
+      g.beginPath(); g.moveTo(5, -76); g.lineTo(4, -95); g.lineTo(14, -85); g.closePath(); g.fill();
+      g.beginPath(); g.moveTo(30, -85); g.lineTo(31, -99); g.lineTo(35, -83); g.closePath(); g.fill();
+
+      /* cheek */
+      g.fillStyle = CREAM;
+      g.beginPath();
+      g.moveTo(17, -56); g.lineTo(40, -68); g.lineTo(68, -70); g.lineTo(38, -57);
+      g.closePath();
+      g.fill();
+
+      /* nose */
+      g.fillStyle = SOCK;
+      g.beginPath(); g.arc(67, -70, 3.6, 0, Math.PI * 2); g.fill();
+    });
+  }
+
+  /* ---------- static background (drawn once per resize) ---------- */
+  function drawBackground() {
+    const ox = W * 0.04, oy = H * 0.02;
+    bg.width  = Math.round(W * 1.08 * dpr);
+    bg.height = Math.round(H * 1.04 * dpr);
+    const g = bctx;
+    g.setTransform(dpr, 0, 0, dpr, ox * dpr, oy * dpr);
+
+    /* sky */
+    const sky = g.createLinearGradient(0, -oy, 0, H + oy);
+    sky.addColorStop(0,    '#bfd6de');
+    sky.addColorStop(0.58, '#e3edee');
+    sky.addColorStop(0.74, '#f1ede2');
+    sky.addColorStop(1,    '#f1ede2');
+    g.fillStyle = sky;
+    g.fillRect(-ox, -oy, W + ox * 2, H + oy * 2);
+
+    /* soft clouds */
+    const clouds = [
+      [W * 0.30, H * 0.10, W * 0.20, 0.30],
+      [W * 0.80, H * 0.20, W * 0.24, 0.28],
+      [W * 0.55, H * 0.40, W * 0.28, 0.22],
+      [W * 0.10, H * 0.46, W * 0.18, 0.20]
+    ];
+    for (const [cx, cy, r, a] of clouds) {
+      g.save();
+      g.translate(cx, cy);
+      g.scale(1, 0.2);
+      const cg = g.createRadialGradient(0, 0, 0, 0, 0, r);
+      cg.addColorStop(0, `rgba(255,255,255,${a})`);
+      cg.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = cg;
+      g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.fill();
+      g.restore();
+    }
+
+    /* sun */
     const r  = Math.min(W, H) * 0.17;
     const cx = raftX + (W > 720 ? W * 0.05 : 0);
     const cy = waterY - r * 0.55;
-    const halo = ctx.createRadialGradient(cx, cy, r * 0.8, cx, cy, r * 2.4);
+    const halo = g.createRadialGradient(cx, cy, r * 0.8, cx, cy, r * 2.6);
     halo.addColorStop(0, 'rgba(250,228,190,0.55)');
     halo.addColorStop(1, 'rgba(250,228,190,0)');
-    ctx.fillStyle = halo;
-    ctx.fillRect(cx - r * 2.4, cy - r * 2.4, r * 4.8, r * 4.8);
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.fillStyle = '#f8e3c0';
-    ctx.fill();
+    g.fillStyle = halo;
+    g.fillRect(cx - r * 2.6, cy - r * 2.6, r * 5.2, r * 5.2);
+    g.beginPath();
+    g.arc(cx, cy, r, 0, Math.PI * 2);
+    g.fillStyle = '#f8e3c0';
+    g.fill();
+
+    /* distant hills */
+    function ridge(base, amp, seed, c1, c2) {
+      const grad = g.createLinearGradient(0, base - amp, 0, base + 30);
+      grad.addColorStop(0, c1);
+      grad.addColorStop(1, c2);
+      g.beginPath();
+      g.moveTo(-ox, base + 60);
+      for (let x = -ox; x <= W + ox + 14; x += 14) {
+        const h = Math.sin(x * 0.0035 + seed) * 0.5
+                + Math.sin(x * 0.009 + seed * 2) * 0.3
+                + Math.sin(x * 0.021 + seed * 3) * 0.2;
+        g.lineTo(x, base - amp * (0.55 + 0.45 * h));
+      }
+      g.lineTo(W + ox + 14, base + 60);
+      g.closePath();
+      g.fillStyle = grad;
+      g.fill();
+    }
+    ridge(waterY - 34, H * 0.10, 1.3, '#a9c4cd', '#c5d8dc');
+    ridge(waterY - 14, H * 0.055, 4.1, '#8cafbb', '#a5c3cc');
+
+    /* mist hugging the water */
+    const mist = g.createLinearGradient(0, waterY - 90, 0, waterY + 10);
+    mist.addColorStop(0, 'rgba(241,237,226,0)');
+    mist.addColorStop(1, 'rgba(241,237,226,0.6)');
+    g.fillStyle = mist;
+    g.fillRect(-ox, waterY - 90, W + ox * 2, 100);
   }
 
-  /* ---- fox + raft ---- */
-  const FOX = '#e8672b', FOX_DARK = '#b9461a', CREAM = '#fbf3e6', SOCK = '#2a1810';
+  /* ---------- sizing ---------- */
+  function resize() {
+    dpr = dprCap;
+    W = window.innerWidth;
+    H = window.innerHeight;
+    waterY = H * 0.72;
+    raftX  = W > 720 ? W * 0.7 : W * 0.5;
+    s = clamp(W / 900, 0.78, 1.5);
 
-  function drawFox(t) {
-    /* tail */
-    ctx.save();
-    ctx.translate(-30, -22);
-    ctx.rotate(Math.sin(t * 1.6) * 0.07);
-    ctx.translate(30, 22);
-    const tail = new Path2D();
-    tail.moveTo(-24, -6);
-    tail.bezierCurveTo(-70, 2, -104, -18, -98, -56);
-    tail.bezierCurveTo(-80, -38, -58, -36, -32, -42);
-    tail.closePath();
-    ctx.fillStyle = FOX;
-    ctx.fill(tail);
-    ctx.save();
-    ctx.clip(tail);
-    ctx.beginPath();
-    ctx.arc(-100, -54, 17, 0, Math.PI * 2);
-    ctx.fillStyle = CREAM;
-    ctx.fill();
-    ctx.restore();
-    ctx.restore();
+    cvTop = Math.max(0, Math.floor(waterY - 170 * s - 30));
+    cvH   = H - cvTop;
+    cv.style.top    = cvTop + 'px';
+    cv.style.height = cvH + 'px';
+    cv.width  = Math.round(W * dpr);
+    cv.height = Math.round(cvH * dpr);
 
-    /* back leg + paw */
-    ctx.fillStyle = FOX_DARK;
-    ctx.beginPath();
-    ctx.roundRect(-34, -14, 18, 14, 4);
-    ctx.fill();
-    ctx.fillStyle = SOCK;
-    ctx.beginPath();
-    ctx.roundRect(-34, -6, 18, 6, 3);
-    ctx.fill();
+    const n = Math.ceil(W / STEP) + 2;
+    for (const l of layerList) {
+      l.base = waterY + l.off * (H / 800 + 0.4) * 0.8;
+      l.ys = new Float32Array(n);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, -cvTop * dpr);
+      const g = ctx.createLinearGradient(0, waterY - 40, 0, H);
+      g.addColorStop(0, l.top);
+      g.addColorStop(1, l.bot);
+      l.grad = g;
+    }
 
-    /* body */
-    const body = new Path2D();
-    body.moveTo(-34, 0);
-    body.bezierCurveTo(-42, -30, -24, -58, 6, -64);
-    body.bezierCurveTo(22, -66, 32, -50, 30, -30);
-    body.lineTo(30, 0);
-    body.closePath();
-    ctx.fillStyle = FOX;
-    ctx.fill(body);
-
-    /* chest */
-    ctx.save();
-    ctx.clip(body);
-    ctx.beginPath();
-    ctx.moveTo(32, 2);
-    ctx.lineTo(32, -40);
-    ctx.bezierCurveTo(26, -56, 16, -60, 10, -54);
-    ctx.bezierCurveTo(8, -32, 10, -14, 16, 2);
-    ctx.closePath();
-    ctx.fillStyle = CREAM;
-    ctx.fill();
-    ctx.restore();
-
-    /* front paws */
-    ctx.fillStyle = SOCK;
-    ctx.beginPath();
-    ctx.roundRect(12, -9, 18, 9, 4);
-    ctx.fill();
-
-    /* head (gentle nod) */
-    ctx.save();
-    ctx.translate(18, -62);
-    ctx.rotate(Math.sin(t * 0.9) * 0.03);
-    ctx.translate(-18, 62);
-
-    ctx.beginPath();
-    ctx.moveTo(2, -66);
-    ctx.lineTo(0, -104);
-    ctx.lineTo(19, -88);
-    ctx.lineTo(31, -106);
-    ctx.lineTo(37, -84);
-    ctx.lineTo(68, -70);
-    ctx.lineTo(38, -57);
-    ctx.lineTo(16, -56);
-    ctx.closePath();
-    ctx.fillStyle = FOX;
-    ctx.fill();
-
-    /* inner ears */
-    ctx.fillStyle = SOCK;
-    ctx.beginPath();
-    ctx.moveTo(5, -76); ctx.lineTo(4, -95); ctx.lineTo(14, -85); ctx.closePath();
-    ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(30, -85); ctx.lineTo(31, -99); ctx.lineTo(35, -83); ctx.closePath();
-    ctx.fill();
-
-    /* cheek */
-    ctx.fillStyle = CREAM;
-    ctx.beginPath();
-    ctx.moveTo(17, -56);
-    ctx.lineTo(40, -68);
-    ctx.lineTo(68, -70);
-    ctx.lineTo(38, -57);
-    ctx.closePath();
-    ctx.fill();
-
-    /* eye */
-    ctx.fillStyle = SOCK;
-    ctx.beginPath();
-    ctx.moveTo(34, -76);
-    ctx.quadraticCurveTo(40, -80, 46, -75);
-    ctx.quadraticCurveTo(40, -72, 34, -76);
-    ctx.fill();
-
-    /* nose */
-    ctx.beginPath();
-    ctx.arc(67, -70, 3.6, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
+    buildSprites();
+    drawBackground();
+    if (reduce) { prepRipples(); draw(); }
   }
 
-  function drawRaft(t) {
-    const x = raftX;
-    const slope = (surface(x + 50 * s, t, layers.mid) - surface(x - 50 * s, t, layers.mid)) / (100 * s);
-    const ang = Math.atan(slope) * 0.9 + Math.sin(t * 0.9) * 0.012;
-    const y = surface(x, t, layers.mid) - 8 * s + Math.sin(t * 1.3) * 1.2;
+  /* ---------- fox state ---------- */
+  let foxY = 0, foxV = 0;          // hop
+  let dip = 0, dipV = 0;           // raft dips when the fox lands
+  let squintUntil = 0, blinkEnd = 0, nextBlink = 2;
+
+  function hop() {
+    if (foxY === 0) {
+      foxV = -210;
+      squintUntil = t + 0.7;
+      addRipple(raftX, 6);
+    }
+  }
+
+  function updateFox(dt) {
+    if (foxY < 0 || foxV < 0) {
+      foxV += 720 * dt;
+      foxY += foxV * dt;
+      if (foxY >= 0) {
+        foxY = 0; foxV = 0;
+        dipV += 90;
+        addRipple(raftX, 9);
+      }
+    }
+    dipV += (-140 * dip - 8 * dipV) * dt;
+    dip  += dipV * dt;
+
+    if (t > nextBlink) {
+      blinkEnd = t + 0.14;
+      nextBlink = t + 2.5 + Math.random() * 3.5;
+    }
+  }
+
+  /* ---------- drawing ---------- */
+  function drawLayer(l) {
+    const ys = l.ys, n = ys.length;
+    for (let i = 0; i < n; i++) ys[i] = ySurface(i * STEP, l);
+
+    ctx.beginPath();
+    ctx.moveTo(0, ys[0]);
+    for (let i = 1; i < n; i++) ctx.lineTo(i * STEP, ys[i]);
+    ctx.lineTo((n - 1) * STEP, H);
+    ctx.lineTo(0, H);
+    ctx.closePath();
+    ctx.fillStyle = l.grad;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(0, ys[0]);
+    for (let i = 1; i < n; i++) ctx.lineTo(i * STEP, ys[i]);
+    ctx.strokeStyle = l.crest;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+
+  function drawRaft() {
+    const x  = raftX + Math.sin(t * 0.35) * 10 * s;          // slow drift
+    const sl = (ySurface(x + 50 * s, L.mid) - ySurface(x - 50 * s, L.mid)) / (100 * s);
+    const ang = Math.atan(sl) * 0.9 + Math.sin(t * 0.9) * 0.012;
+    const y  = ySurface(x, L.mid) - 8 * s + dip * s + Math.sin(t * 1.3) * 1.2;
 
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(ang);
     ctx.scale(s, s);
 
-    /* logs */
-    ctx.fillStyle = '#7b4f2c';
-    ctx.beginPath(); ctx.roundRect(-122, 12, 244, 18, 9); ctx.fill();
-    ctx.fillStyle = '#93623a';
-    ctx.beginPath(); ctx.roundRect(-122, 12, 244, 8, 4); ctx.fill();
+    ctx.drawImage(spr.raft.c, -spr.raft.ox, -spr.raft.oy, spr.raft.w, spr.raft.h);
 
-    /* deck */
-    ctx.fillStyle = '#c99a62';
-    ctx.beginPath(); ctx.roundRect(-130, 0, 260, 14, 5); ctx.fill();
-    ctx.fillStyle = 'rgba(70,40,16,.28)';
-    for (const px of [-65, 0, 65]) ctx.fillRect(px - 0.75, 1, 1.5, 12);
-
-    /* rope lashings */
-    ctx.fillStyle = '#efe0bd';
-    for (const px of [-90, 90]) {
-      ctx.fillRect(px - 4, 0, 8, 28);
-      ctx.fillStyle = 'rgba(120,90,40,.35)';
-      ctx.fillRect(px - 4, 6, 8, 1.5);
-      ctx.fillRect(px - 4, 16, 8, 1.5);
-      ctx.fillStyle = '#efe0bd';
-    }
+    /* fox, standing at 10 on the deck */
+    ctx.translate(10, foxY);
 
     ctx.save();
-    ctx.translate(10, 0);
-    drawFox(t);
+    ctx.translate(-30, -22);
+    ctx.rotate(Math.sin(t * 1.6) * 0.07 + (foxY < 0 ? -0.12 : 0));
+    ctx.translate(30, 22);
+    ctx.drawImage(spr.tail.c, -spr.tail.ox, -spr.tail.oy, spr.tail.w, spr.tail.h);
     ctx.restore();
+
+    ctx.drawImage(spr.fox.c, -spr.fox.ox, -spr.fox.oy, spr.fox.w, spr.fox.h);
+
+    /* eye: blinks now and then, squints when the fox hops */
+    const closed = t < squintUntil ? 0.25 : (t < blinkEnd ? 0.1 : 1);
+    ctx.fillStyle = SOCK;
+    ctx.beginPath();
+    ctx.ellipse(40, -75.5, 6, Math.max(0.8, 2.6 * closed), -0.25, 0, Math.PI * 2);
+    ctx.fill();
 
     ctx.restore();
   }
 
-  /* ---- frame ---- */
-  function draw(t) {
-    ctx.clearRect(0, 0, W, H);
-    drawSun();
-    fillWater(t, layers.back,  '#8fbac6', '#5f9aae', 'rgba(255,255,255,.35)');
-    fillWater(t, layers.mid,   '#4a8ea3', '#1f6179', 'rgba(255,255,255,.4)');
-    drawRaft(t);
-    fillWater(t, layers.front, '#15566e', '#0b2f3f', 'rgba(255,255,255,.28)');
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, -cvTop * dpr);
+    ctx.clearRect(0, cvTop, W, cvH);
+    drawLayer(L.back);
+    drawLayer(L.mid);
+    drawRaft();
+    drawLayer(L.front);
   }
 
-  /* ---- interaction: ripples ---- */
-  let lastX = -999, lastT = 0;
-  function now() { return performance.now() / 1000; }
+  /* ---------- input ---------- */
+  let lastRipX = -999, lastRipT = 0;
+  let tpx = 0, tpy = 0, px = 0, py = 0;      // parallax target / current
+  let touched = false;
 
-  function addRipple(x, amp) {
-    ripples.push({ x, t: now() - t0, amp });
-    if (ripples.length > 8) ripples.shift();
+  function markTouched() {
+    if (touched) return;
+    touched = true;
+    document.body.classList.add('touched');
   }
 
   window.addEventListener('pointermove', e => {
     if (reduce) return;
+    tpx = e.clientX / W - 0.5;
+    tpy = e.clientY / H - 0.5;
     if (e.clientY < waterY - 30) return;
-    const t = now();
-    if (Math.abs(e.clientX - lastX) > 70 && t - lastT > 0.12) {
-      addRipple(e.clientX, 6);
-      lastX = e.clientX; lastT = t;
+    if (Math.abs(e.clientX - lastRipX) > 40 && t - lastRipT > 0.05) {
+      addRipple(e.clientX, 5);
+      lastRipX = e.clientX; lastRipT = t;
     }
   }, { passive: true });
 
   window.addEventListener('pointerdown', e => {
     if (reduce) return;
-    addRipple(e.clientX, 16);
+    markTouched();
+    const nearRaft = Math.abs(e.clientX - raftX) < 150 * s &&
+                     e.clientY > waterY - 210 * s && e.clientY < waterY + 90;
+    if (nearRaft) hop();
+    else addRipple(e.clientX, 14);
   }, { passive: true });
 
-  /* ---- run ---- */
-  const t0 = now();
-  let raf = null;
-  function loop() {
-    draw(now() - t0);
-    raf = requestAnimationFrame(loop);
+  /* ---------- loop with adaptive quality ---------- */
+  let raf = null, last = 0, ema = 16, frames = 0, bgX = 1e9, bgY = 1e9;
+
+  function frame(ts) {
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (ts - last) / 1000 || 0.016);
+    const ms = ts - last;
+    last = ts;
+    t += dt;
+
+    /* if the device struggles, quietly drop pixel density */
+    if (ms > 0 && ms < 200) ema = ema * 0.92 + ms * 0.08;
+    if (++frames > 90 && ema > 26 && dprCap > 1) {
+      dprCap = Math.max(1, dprCap - 0.5);
+      frames = 0; ema = 16;
+      resize();
+    }
+
+    prepRipples();
+    updateFox(dt);
+    draw();
+
+    /* gentle parallax on the scenery (compositor only) */
+    px += (tpx - px) * 0.06;
+    py += (tpy - py) * 0.06;
+    const bx = Math.round(-px * 18 * 10) / 10;
+    const by = Math.round(-py * 8 * 10) / 10;
+    if (bx !== bgX || by !== bgY) {
+      bg.style.transform = `translate3d(${bx}px,${by}px,0)`;
+      bgX = bx; bgY = by;
+    }
   }
 
-  window.addEventListener('resize', resize);
+  /* ---------- start ---------- */
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 120);
+  });
+
   resize();
 
   if (!reduce) {
-    loop();
+    raf = requestAnimationFrame(ts => { last = ts; frame(ts); });
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) { cancelAnimationFrame(raf); raf = null; }
-      else if (!raf) loop();
+      if (document.hidden) {
+        cancelAnimationFrame(raf); raf = null;
+      } else if (!raf) {
+        raf = requestAnimationFrame(ts => { last = ts; frame(ts); });
+      }
     });
+  } else {
+    t = 2.4;
+    prepRipples();
+    draw();
   }
 })();
 </script>
