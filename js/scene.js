@@ -63,7 +63,7 @@
     mid:   { off:   0, a1: 9,  k1: 0.0050, s1: 0.80, p: 0.0, a2: 4, k2: 0.0110, s2: 1.10, rip: 1.0,
              top: '#4a8ea3', bot: '#1f6179', topN: '#1c4258', botN: '#0f2b40', crest: 'rgba(255,255,255,.4)' },
     front: { off:  20, a1: 8,  k1: 0.0042, s1: 0.60, p: 2.5, a2: 4, k2: 0.0095, s2: 0.90, rip: 0.6,
-             top: '#15566e', bot: '#0b2f3f', topN: '#0e2f43', botN: '#061a28', crest: 'rgba(255,255,255,.28)' }
+             top: '#15566e', bot: '#151311', topN: '#0e2f43', botN: '#0c0b0a', crest: 'rgba(255,255,255,.28)' }
   };
   const layerList = [L.back, L.mid, L.front];
 
@@ -106,7 +106,7 @@
   }
 
   /* ---------- colours ---------- */
-  const FOX = '#e8672b', FOX_DARK = '#b9461a', CREAM = '#fbf3e6', SOCK = '#2a1810';
+  const FOX = '#ff6a2b', FOX_DARK = '#c94a14', CREAM = '#fbf3e6', SOCK = '#2a1810';
 
   /* ---------- sound (all synthesised, no audio files) ---------- */
   const Snd = (() => {

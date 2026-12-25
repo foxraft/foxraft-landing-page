@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -164 574 168" role="img" aria-label="foxraft">
+  <!-- Logo C, "the x is the fox". Letters are ink; swap #151311 for #f4efe6 on dark backgrounds. -->
+  <g fill="none" stroke="#151311" stroke-width="20">
+    <path d="M15 0V-115A35 35 0 0 1 50-150H60M0-90H52"/>
+    <circle cx="116" cy="-50" r="40"/>
+    <path d="M288 0V-50A40 40 0 0 1 328-90H338"/>
+    <circle cx="394" cy="-50" r="40"/><path d="M434-100V0"/>
+    <path d="M465 0V-115A35 35 0 0 1 500-150H510M450-90H566M536-130V0"/>
+  </g>
+  <g transform="translate(172 -115) scale(1 1.04545)">
+    <path fill="#151311" d="M0 110h24l18-26-12-12zM100 110H76L58 84l12-12z"/>
+    <path fill="#ff6a2b" d="M0 0l30 22h40L100 0v30L50 86 0 30z"/>
+  </g>
+</svg>

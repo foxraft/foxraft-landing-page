@@ -11,7 +11,7 @@
   const paint = () => {
     const n = root.classList.contains('night');
     btn.setAttribute('aria-pressed', String(n));
-    $('themeColor').content = n ? '#07142b' : '#bfd6de';
+    $('themeColor').content = n ? '#0c0b0a' : '#151311';
   };
   btn.addEventListener('click', () => {
     const n = root.classList.toggle('night');
