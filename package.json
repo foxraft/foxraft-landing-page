@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "rm -rf dist && mkdir -p dist && cp -R *.html css js img dist/"
+    "build": "rm -rf dist && mkdir -p dist && cp -R *.html robots.txt sitemap.xml css js img dist/"
   }
 }

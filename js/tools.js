@@ -62,7 +62,7 @@
       $('costCompare').textContent = 'Enter how many you do a month.';
       return;
     }
-    const hours = n * v('minutes') / 60 * (1 + v('redo') / 100);
+    const hours = n * v('minutes') / 60 * (1 + Math.min(100, v('redo')) / 100);
     const month = hours * v('rate') + v('software');
     const each = month / n;
     perResult = money(each, 2);

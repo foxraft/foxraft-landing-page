@@ -59,13 +59,17 @@
   const form = $('contactForm');
   if (form) {
     const note = $('formNote'), send = form.querySelector('button');
-    try {
-      const brief = sessionStorage.getItem('foxraft-brief');
-      if (brief) form.message.value = brief;
-    } catch (e) {}
-    /* arriving from a product page: start the message for them */
+    const forgetBrief = () => { try { sessionStorage.removeItem('foxraft-brief'); } catch (e) {} };
+
+    /* start the message for them: a brief written on the tools page,
+       a product they asked about, or both */
+    let brief = '';
+    try { brief = sessionStorage.getItem('foxraft-brief') || ''; } catch (e) {}
     const about = { invoices: 'Invoice desk', checker: 'Result checker', leads: 'Lead desk' }[new URLSearchParams(location.search).get('about')];
-    if (about) form.message.value = `I’d like early access to ${about}. Here’s how we do this today: `;
+    const intro = about ? `I’d like early access to ${about}.` : '';
+    if (intro && brief) form.message.value = intro + '\n\n' + brief;
+    else if (brief) form.message.value = brief;
+    else if (intro) form.message.value = intro + ' Here’s how we do this today: ';
 
     form.addEventListener('submit', async e => {
       e.preventDefault();
@@ -83,16 +87,28 @@
           });
           if (!r.ok) throw new Error(r.status);
           form.reset();
-          try { sessionStorage.removeItem('foxraft-brief'); } catch (e) {}
+          forgetBrief();
           note.textContent = 'Sent. We’ll reply to the email address you gave.';
         } catch (err) {
           note.textContent = 'That didn’t send. Your message is still here, so please try again.';
         }
         send.disabled = false;
       } else if (cfg.email) {
-        location.href = 'mailto:' + cfg.email + '?subject=' + encodeURIComponent('A result for foxraft') +
-          '&body=' + encodeURIComponent(data.message + '\n\n' + data.name + '\n' + data.email);
-        note.textContent = 'Your mail app should open with the message ready to send.';
+        const body = data.message + '\n\n' + data.name + '\n' + data.email;
+        const base = 'mailto:' + cfg.email + '?subject=' + encodeURIComponent('A result for foxraft') + '&body=';
+        let url = base + encodeURIComponent(body);
+        let msg = 'Your mail app should open with the message ready to send.';
+        /* some mail apps cut off long mailto links, so hand over a long message by clipboard */
+        if (url.length > 1900) {
+          try {
+            await navigator.clipboard.writeText(body);
+            url = base + encodeURIComponent('(My message is on the clipboard. Paste it here.)');
+            msg = 'Your message is long, so we copied it. Paste it into the email that opens.';
+          } catch (err) {}
+        }
+        location.href = url;
+        forgetBrief();
+        note.textContent = msg;
       } else {
         note.textContent = 'This form isn’t connected yet, so nothing was sent.';
       }
