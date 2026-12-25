@@ -27,6 +27,21 @@ Plain HTML, CSS and JavaScript. No framework and no dependencies.
 
 The header and footer are repeated in every page, so change all five when the navigation changes.
 
+## Brand assets
+
+Logo C ("the x is the fox") in ink `#151311` and fox orange `#ff6a2b`, on cream `#f4efe6`. The logo files are a redraw of the designer's direction C; replace them with the designer's final SVG when it arrives.
+
+| File | Use |
+|---|---|
+| `img/logo.svg` | The full logo, the name with the fox as the x. Use it wherever there's room |
+| `img/favicon.svg` | Browser tab icon |
+| `img/apple-touch-icon.png` | iPhone and iPad home-screen icon (180×180) |
+| `brand/foxraft-icon.svg` | Source for the square icon: the fox-head x on a full ink square |
+| `brand/foxraft-icon-400.png` | Profile picture for LinkedIn, X, GitHub, WhatsApp and similar |
+| `brand/foxraft-icon-1024.png` | The same, larger, for anywhere that asks for a bigger image |
+
+The square icons fill the whole square on purpose: each site crops them to a circle or rounded square itself. `brand/` isn't part of the build, so it isn't deployed.
+
 ## Before launch: connect the contact form
 
 Set **one** of these in `js/config.js`:
