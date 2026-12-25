@@ -119,6 +119,8 @@ export interface Product {
   features: { title: string; text: string }[]
   useCases: string[]
   icon: IconName
+  /** The tools it packages together. */
+  tools: ToolId[]
 }
 
 export interface CaseStudy {

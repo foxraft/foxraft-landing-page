@@ -55,9 +55,8 @@ export function ThreeWays() {
                     <span
                       key={link.name}
                       className={clsx(
-                        'relative flex h-13 items-center justify-center overflow-hidden rounded-sm text-[0.75rem] font-medium transition-[height] duration-300 sm:text-[0.9375rem] lg:justify-start lg:px-4',
+                        'relative flex h-13 items-center justify-center overflow-hidden rounded-sm text-[0.75rem] font-medium sm:text-[0.9375rem] lg:justify-start lg:px-4',
                         !ours && 'border border-ink/25 text-soft',
-                        selected ? 'lg:h-20' : 'lg:h-13',
                       )}
                     >
                       {ours && (
@@ -79,7 +78,7 @@ export function ThreeWays() {
         })}
       </div>
 
-      <div className="rounded-lg border border-line bg-paper p-6 lg:p-9" aria-live="polite">
+      <div className="mt-4 rounded-lg border border-line bg-paper p-6 lg:mt-8 lg:p-9" aria-live="polite">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={model.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }} className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
             <p className="font-display text-head font-medium">{model.summary}</p>

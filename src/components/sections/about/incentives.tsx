@@ -20,7 +20,7 @@ export function Incentives() {
         {incentives.map((entry, index) => (
           <label key={entry.id} className="group flex flex-1 items-center justify-between gap-4 border-b border-ink/15 py-4 has-focus-visible:outline-2 has-focus-visible:outline-ink">
             <input type="radio" name="incentive" className="sr-only" checked={index === active} onChange={() => setActive(index)} />
-            <span className={clsx('font-display text-title font-medium transition-colors', index === active ? 'text-ink' : 'text-mute group-hover:text-ink')}>{entry.sells}</span>
+            <span className={clsx('font-display text-head font-medium transition-colors', index === active ? 'text-ink' : 'text-mute group-hover:text-ink')}>{entry.sells}</span>
             {index === active && <motion.span layoutId="incentive" className="size-4 rounded-[3px] bg-fox" />}
           </label>
         ))}
@@ -28,8 +28,8 @@ export function Incentives() {
       <div className="flex flex-col justify-between gap-10 rounded-lg border border-line bg-white p-6 lg:p-10" aria-live="polite">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={item.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
-            <p className="font-display text-head font-medium">A supplier who sells {item.sells.toLowerCase()} earns more when {item.earns}.</p>
-            <p className="mt-3 text-lead text-soft">{item.risk}</p>
+            <p className="font-display text-head font-medium">{item.headline}</p>
+            <p className="mt-3 text-lead text-soft">{item.text}</p>
           </motion.div>
         </AnimatePresence>
         <div className="space-y-5" aria-hidden="true">

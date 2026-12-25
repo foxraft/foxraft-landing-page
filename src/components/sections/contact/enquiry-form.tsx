@@ -1,7 +1,7 @@
 'use client'
 
 import clsx from 'clsx'
-import { Check, Copy, LoaderCircle } from 'lucide-react'
+import { Check, ChevronDown, Copy, LoaderCircle } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
@@ -25,7 +25,7 @@ function startFrom(params: URLSearchParams): Enquiry {
   const model = params.get('model') ?? ''
   return {
     ...emptyEnquiry,
-    problem: (params.get('problem') ?? (solution ? `We’re interested in ${solution.name}. ` : product ? `We’d like early access to ${product.name}. ` : '')).slice(0, 1200),
+    problem: (params.get('problem') ?? (solution ? `We’re interested in ${solution.name}. ` : product ? `We’re interested in ${product.name}. ` : '')).slice(0, 1200),
     industry: industryOptions.some((option) => option.value === industry) ? industry : '',
     model: modelOptions.some((option) => option.value === model) ? model : product ? 'product' : '',
   }
@@ -119,10 +119,13 @@ export function EnquiryForm({ start = emptyEnquiry }: { start?: Enquiry }) {
             <input {...field('company')} autoComplete="organization" onChange={(event) => set('company')(event.target.value)} className={clsx(control, 'h-13', errors.company ? 'border-ink' : 'border-edge')} />
           </Field>
           <Field name="industry" label="Industry" error={errors.industry}>
-            <select {...field('industry')} onChange={(event) => set('industry')(event.target.value)} className={clsx(control, 'h-13', errors.industry ? 'border-ink' : 'border-edge')}>
-              <option value="">Choose one</option>
-              {industryOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
-            </select>
+            <div className="relative">
+              <select {...field('industry')} onChange={(event) => set('industry')(event.target.value)} className={clsx(control, 'h-13 cursor-pointer appearance-none pr-11', errors.industry ? 'border-ink' : 'border-edge')}>
+                <option value="">Choose one</option>
+                {industryOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+              </select>
+              <ChevronDown size={18} aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+            </div>
           </Field>
         </div>
 

@@ -12,7 +12,7 @@ export const metadata = pageMeta({
 const next = [
   { title: 'We read it', text: 'A person does, and we’ll say so if it isn’t something we can help with.' },
   { title: 'We ask a few questions', text: 'A short call about how the work happens today and what it costs you.' },
-  { title: 'You get a definition of done', text: 'One page with the result, the standard and an indicative price.' },
+  { title: 'You get a one-page plan', text: 'It covers the result, what counts as done and an indicative price.' },
 ]
 
 export default function ContactPage() {
@@ -29,8 +29,8 @@ export default function ContactPage() {
           <h2 className="text-title">What happens next</h2>
           <ol className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
             {next.map((step, index) => (
-              <li key={step.title} className="border-t-2 border-ink pt-5">
-                <h3 className="text-head"><span className="mr-2.5 tabular-nums text-mute">{index + 1}</span>{step.title}</h3>
+              <li key={step.title} className="border-t-2 border-ink pt-5 md:row-span-2 md:grid md:grid-rows-subgrid md:gap-y-0">
+                <h3 className="flex gap-2.5 text-head"><span className="tabular-nums text-mute">{index + 1}</span> {step.title}</h3>
                 <p className="mt-3 max-w-[38ch] text-lead text-soft">{step.text}</p>
               </li>
             ))}

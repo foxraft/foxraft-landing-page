@@ -4,11 +4,11 @@ import clsx from 'clsx'
 import { useState } from 'react'
 import { DemoFrame } from './demo-frame'
 
-const sources = ['Industry report', 'Supplier interviews', 'Trade press', 'Customs data']
+const sources = ['Industry report', 'Customer interviews', 'Trade press', 'Public statistics']
 const findings = [
-  { text: 'Lead times grew by about two weeks this year.', yes: [0, 1, 3], no: [] },
-  { text: 'Prices should settle by the summer.', yes: [0, 2], no: [1] },
-  { text: 'Two new suppliers now serve the region.', yes: [1, 3], no: [] },
+  { text: 'More people shop online every week than last year.', yes: [0, 1, 3], no: [] },
+  { text: 'Growth should slow down by the summer.', yes: [0, 2], no: [1] },
+  { text: 'Same-day delivery is now common in big cities.', yes: [1, 3], no: [] },
 ]
 
 export function ResearchDemo() {
@@ -18,7 +18,7 @@ export function ResearchDemo() {
   return (
     <DemoFrame name="Research">
       <div className="p-4 lg:p-6">
-        <p className="font-display text-sub font-medium">Are packaging supplies getting harder to buy?</p>
+        <p className="font-display text-sub font-medium">Is online shopping still growing?</p>
         <fieldset className="mt-5">
           <legend className="text-[0.9375rem] text-soft">Sources to use</legend>
           <div className="mt-2 flex flex-wrap gap-2">

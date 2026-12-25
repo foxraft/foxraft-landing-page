@@ -1,7 +1,7 @@
 'use client'
 
 import clsx from 'clsx'
-import { LayoutGrid, List, Search, SlidersHorizontal, X } from 'lucide-react'
+import { ChevronDown, LayoutGrid, List, Search, SlidersHorizontal, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
@@ -73,11 +73,12 @@ export function Explorer({ params = '' }: { params?: string }) {
         <Button look="secondary" className="lg:hidden" aria-expanded={showFilters} aria-controls="filters" onClick={() => setShowFilters(!showFilters)}>
           <SlidersHorizontal size={18} aria-hidden="true" /> Filters{chosen.length > 0 && ` (${chosen.length})`}
         </Button>
-        <label className="flex min-h-12 flex-1 items-center rounded-md border border-edge pl-4 focus-within:border-ink sm:flex-none">
+        <label className="relative flex min-h-12 flex-1 items-center rounded-md border border-edge pl-4 focus-within:border-ink sm:flex-none">
           <span className="whitespace-nowrap text-soft max-sm:sr-only">Sort by</span>
-          <select value={sort} onChange={(event) => setSort(event.target.value as SortKey)} className="min-h-11 flex-1 bg-transparent px-2 font-medium outline-none">
+          <select value={sort} onChange={(event) => setSort(event.target.value as SortKey)} className="min-h-11 flex-1 cursor-pointer appearance-none bg-transparent pl-2 pr-11 font-medium outline-none max-sm:pl-0">
             {sorts.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
           </select>
+          <ChevronDown size={18} aria-hidden="true" className="pointer-events-none absolute right-4" />
         </label>
         <Segmented<View>
           label="Layout"

@@ -22,14 +22,14 @@
   --font-display: var(--font-funnel-display), 'Arial', sans-serif;
   --font-sans: var(--font-funnel-sans), 'Arial', sans-serif;
 
-  --text-hero: clamp(2.85rem, 1.1rem + 6.1vw, 6.5rem);
-  --text-hero--line-height: 0.96;
+  --text-hero: clamp(2.4rem, 1.3rem + 3.9vw, 4.5rem);
+  --text-hero--line-height: 1;
   --text-hero--letter-spacing: -0.045em;
-  --text-title: clamp(2.25rem, 1.35rem + 3.3vw, 4.25rem);
-  --text-title--line-height: 1.02;
+  --text-title: clamp(1.9rem, 1.4rem + 1.9vw, 3rem);
+  --text-title--line-height: 1.08;
   --text-title--letter-spacing: -0.038em;
-  --text-head: clamp(1.6rem, 1.3rem + 1.2vw, 2.4rem);
-  --text-head--line-height: 1.1;
+  --text-head: clamp(1.4rem, 1.25rem + 0.7vw, 1.85rem);
+  --text-head--line-height: 1.18;
   --text-head--letter-spacing: -0.028em;
   --text-sub: clamp(1.2rem, 1.12rem + 0.35vw, 1.4rem);
   --text-sub--line-height: 1.25;

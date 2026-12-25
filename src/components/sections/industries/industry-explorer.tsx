@@ -41,7 +41,7 @@ export function IndustryExplorer({ active = industries[0]!.id, onChoose }: { act
 
       <AnimatePresence mode="wait" initial={false}>
         <motion.article key={industry.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.22 }} className="min-w-0 rounded-lg border border-line bg-white p-6 lg:p-10">
-          <h2 className="max-w-[20ch] text-[clamp(2rem,1.4rem+2.2vw,3.25rem)] leading-[1.05] tracking-[-0.035em]">{industry.headline}</h2>
+          <h2 className="max-w-[20ch] text-[clamp(1.7rem,1.3rem+1.4vw,2.4rem)] leading-[1.05] tracking-[-0.035em]">{industry.headline}</h2>
           <p className="mt-5 max-w-[60ch] text-lead text-soft">{industry.summary}</p>
 
           <div className="mt-10">

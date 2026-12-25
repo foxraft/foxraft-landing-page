@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { BackToTop } from '@/components/layout/back-to-top'
 import { Footer } from '@/components/layout/footer'
 import { MotionProvider } from '@/components/layout/motion-provider'
+import { RepeatJump } from '@/components/layout/repeat-jump'
 import { Header } from '@/components/navigation/header'
 import { site } from '@/data/site'
 import './globals.css'
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </main>
           <Footer />
           <BackToTop />
+          <RepeatJump />
         </MotionProvider>
       </body>
     </html>

@@ -15,7 +15,7 @@ export default function HowWeWorkPage() {
   return (
     <>
       <PageHero title="Five steps from “this is a mess” to “this is done”">
-        <p>We begin with your problem and end with a number you can check. Timings are typical estimates, not promises.</p>
+        <p>We begin with your problem and end with a result you can measure. Timings are typical estimates, not promises.</p>
       </PageHero>
       <MethodScroll />
       <section className="border-t border-line bg-paper">

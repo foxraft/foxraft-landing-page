@@ -49,16 +49,8 @@ export interface OfferLayer {
 
 /** Bottom of the stack first. Each layer uses the ones under it. */
 export const offerLayers: OfferLayer[] = [
-  { id: 'tools', name: 'Tools', line: 'Single capabilities', text: 'Language models, document reading, connectors and checks. Each does one thing well, and none solves a business problem alone.', href: '/tools', link: 'See the tools' },
+  { id: 'tools', name: 'Tools', line: 'Single capabilities', text: 'Language models, document reading, connectors and checks. Each does one thing well. Buy one on its own, or build on several.', href: '/tools', link: 'See the tools' },
   { id: 'products', name: 'Products', line: 'Tools, packaged', text: 'Tools combined into something your team can pick up and use. You run it, and you keep control.', href: '/products', link: 'See the products' },
   { id: 'services', name: 'Services', line: 'Products, plus our people', text: 'We set it up, run it and handle the odd cases. You hand over the work, not just the login.', href: '/how-we-work', link: 'See how we work' },
   { id: 'results', name: 'Results as a Service', line: 'All of it, and we answer for the outcome', text: 'We agree on a result, deliver it and bill for each one that meets the standard. How we get there is our problem.', href: '/#raas', link: 'Compare the three ways' },
-]
-
-/** Illustrative figures for the home page counters. */
-export const impact = [
-  { value: 92, suffix: '%', label: 'of invoices posted without anyone typing', from: 'Invoice Processing Automation' },
-  { value: 4, suffix: ' min', label: 'to a first reply, down from two days', from: 'Customer Support Automation' },
-  { value: 6, suffix: ' days', label: 'cut from the month-end close', from: 'Financial Operations Automation' },
-  { value: 0, prefix: '$', suffix: '', label: 'charged for a result that misses the standard', from: 'Results as a Service' },
 ]

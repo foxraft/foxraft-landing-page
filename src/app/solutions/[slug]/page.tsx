@@ -12,6 +12,7 @@ import { deliveryById } from '@/data/delivery'
 import { industryById } from '@/data/industries'
 import { solutionBySlug, solutions } from '@/data/solutions'
 import { toolById } from '@/data/tools'
+import { uncap } from '@/lib/format'
 import { pageMeta } from '@/lib/metadata'
 import { slugify } from '@/lib/solution-filter'
 import type { Solution } from '@/types'
@@ -49,7 +50,7 @@ export default async function SolutionPage({ params }: Props) {
             <li><Link href={`/solutions/?category=${slugify(solution.category)}`} className="hover:text-ink hover:underline">{solution.category}</Link></li>
           </ol>
         </nav>
-        <h1 className="mt-8 max-w-[16ch] text-title lg:mt-12 lg:text-hero">{solution.name}</h1>
+        <h1 className="mt-8 max-w-[22ch] text-title lg:mt-12">{solution.name}</h1>
         <div className="mt-7 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <p className="max-w-[40ch] text-lead text-soft">{solution.summary}</p>
           <div className="flex flex-col gap-3 sm:flex-row">
@@ -62,12 +63,12 @@ export default async function SolutionPage({ params }: Props) {
       <section className="border-t border-line">
         <div className="shell grid lg:grid-cols-2">
           <div className="border-line py-12 max-lg:border-b lg:border-r lg:py-20 lg:pr-16">
-            <h2 className="text-sub text-soft">The problem</h2>
-            <p className="mt-4 font-display text-head font-medium">{solution.problem}</p>
+            <h2 className="text-head">The problem</h2>
+            <p className="mt-4 max-w-[46ch] text-lead text-soft">{solution.problem}</p>
           </div>
           <div className="py-12 lg:py-20 lg:pl-16">
-            <h2 className="flex items-center gap-2.5 text-sub text-soft"><FoxHead className="h-4 w-auto fill-fox" /> What we’d do</h2>
-            <p className="mt-4 font-display text-head font-medium">{solution.approach}</p>
+            <h2 className="flex items-center gap-3 text-head"><FoxHead className="h-5 w-auto fill-fox" /> What we’d do</h2>
+            <p className="mt-4 max-w-[46ch] text-lead text-soft">{solution.approach}</p>
           </div>
         </div>
       </section>
@@ -79,8 +80,8 @@ export default async function SolutionPage({ params }: Props) {
         </div>
       </section>
 
-      <section id="price" className="border-t border-line bg-paper">
-        <div className="shell band grid gap-x-16 gap-y-14 lg:grid-cols-12">
+      <section className="border-t border-line bg-paper">
+        <div className="shell band grid gap-x-16 gap-y-14 lg:grid-cols-12 lg:gap-y-20">
           <div className="lg:col-span-6">
             <h2 className="text-title">What you’d get</h2>
             <ul className="mt-8 border-t border-ink/15">
@@ -88,31 +89,28 @@ export default async function SolutionPage({ params }: Props) {
                 <li key={outcome} className="flex items-center gap-4 border-b border-ink/15 py-4 text-lead"><FoxHead className="h-4 w-auto fill-fox" />{outcome}</li>
               ))}
             </ul>
-            <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-              <div>
-                <dt className="font-display text-sub font-medium">How you can buy it</dt>
-                <dd className="mt-3">
-                  <ul className="space-y-3">
-                    {solution.delivery.map((id) => (
-                      <li key={id}><span className="font-medium">{deliveryById(id).name}</span><span className="block text-[0.9375rem] text-soft">{deliveryById(id).youPayFor}</span></li>
-                    ))}
-                  </ul>
-                  <Link href="/#raas" className="textlink mt-4 inline-block text-[0.9375rem]">Compare the three ways</Link>
-                </dd>
-              </div>
-              <div>
-                <dt className="font-display text-sub font-medium">Where it fits</dt>
-                <dd className="mt-3">
-                  <ul className="space-y-1">
-                    {solution.industries.map((id) => (
-                      <li key={id}><Link href={`/industries/?industry=${id}`} className="inline-block py-1 underline decoration-ink/25 underline-offset-4 hover:decoration-fox">{industryById(id).name}</Link></li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-            </dl>
           </div>
-          <div className="lg:col-span-5 lg:col-start-8"><Estimator pricing={solution.pricing} slug={solution.slug} /></div>
+          <div id="price" className="lg:col-span-5 lg:col-start-8"><Estimator pricing={solution.pricing} slug={solution.slug} /></div>
+          <div className="lg:col-span-6">
+            <h3 className="text-head">How you can buy it</h3>
+            <ul className="mt-6 border-t border-ink/15">
+              {solution.delivery.map((id) => (
+                <li key={id} className="grid gap-x-8 gap-y-1 border-b border-ink/15 py-5 text-[1.0625rem] sm:grid-cols-[12rem_minmax(0,1fr)]">
+                  <span className="font-medium">{deliveryById(id).name}</span>
+                  <span className="text-soft">Pay for {uncap(deliveryById(id).youPayFor)}</span>
+                </li>
+              ))}
+            </ul>
+            <Link href="/#raas" className="textlink mt-7 inline-block">Compare the three ways</Link>
+          </div>
+          <div className="lg:col-span-5 lg:col-start-8">
+            <h3 className="text-head">Where it fits</h3>
+            <ul className="mt-6 flex flex-wrap gap-2.5">
+              {solution.industries.map((id) => (
+                <li key={id}><Link href={`/industries/?industry=${id}`} className="flex min-h-11 items-center rounded-md border border-ink/15 bg-white px-4 transition-colors hover:border-ink">{industryById(id).name}</Link></li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

@@ -8,11 +8,11 @@ import { Button } from '@/components/ui/button'
 import { DemoFrame } from './demo-frame'
 
 const steps = [
-  { name: 'Read the supplier’s form', done: 'Read 14 fields' },
-  { name: 'Check the tax number', done: 'Number is valid' },
-  { name: 'Screen for risk', done: 'No matches found' },
-  { name: 'Create the supplier account', done: 'Account V-2071 created' },
-  { name: 'Send a welcome email', done: 'Sent to accounts@example.com' },
+  { name: 'Read the receipt', done: 'Train ticket, $84' },
+  { name: 'Check it against your policy', done: 'Within the travel limit' },
+  { name: 'Approve the expense', done: 'Approved' },
+  { name: 'Add it to the accounts', done: 'Posted under travel' },
+  { name: 'Tell the employee', done: 'Email sent' },
 ]
 
 export function AutomateDemo() {
@@ -64,7 +64,7 @@ export function AutomateDemo() {
       </ol>
       <div className="flex min-h-20 items-center justify-between gap-4 px-4 py-4 lg:px-6">
         <p role="status" className="flex items-center gap-2.5 text-[0.9375rem]">
-          {finished ? <><FoxHead className="h-4 w-auto fill-fox" /> Supplier ready to trade</> : waiting ? 'Paused until you approve.' : running ? 'Running…' : 'Flip a switch, then run it.'}
+          {finished ? <><FoxHead className="h-4 w-auto fill-fox" /> Expense ready to be paid</> : waiting ? 'Paused until you approve.' : running ? 'Running…' : 'Flip a switch, then run it.'}
         </p>
         <Button look="ink" onClick={start} disabled={running}>{finished ? 'Run again' : 'Run'}</Button>
       </div>

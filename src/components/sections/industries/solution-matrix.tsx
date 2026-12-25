@@ -2,7 +2,7 @@
 
 import clsx from 'clsx'
 import Link from 'next/link'
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { FoxHead } from '@/components/brand/logo'
 import { industries } from '@/data/industries'
 import { solutions } from '@/data/solutions'
@@ -14,13 +14,13 @@ export function SolutionMatrix() {
 
   return (
     <div className="relative overflow-x-auto rounded-lg border border-line bg-white" tabIndex={0} role="region" aria-label="Solutions by industry">
-      <table className="w-full min-w-[60rem] table-fixed border-collapse text-[0.9375rem]" onMouseLeave={() => setOver(null)}>
+      <table className="w-full min-w-[72rem] table-fixed border-collapse text-[0.9375rem]" onMouseLeave={() => setOver(null)}>
         <thead>
           <tr>
-            <th className="w-68 p-4 text-left font-medium lg:pl-6">Solution</th>
+            <th className="sticky left-0 z-10 w-68 bg-white p-4 text-left align-bottom font-medium leading-tight lg:pl-6">Solution</th>
             {industries.map((industry) => (
-              <th key={industry.id} scope="col" className={clsx('px-2 py-4 align-bottom font-medium leading-tight transition-colors', over?.col === industry.id ? 'text-ink' : 'text-soft')}>
-                {industry.name.split(' ').map((word) => <span key={word} className="whitespace-nowrap">{word} </span>)}
+              <th key={industry.id} scope="col" className={clsx('px-1 py-4 text-center align-bottom font-medium leading-tight transition-colors', over?.col === industry.id ? 'text-ink' : 'text-soft')}>
+                {industry.name.split(' ').map((word) => <Fragment key={word}><span className="whitespace-nowrap">{word}</span> </Fragment>)}
               </th>
             ))}
           </tr>

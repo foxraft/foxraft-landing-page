@@ -12,11 +12,14 @@ export function ProcessPanels() {
   const [active, setActive] = useState(0)
   return (
     <section className="shell band">
-      <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-        <h2 className="max-w-[18ch] text-title">From a problem to a number you can check</h2>
-        <Link href="/how-we-work" className="textlink shrink-0 self-start lg:self-auto">Walk through the method</Link>
+      <div className="grid gap-x-16 gap-y-6 lg:grid-cols-12 lg:items-end">
+        <h2 className="max-w-[20ch] text-title lg:col-span-7">How we turn your problem into a result you can measure</h2>
+        <div className="lg:col-span-5">
+          <p className="max-w-[46ch] text-lead text-soft">We agree what “done” means before we build anything. Then we run the work, check it against that standard and bill only for what meets it.</p>
+          <Link href="/how-we-work" className="textlink mt-5 inline-block">Walk through the method</Link>
+        </div>
       </div>
-      <ol className="mt-12 flex flex-col gap-2 lg:h-[27rem] lg:flex-row">
+      <ol className="mt-12 flex flex-col gap-2 lg:mt-16 lg:h-[27rem] lg:flex-row">
         {processSteps.map((step, index) => {
           const open = index === active
           return (

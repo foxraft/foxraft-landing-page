@@ -27,7 +27,7 @@ All content lives in `src/data`, away from the components. The types in `src/typ
 | Case studies | `src/data/case-studies.ts` |
 | Product, Service and Results as a Service, and the pricing examples | `src/data/delivery.ts` |
 | The five steps and the questions | `src/data/process.ts` |
-| Hero examples, layers and impact figures | `src/data/home.ts` |
+| Hero examples and layers | `src/data/home.ts` |
 | "Definition of done" exercise | `src/data/definition.ts` |
 | About page exercises | `src/data/about.ts` |
 | Name, tagline, address and menu | `src/data/site.ts` |

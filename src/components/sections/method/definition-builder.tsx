@@ -47,7 +47,7 @@ export function DefinitionBuilder() {
       <div className={clsx('flex flex-col justify-between gap-10 p-6 transition-colors duration-300 lg:p-10', clauses.length ? 'bg-fox' : 'bg-paper')}>
         <div aria-live="polite" className="lg:min-h-72">
           <AnimatePresence mode="wait" initial={false}>
-            <motion.p key={sentence} initial={{ opacity: 0.4 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }} className="font-display text-[clamp(1.75rem,1.3rem+1.8vw,2.75rem)] font-medium leading-[1.12] tracking-[-0.03em]">
+            <motion.p key={sentence} initial={{ opacity: 0.4 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }} className="font-display text-[clamp(1.5rem,1.2rem+1.1vw,2.1rem)] font-medium leading-[1.12] tracking-[-0.03em]">
               {sentence || 'Choose at least one check. If nothing can be checked, nobody can agree that it’s done.'}
             </motion.p>
           </AnimatePresence>

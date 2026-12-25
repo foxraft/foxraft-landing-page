@@ -13,23 +13,26 @@ export const metadata = pageMeta({
 })
 
 const layers = [
-  { title: 'One tool does one job', text: 'Document reading turns a scan into fields. On its own, that leaves you with a spreadsheet and the same amount of work.' },
-  { title: 'A few together run a process', text: 'Add matching, rule checks and an approval queue, and most invoices can travel from inbox to ledger without help.' },
-  { title: 'People make it dependable', text: 'Someone settles the odd cases and checks a sample. That’s when you can promise a result, and put a price on it.' },
+  { title: 'Buy a single tool', text: 'Need one job done? Document reading, for example, turns scans into fields. You pay for that tool alone and use it your way.' },
+  { title: 'Join a few together', text: 'Add matching, rule checks and an approval queue, and most invoices can travel from inbox to ledger without help.' },
+  { title: 'Hand over the whole job', text: 'Our people settle the odd cases and check a sample. You stop paying for tools and pay for each finished result.' },
 ]
 
 export default function ToolsPage() {
   return (
     <>
-      <PageHero title="A tool is only as useful as what you join it to">
-        <p>These are the {tools.length} capabilities we build with. Pick a few and watch which solutions they add up to.</p>
+      <PageHero title="Tools that each do one job well">
+        <p>Buy one on its own, or combine several. Pick from these {tools.length} and watch which solutions they add up to.</p>
       </PageHero>
       <section className="shell pb-24 lg:pb-32">
         <Suspense fallback={<ToolBuilder />}><ToolBuilderFromUrl /></Suspense>
       </section>
       <section className="border-t border-line bg-paper">
         <div className="shell band">
-          <h2 className="max-w-[17ch] text-title">Why we don’t sell them one by one</h2>
+          <div className="grid gap-x-16 gap-y-6 lg:grid-cols-12 lg:items-end">
+            <h2 className="max-w-[18ch] text-title lg:col-span-7">Start with one tool. Add more when you need to.</h2>
+            <p className="max-w-[46ch] text-lead text-soft lg:col-span-5">If one tool solves it, that’s all you need to buy. If the job is bigger, we can join tools together or take the work on for you.</p>
+          </div>
           <ol className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-3 lg:mt-16">
             {layers.map((layer, index) => (
               <li key={layer.title}>
@@ -41,10 +44,10 @@ export default function ToolsPage() {
               </li>
             ))}
           </ol>
-          <Link href="/#raas" className="textlink mt-12 inline-block">See how that becomes Results as a Service</Link>
+          <Link href="/#raas" className="textlink mt-12 inline-block">See how Results as a Service works</Link>
         </div>
       </section>
-      <FinalCta title="Skip the tools. Tell us the problem." />
+      <FinalCta title="Not sure which tool you need? Tell us the problem." />
     </>
   )
 }
