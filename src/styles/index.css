@@ -1,0 +1,172 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Host Grotesk';
+  src: url('@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+/* Arial, resized to match, so nothing moves when the real font arrives. */
+@font-face {
+  font-family: 'Host Grotesk Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 104.1%;
+  ascent-override: 97%;
+  descent-override: 30.7%;
+  line-gap-override: 0%;
+}
+
+/* The whole palette. Everything else is black or white at part strength. */
+@theme {
+  --color-*: initial;
+  --color-black: #000;
+  --color-white: #fff;
+  --color-fox: #ff6a2b;
+
+  --font-*: initial;
+  --font-sans: 'Host Grotesk', 'Host Grotesk Fallback', Arial, sans-serif;
+
+  --text-*: initial;
+  --text-hero: clamp(3.35rem, min(8.7vw, 14.5svh), 10rem);
+  --text-hero--line-height: 0.98;
+  --text-hero--letter-spacing: -0.042em;
+  --text-title: clamp(2.6rem, 1.4rem + 4.3vw, 6rem);
+  --text-title--line-height: 1;
+  --text-title--letter-spacing: -0.038em;
+  --text-bill: clamp(1.5rem, min(8.7vw, 1.15rem + 3.2vw), 5.5rem);
+  --text-bill--line-height: 1.1;
+  --text-bill--letter-spacing: -0.035em;
+  --text-big: clamp(1.9rem, 1.3rem + 2vw, 3.4rem);
+  --text-big--line-height: 1.04;
+  --text-big--letter-spacing: -0.03em;
+  --text-head: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+  --text-head--line-height: 1.16;
+  --text-head--letter-spacing: -0.02em;
+  --text-lead: clamp(1.15rem, 1.06rem + 0.42vw, 1.45rem);
+  --text-lead--line-height: 1.42;
+  --text-lead--letter-spacing: -0.008em;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.5;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.45;
+
+  --radius-*: initial;
+  --shadow-*: initial;
+  --spacing-gutter: clamp(1.25rem, 4.2vw, 4.25rem);
+  --spacing-section: clamp(5rem, 10vw, 10.5rem);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-snap: cubic-bezier(0.3, 1.45, 0.5, 1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-tint: var(--tint);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+}
+
+@layer base {
+  [data-tone='black'] {
+    --bg: #000; --fg: #fff; --soft: rgb(255 255 255 / 0.68); --line: rgb(255 255 255 / 0.22); --tint: rgb(255 255 255 / 0.1);
+    --accent: #ff6a2b; --on-accent: #000; --head: #ff6a2b; --ring: #ff6a2b;
+  }
+  [data-tone='white'] {
+    --bg: #fff; --fg: #000; --soft: rgb(0 0 0 / 0.64); --line: rgb(0 0 0 / 0.18); --tint: rgb(0 0 0 / 0.06);
+    --accent: #ff6a2b; --on-accent: #000; --head: #ff6a2b; --ring: #000;
+  }
+  [data-tone='fox'] {
+    --bg: #ff6a2b; --fg: #000; --soft: rgb(0 0 0 / 0.8); --line: rgb(0 0 0 / 0.3); --tint: rgb(0 0 0 / 0.09);
+    --accent: #000; --on-accent: #fff; --head: #fff; --ring: #000;
+  }
+
+  html { scroll-padding-top: 4rem; background: #000; -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); font-size: var(--text-base); line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, summary, [role='radio'], [role='checkbox'] { cursor: pointer; }
+  :disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+  [tabindex='-1']:focus-visible { outline: none; }
+  ::selection { background: #ff6a2b; color: #000; }
+  [data-tone='fox'] ::selection { background: #000; color: #fff; }
+  input, textarea { border-radius: 0; }
+  input::placeholder, textarea::placeholder { color: var(--soft); opacity: 1; }
+}
+
+/* The mark. A plain x is work to do. When the work is done, the top of the x
+   fills in and becomes the fox. Both shapes are the logo's own geometry. */
+@layer components {
+  .mark { forced-color-adjust: none; position: relative; display: inline-block; aspect-ratio: 103.6 / 112.7; flex: none; }
+  .mark > i { position: absolute; inset: 0; background: currentColor; }
+  /* The halves overlap where they cross, so the x is clean at any size. The fox hides both cuts. */
+  .mark > i:first-child { clip-path: polygon(0% 100%, 39.94% 40.82%, 60.06% 40.82%, 100% 100%, 76.35% 100%, 50% 61.31%, 23.65% 100%); }
+  .mark > i:last-child {
+    clip-path: polygon(0% 0%, 23.65% 0%, 50% 38.69%, 50% 38.69%, 76.35% 0%, 100% 0%, 82.58% 25.82%, 60.06% 59.18%, 39.94% 59.18%, 17.42% 25.82%);
+    transition: clip-path 0.42s var(--ease-snap), background-color 0.24s linear;
+  }
+  .mark[data-state='fox'] > i:last-child {
+    background: var(--head);
+    clip-path: polygon(1.74% 0%, 13.32% 8.16%, 31.56% 20.94%, 68.44% 20.94%, 86.68% 8.16%, 98.26% 0%, 98.26% 25.82%, 50% 75.78%, 50% 75.78%, 1.74% 25.82%);
+  }
+  /* The top half on its own comes to a point. */
+  .mark[data-state='half'] > i:last-child {
+    clip-path: polygon(0% 0%, 23.65% 0%, 50% 38.69%, 50% 38.69%, 76.35% 0%, 100% 0%, 82.58% 25.82%, 50% 74.09%, 50% 74.09%, 17.42% 25.82%);
+  }
+  .fox-head { clip-path: polygon(0% 0%, 30.9% 27.6%, 69.1% 27.6%, 100% 0%, 100% 34.1%, 50% 100%, 0% 34.1%); aspect-ratio: 100 / 85.4; }
+
+  /* Buttons fill from the left on hover. */
+  .btn { position: relative; isolation: isolate; overflow: hidden; transition: color 0.22s linear; }
+  .btn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--fill, var(--fg)); transform: scaleX(0); transform-origin: left; transition: transform 0.36s var(--ease-out); }
+  .btn .arrow { transition: transform 0.36s var(--ease-out); }
+
+  .link { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size 0.36s var(--ease-out); }
+  @media (hover: hover) { .link:hover { background-size: 0 1px; background-position: 100% 100%; } }
+
+  /* A hidden 0 gives each digit its size and baseline. The column of ten slides behind it. */
+  .digit { position: relative; display: inline-block; clip-path: inset(0 -0.1em); }
+  .digit::before { content: '0'; visibility: hidden; }
+  .digit > span { position: absolute; inset: 0 0 auto; transform: translateY(calc(var(--d) * -10%)); transition: transform 0.55s var(--ease-out); }
+  .digit > span > b { display: block; font-weight: inherit; text-align: center; }
+
+  /* Paid for but not useful. */
+  .hatch { background-image: repeating-linear-gradient(-58deg, currentColor 0 1.5px, transparent 1.5px 7px); }
+
+  /* The fox nods when you point at the logo. */
+  .logo-head { transform-box: fill-box; transform-origin: 50% 100%; }
+  @media (hover: hover) { a:hover > svg > g > .logo-head { animation: nod 0.6s var(--ease-out); } }
+  @keyframes nod { 25% { transform: rotate(-9deg); } 60% { transform: rotate(6deg); } }
+
+  /* Section headings rise into place as they scroll in. Browsers without this just show them. */
+  @supports (animation-timeline: view()) {
+    h2.text-title, h2.text-hero { animation: heading linear both; animation-timeline: view(); animation-range: entry 0% entry 130%; }
+    @keyframes heading { from { transform: translateY(1.1em); opacity: 0; } to { transform: none; opacity: 1; } }
+  }
+
+  .rise { animation: rise 0.7s var(--ease-out) both; }
+  @keyframes rise { from { transform: translateY(0.22em); clip-path: inset(0 0 100% 0); } to { transform: none; clip-path: inset(-0.2em -0.2em -0.3em -0.2em); } }
+}
+
+/* Outside the layers, so it wins over a button's own text colour. */
+@media (hover: hover) {
+  .btn:hover:not(:disabled)::before { transform: none; }
+  .btn:hover:not(:disabled) { color: var(--on-fill, var(--bg)); }
+  .btn:hover .arrow { transform: translateX(0.3rem); }
+}
+
+/* Moving between pages: the new page rises over the old one. The header stays. */
+@view-transition { navigation: auto; }
+::view-transition-group(root) { animation-duration: 0.44s; }
+::view-transition-old(root) { animation: page-out 0.44s var(--ease-out) both; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: page-in 0.44s var(--ease-out) both; mix-blend-mode: normal; }
+::view-transition-old(header), ::view-transition-new(header) { animation-duration: 0.2s; }
+@keyframes page-out { to { transform: translateY(-4rem); } }
+@keyframes page-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  @view-transition { navigation: none; }
+}

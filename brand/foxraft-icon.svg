@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
-  <!-- foxraft icon: the fox-head x from logo C on a full-bleed ink square.
-       Full bleed on purpose: social sites and iOS crop to a circle or rounded square themselves.
-       The mark is 60% of the height, well inside a circle crop, nudged down 12 units so it looks centred. -->
-  <rect width="1000" height="1000" fill="#151311"/>
-  <g transform="translate(233.8 212) scale(5.3239)">
-    <path fill="#f4efe6" d="M-1.8 112.7 50 29.2 101.8 112.7H77.3L50 69.1 22.7 112.7z"/>
-    <path fill="#ff6a2b" d="M0 0l30.9 23.6h38.2L100 0v29.1L50 85.4 0 29.1z"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><rect width="1000" height="1000" fill="#000"/><g transform="translate(233.8 212) scale(5.3239)"><path fill="#fff" d="M-1.8 112.7 50 29.2 101.8 112.7H77.3L50 69.1 22.7 112.7z"/><path fill="#ff6a2b" d="M0 0l30.9 23.6h38.2L100 0v29.1L50 85.4 0 29.1z"/></g></svg>
