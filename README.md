@@ -1,51 +1,58 @@
 # foxraft.com
 
-The foxraft website: React, TypeScript, Tailwind CSS, Radix and Motion, built with Vite into plain files.
+The Foxraft website. Next.js (App Router), TypeScript, Tailwind CSS and Motion, exported to plain files.
 
 ## Run it
 
 ```bash
 npm install
-npm run dev       # work on it, with live reload
+npm run dev       # work on it, with live reload, at localhost:3000
 npm run build     # make the finished site in dist/
-npm run preview   # see dist/ the way the live host serves it
-npm run check     # type-check
+npm run preview   # see dist/ the way a static host serves it, at localhost:4320
+npm run check     # type-check and lint
 ```
 
 Needs Node 20.19 or newer. A push to `main` puts the site live.
 
+## Change the content
+
+All content lives in `src/data`, away from the components. The types in `src/types` tell you what each entry needs.
+
+| To change | Edit |
+|---|---|
+| Solutions (each entry gets its own page) | `src/data/solutions.ts` |
+| Products | `src/data/products.ts` |
+| Tools | `src/data/tools.ts` |
+| Industries | `src/data/industries.ts` |
+| Case studies | `src/data/case-studies.ts` |
+| Product, Service and Results as a Service, and the pricing examples | `src/data/delivery.ts` |
+| The five steps and the questions | `src/data/process.ts` |
+| Hero examples, layers and impact figures | `src/data/home.ts` |
+| "Definition of done" exercise | `src/data/definition.ts` |
+| About page exercises | `src/data/about.ts` |
+| Name, tagline, address and menu | `src/data/site.ts` |
+
+A new solution appears in the directory, filters, industry pages, tool builder and sitemap by itself. A new product also needs a demo, listed in `src/app/products/page.tsx`.
+
 ## Connect the contact form
 
-Open `src/lib/settings.ts` and fill in one of these:
+The form is in preview until it has somewhere to send enquiries, and it tells visitors that nothing was sent. To connect it, set this when building:
 
-- `formEndpoint`: the address a form service such as Formspree gives you. Briefs arrive in your inbox.
-- `email`: your address. The visitor's own email app opens with the brief written.
+```
+NEXT_PUBLIC_ENQUIRY_ENDPOINT=https://your-endpoint
+```
 
-While both are empty, the contact page tells visitors that nothing was sent.
+It sends a JSON `POST` with `name`, `email`, `company`, `industry`, `problem`, `model` and `more`. The checks and the sending code are in `src/lib/enquiry.ts`.
 
-## Where things are
+## Design rules
 
-| What | Where |
-|---|---|
-| Example jobs | `src/content/jobs.ts` |
-| Questions and answers | `src/content/questions.ts` |
-| Ways to buy, and the "Would we take it?" cards | `src/content/ways.ts` |
-| Product demos' data | `src/content/products.ts` |
-| Fit check questions and scoring | `src/content/fit.ts` |
-| Page titles, descriptions and addresses | `src/lib/pages.ts` |
-| Colours, type sizes and the x-to-fox mark | `src/styles/index.css` |
-| Logo and profile pictures | `brand/` |
-| The logo drawn on the page | `src/components/mark.tsx` |
-
-## Rules of the design
-
-- Three colours: black, white and fox orange `#ff6a2b`. Nothing else, apart from black or white at part strength.
-- Orange is a fill with black on it, or text on black. It's never text on white, where it's too faint to read.
-- A plain **x** is work to do. The **fox** is work that's done. Use them for that and nothing else.
-- Made-up data is labelled as made up.
+- Colours are set once, at the top of `src/app/globals.css`. White first, fox orange `#f47735` for emphasis.
+- Text on orange is always ink. Orange is never used for small text on white, because it's too faint to read.
+- The fox head marks a delivered result. Don't use it as decoration.
+- Anything made up (prices, figures, case studies) says so next to it.
 
 ## Good to know
 
-- The logo is a redraw of the designer's direction C. When their final file arrives, replace the files in `brand/` and `public/`, and the shapes in `src/components/mark.tsx`.
-- Pages end in `.html` because the host serves exact file names only. `/services` would be "Not Found".
-- Every build gives scripts and styles new names, so visitors never get an old version from their browser.
+- `brand/` holds the original logo files. The logo on the page is drawn in `src/components/brand/logo.tsx`.
+- `public/*.html` redirect the old site's addresses to the new ones.
+- The fonts, Funnel Display and Funnel Sans, are in `src/fonts` under the SIL Open Font License.

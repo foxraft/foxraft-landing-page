@@ -3,7 +3,7 @@
 import { execSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 
-const needed = ['vite', '@vitejs/plugin-react', '@tailwindcss/vite', 'react', 'radix-ui', 'motion']
+const needed = ['next', 'react', 'react-dom', 'motion', 'tailwindcss', '@tailwindcss/postcss', 'typescript']
 const missing = needed.filter((name) => !existsSync(new URL(`../node_modules/${name}/package.json`, import.meta.url)))
 
 if (missing.length) {
