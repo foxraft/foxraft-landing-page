@@ -17,7 +17,7 @@ export function Logo({ className, title }: { className?: string; title?: string 
       </g>
       <g transform="translate(173.8 -112.7)">
         <path fill="currentColor" d={LEGS} />
-        <path className="fill-fox" d={HEAD} />
+        <path className="logo-head fill-fox" d={HEAD} />
       </g>
     </svg>
   )
