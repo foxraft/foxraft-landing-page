@@ -123,18 +123,6 @@ export interface Product {
   tools: ToolId[]
 }
 
-export interface CaseStudy {
-  id: string
-  title: string
-  setting: string
-  industry: IndustryId
-  solution: string
-  before: string
-  after: string
-  measures: { label: string; before: string; after: string }[]
-  paidFor: string
-}
-
 export interface ProcessStep {
   number: string
   name: string

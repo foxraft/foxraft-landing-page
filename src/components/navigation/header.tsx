@@ -47,13 +47,13 @@ export function Header() {
     <header className={clsx('sticky top-0 z-40 border-b bg-white transition-colors duration-200', scrolled || open ? 'border-line' : 'border-transparent')}>
       <div className="shell flex h-18 items-center justify-between gap-6">
         <Link href="/" aria-label="Foxraft home" className="-m-2 p-2" onClick={() => setOpenedAt(null)}>
-          <Logo className="h-8 w-auto" />
+          <Logo className={clsx('h-8 w-auto origin-left transition-transform duration-300 ease-out', scrolled && 'lg:scale-[0.88]')} />
         </Link>
 
         <nav aria-label="Main" className="hidden h-full lg:block">
           <ul className="flex h-full items-stretch gap-1">
             {mainNav.map((item) => (
-              <li key={item.href} className="relative">
+              <li key={item.href} className="group relative">
                 <Link
                   href={item.href}
                   aria-current={active(item.href) ? 'page' : undefined}
@@ -61,6 +61,7 @@ export function Header() {
                 >
                   {item.label}
                 </Link>
+                {!active(item.href) && <span aria-hidden="true" className="absolute inset-x-3 -bottom-px h-[3px] origin-left scale-x-0 bg-ink transition-transform duration-300 ease-out group-hover:scale-x-100" />}
                 {active(item.href) && <motion.span layoutId="nav-active" className="absolute inset-x-3 -bottom-px h-[3px] bg-fox" transition={{ type: 'spring', bounce: 0.15, duration: 0.5 }} />}
               </li>
             ))}

@@ -24,10 +24,9 @@ All content lives in `src/data`, away from the components. The types in `src/typ
 | Products | `src/data/products.ts` |
 | Tools | `src/data/tools.ts` |
 | Industries | `src/data/industries.ts` |
-| Case studies | `src/data/case-studies.ts` |
-| Product, Service and Results as a Service, and the pricing examples | `src/data/delivery.ts` |
+| Product, Service and Results as a Service | `src/data/delivery.ts` |
 | The five steps and the questions | `src/data/process.ts` |
-| Hero examples and layers | `src/data/home.ts` |
+| Everything on the homepage (hero sheets, demo scenarios, before and after examples) | `src/data/landing.ts` |
 | "Definition of done" exercise | `src/data/definition.ts` |
 | About page exercises | `src/data/about.ts` |
 | Name, tagline, address and menu | `src/data/site.ts` |
@@ -55,4 +54,5 @@ It sends a JSON `POST` with `name`, `email`, `company`, `industry`, `problem`, `
 
 - `brand/` holds the original logo files. The logo on the page is drawn in `src/components/brand/logo.tsx`.
 - `public/*.html` redirect the old site's addresses to the new ones.
-- The fonts, Funnel Display and Funnel Sans, are in `src/fonts` under the SIL Open Font License.
+- The font, Geist, is in `src/fonts` under the SIL Open Font License.
+- The homepage sections are in `src/components/sections/landing`.

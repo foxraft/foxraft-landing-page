@@ -1,12 +1,10 @@
-import { FinalCta } from '@/components/sections/final-cta'
-import { CaseStudies } from '@/components/sections/home/case-studies'
-import { Featured } from '@/components/sections/home/featured'
-import { Hero } from '@/components/sections/home/hero'
-import { OfferStack } from '@/components/sections/home/offer-stack'
-import { ProcessPanels } from '@/components/sections/home/process-panels'
-import { Raas } from '@/components/sections/home/raas'
-import { Statement } from '@/components/sections/home/statement'
-import { Questions } from '@/components/sections/questions'
+import { Closing } from '@/components/sections/landing/closing'
+import { Ecosystem } from '@/components/sections/landing/ecosystem'
+import { Hero } from '@/components/sections/landing/hero'
+import { HowItRuns } from '@/components/sections/landing/how-it-runs'
+import { OutcomeDemo } from '@/components/sections/landing/outcome-demo'
+import { Results } from '@/components/sections/landing/results'
+import { WhatWeDeliver } from '@/components/sections/landing/what-we-deliver'
 import { site } from '@/data/site'
 import { pageMeta } from '@/lib/metadata'
 
@@ -16,14 +14,12 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Statement />
-      <OfferStack />
-      <Raas />
-      <Featured />
-      <ProcessPanels />
-      <CaseStudies />
-      <Questions />
-      <FinalCta />
+      <OutcomeDemo />
+      <WhatWeDeliver />
+      <Ecosystem />
+      <Results />
+      <HowItRuns />
+      <Closing />
     </>
   )
 }

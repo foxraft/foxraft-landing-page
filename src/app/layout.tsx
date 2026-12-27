@@ -9,15 +9,10 @@ import { Header } from '@/components/navigation/header'
 import { site } from '@/data/site'
 import './globals.css'
 
-const display = localFont({
-  src: '../fonts/funnel-display.woff2',
-  weight: '300 800',
-  variable: '--font-funnel-display',
-})
-const sans = localFont({
-  src: '../fonts/funnel-sans.woff2',
-  weight: '300 800',
-  variable: '--font-funnel-sans',
+const geist = localFont({
+  src: '../fonts/geist.woff2',
+  weight: '100 900',
+  variable: '--font-geist',
 })
 
 export const metadata: Metadata = {
@@ -42,7 +37,7 @@ const organisation = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`} data-scroll-behavior="smooth">
+    <html lang="en" className={geist.variable} data-scroll-behavior="smooth">
       <body>
         <noscript>
           <style>{'[data-reveal]{opacity:1!important;transform:none!important}'}</style>
