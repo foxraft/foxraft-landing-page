@@ -24,35 +24,47 @@ All content lives in `src/data`, away from the components. The types in `src/typ
 | Products | `src/data/products.ts` |
 | Tools | `src/data/tools.ts` |
 | Industries | `src/data/industries.ts` |
-| Product, Service and Results as a Service | `src/data/delivery.ts` |
-| The five steps and the questions | `src/data/process.ts` |
-| Everything on the homepage (hero sheets, demo scenarios, before and after examples) | `src/data/landing.ts` |
+| The three labels: Available today, Built per engagement, Platform direction | `src/data/status.ts` |
+| The six organizational problems on Solutions | `src/data/problems.ts` |
+| The five phases, the plan and the questions on How we work | `src/data/engagement.ts` |
+| Everything on the homepage (architecture, capabilities, deployment, lifecycle, industry examples) | `src/data/platform.ts` |
 | "Definition of done" exercise | `src/data/definition.ts` |
-| About page exercises | `src/data/about.ts` |
+| About page | `src/data/about.ts` |
 | Name, tagline, address and menu | `src/data/site.ts` |
 
 A new solution appears in the directory, filters, industry pages, tool builder and sitemap by itself. A new product also needs a demo, listed in `src/app/products/page.tsx`.
 
 ## Connect the contact form
 
-The form is in preview until it has somewhere to send enquiries, and it tells visitors that nothing was sent. To connect it, set this when building:
+Set at least one of these when building. In Amplify they go under Environment variables, and a redeploy picks them up.
 
 ```
 NEXT_PUBLIC_ENQUIRY_ENDPOINT=https://your-endpoint
+NEXT_PUBLIC_CONTACT_EMAIL=hello@example.com
 ```
 
-It sends a JSON `POST` with `name`, `email`, `company`, `industry`, `problem`, `model` and `more`. The checks and the sending code are in `src/lib/enquiry.ts`.
+- **Endpoint:** the form sends a JSON `POST` with `name`, `email`, `company`, `industry`, `problem`, `stage` and `more`. If it fails, visitors keep their answers and can use the email address, if there is one.
+- **Email only:** the form opens the visitor's own mail app with their answers filled in. The address also appears on the page.
+- **Neither:** the page says enquiries aren't open yet, before anyone starts typing.
+
+Both values end up in the page, so don't put anything secret in them. The checks and the sending code are in `src/lib/enquiry.ts`.
 
 ## Design rules
 
-- Colours are set once, at the top of `src/app/globals.css`. White first, fox orange `#f47735` for emphasis.
-- Text on orange is always ink. Orange is never used for small text on white, because it's too faint to read.
+- Colours are set once, at the top of `src/app/globals.css`. Fox orange `#f47735` is for emphasis.
+- There are two grounds. Products and Tools are still white. Everything else is dark.
+- To make a page dark, wrap it in `NightPage` and export `nightViewport`. `night` redefines the shared colours (`ink`, `soft`, `line`, `paper`, `white`), so shared components need no changes. `day` switches a light area back.
+- Text on orange is always ink. Orange is never used for small text on white, because it's too faint to read. On the dark ground it's fine.
 - The fox head marks a delivered result. Don't use it as decoration.
-- Anything made up (prices, figures, case studies) says so next to it.
+- Anything made up says so next to it. Don't publish prices.
+- Anything on offer carries a status: `<Status id="engagement" />`, or `<Note status="direction">` with a line of text. List something under Available today only if Foxraft can deliver it now.
+- Hosting, model ownership, data separation and security are set in each agreement. Describe them as design aims, not promises.
 
 ## Good to know
 
 - `brand/` holds the original logo files. The logo on the page is drawn in `src/components/brand/logo.tsx`.
 - `public/*.html` redirect the old site's addresses to the new ones.
 - The font, Geist, is in `src/fonts` under the SIL Open Font License.
-- The homepage sections are in `src/components/sections/landing`.
+- `src/components/ui` has the page building blocks (`Intro`, `Section`, `SectionHead`, `Choices`, `Button`), and `src/components/sections/closing.tsx` ends every dark page.
+- `src/components/drawing` has the technical drawings. `iso.tsx` is the isometric kit, `raft.tsx` and `stack.tsx` are built from it, and `Live` runs loops only while they're on screen. `execution-map.tsx` is kept for future platform pages and isn't used yet.
+- The rest of `src/components/sections` is one folder per page.

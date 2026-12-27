@@ -1,42 +1,46 @@
 import { Suspense } from 'react'
-import { PageHero } from '@/components/layout/page-hero'
 import { EnquiryForm, EnquiryFormFromUrl } from '@/components/sections/contact/enquiry-form'
-import { pageMeta } from '@/lib/metadata'
+import { Intro } from '@/components/ui/intro'
+import { NightPage, Section } from '@/components/ui/section'
+import { channel, contactEmail } from '@/lib/enquiry'
+import { nightViewport, pageMeta } from '@/lib/metadata'
 
 export const metadata = pageMeta({
   title: 'Contact',
-  description: 'Tell Foxraft about the problem you want solved and how you’d prefer to work together.',
+  description: 'Tell Foxraft how your organization works today and what you’d like to be different.',
   path: '/contact',
 })
+export const viewport = nightViewport
 
 const next = [
   { title: 'We read it', text: 'A person does, and we’ll say so if it isn’t something we can help with.' },
-  { title: 'We ask a few questions', text: 'A short call about how the work happens today and what it costs you.' },
-  { title: 'You get a one-page plan', text: 'It covers the result, what counts as done and an indicative price.' },
+  { title: 'We talk it through', text: 'A short call about how the work happens today, what you’d like to change and what we can deliver now.' },
+  { title: 'You get a written outline', text: 'It covers the outcome, the first phase, and its deliverables and cost. You decide whether to go ahead.' },
 ]
 
 export default function ContactPage() {
   return (
-    <>
-      <PageHero title="Tell us what isn’t working">
-        <p>You don’t need a brief or a budget. A few honest sentences about the problem are enough to start.</p>
-      </PageHero>
-      <section className="shell pb-24 lg:pb-32">
-        <Suspense fallback={<EnquiryForm />}><EnquiryFormFromUrl /></Suspense>
-      </section>
-      <section className="border-t border-line bg-paper">
-        <div className="shell band">
-          <h2 className="text-title">What happens next</h2>
-          <ol className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
-            {next.map((step, index) => (
-              <li key={step.title} className="border-t-2 border-ink pt-5 md:row-span-2 md:grid md:grid-rows-subgrid md:gap-y-0">
-                <h3 className="flex gap-2.5 text-head"><span className="tabular-nums text-mute">{index + 1}</span> {step.title}</h3>
-                <p className="mt-3 max-w-[38ch] text-lead text-soft">{step.text}</p>
-              </li>
-            ))}
-          </ol>
+    <NightPage>
+      <Intro title={<span className="block max-w-[14ch]">Tell us what isn’t working</span>}>
+        <p>You don’t need a brief. A few honest sentences about how the work happens today are enough to start.</p>
+        {channel !== 'preview' && contactEmail && <p>Prefer email? Write to <a href={`mailto:${contactEmail}`} className="textlink text-ink">{contactEmail}</a>.</p>}
+      </Intro>
+      <section className="border-t border-line" aria-label="Enquiry form">
+        <div className="shell pb-24 pt-12 lg:pb-32 lg:pt-16">
+          <Suspense fallback={<EnquiryForm />}><EnquiryFormFromUrl /></Suspense>
         </div>
       </section>
-    </>
+      <Section titled="next-title" deck>
+        <h2 id="next-title" className="text-plate">What happens next</h2>
+        <ol className="mt-12 lg:mt-16">
+          {next.map((step) => (
+            <li key={step.title} className="grid gap-x-8 gap-y-3 border-t border-line py-8 lg:grid-cols-12 lg:py-10">
+              <h3 className="text-title lg:col-span-6">{step.title}</h3>
+              <p className="max-w-[46ch] text-lead text-soft lg:col-span-6 lg:pt-1.5">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+    </NightPage>
   )
 }

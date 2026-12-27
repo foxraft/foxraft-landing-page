@@ -9,9 +9,9 @@
   --color-paper: #f5f5f3;
   --color-fox: #f47735;
   --color-ember: #e65e24;
-  /* Light orange, for the parts of a drawing that are already done. */
-  --color-peach: #fff1e8;
   --color-ink: #171717;
+  /* The same black, for text on orange. It never changes with the ground. */
+  --color-coal: #171717;
   /* The brand grey. For large type only: it is 4.48:1 on white. */
   --color-mute: #777777;
   /* The same grey, dark enough to read at small sizes on white and paper. */
@@ -20,20 +20,28 @@
   /* Edges of things you type into or switch, which need 3:1. */
   --color-edge: #8d8d89;
 
+  /* The dark homepage, header and footer. */
+  --color-night: #111315;
+  --color-deck: #191c1f;
+  --color-raised: #222629;
+  --color-bone: #f4f4f2;
+  --color-ash: #a0a3a5;
+  --color-seam: #303437;
+
   --font-*: initial;
   --font-display: var(--font-geist), 'Arial', sans-serif;
   --font-sans: var(--font-geist), 'Arial', sans-serif;
 
-  /* Homepage only: the headline, then the section titles. */
-  --text-giant: clamp(3.35rem, 9vw, 8.6rem);
-  --text-giant--line-height: 0.94;
-  --text-giant--letter-spacing: -0.06em;
+  /* Dark pages: the headline, the section titles, and the closing line. */
+  --text-mast: clamp(2.7rem, 1.2rem + 6.05vw, 7.3rem);
+  --text-mast--line-height: 0.96;
+  --text-mast--letter-spacing: -0.052em;
+  --text-plate: clamp(2.3rem, 1.35rem + 3.5vw, 4.75rem);
+  --text-plate--line-height: 1;
+  --text-plate--letter-spacing: -0.045em;
   --text-display: clamp(2.6rem, 1.4rem + 4.4vw, 5.6rem);
   --text-display--line-height: 0.98;
   --text-display--letter-spacing: -0.052em;
-  --text-hero: clamp(2.4rem, 1.3rem + 3.9vw, 4.5rem);
-  --text-hero--line-height: 1;
-  --text-hero--letter-spacing: -0.045em;
   --text-title: clamp(1.9rem, 1.4rem + 1.9vw, 3rem);
   --text-title--line-height: 1.08;
   --text-title--letter-spacing: -0.038em;
@@ -95,15 +103,58 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 2px solid var(--focus, var(--color-ink));
     outline-offset: 3px;
     border-radius: 3px;
   }
 
   ::selection {
     background: var(--color-fox);
-    color: var(--color-ink);
+    color: var(--color-coal);
   }
+}
+
+/* Anything on orange is black, on either ground. */
+@layer components {
+  .bg-fox {
+    --color-ink: var(--color-coal);
+    --color-white: #ffffff;
+    color: var(--color-coal);
+  }
+}
+
+/*
+ * Two grounds. Each one sets the shared colours, so a component written with `ink`, `soft`, `line`, `paper` and `white`
+ * (text, quiet text, rules, a tinted area, a raised surface) works on both.
+ */
+@utility night {
+  --focus: var(--color-fox);
+  --track: var(--color-seam);
+  --color-ink: var(--color-bone);
+  --color-soft: var(--color-ash);
+  --color-mute: var(--color-ash);
+  --color-line: var(--color-seam);
+  --color-paper: var(--color-deck);
+  --color-white: var(--color-raised);
+  --color-edge: #767d82;
+  --radius-lg: 0;
+  background-color: var(--color-night);
+  color: var(--color-ink);
+}
+
+/* A light area inside a dark page. */
+@utility day {
+  --focus: var(--color-ink);
+  --track: #dededa;
+  --color-ink: var(--color-coal);
+  --color-soft: #5f6264;
+  --color-mute: #777777;
+  --color-line: #d9d9d5;
+  --color-paper: #eaeae6;
+  --color-white: #ffffff;
+  --color-edge: #8d8d89;
+  background-color: var(--color-bone);
+  color: var(--color-ink);
 }
 
 @utility shell {
@@ -145,12 +196,12 @@
 .range::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: 3px;
-  background: linear-gradient(var(--color-fox), var(--color-fox)) 0 0 / var(--at) 100% no-repeat, #dededa;
+  background: linear-gradient(var(--color-fox), var(--color-fox)) 0 0 / var(--at) 100% no-repeat, var(--track, #dededa);
 }
 .range::-moz-range-track {
   height: 6px;
   border-radius: 3px;
-  background: #dededa;
+  background: var(--track, #dededa);
 }
 .range::-moz-range-progress {
   height: 6px;
@@ -202,12 +253,6 @@
   }
 }
 
-@keyframes draw {
-  from {
-    transform: scaleX(0);
-  }
-}
-
 /* The fox in the wordmark nods when you point at the logo link. */
 .logo-head {
   transform-box: fill-box;
@@ -224,6 +269,100 @@
   }
   60% {
     transform: rotate(6deg);
+  }
+}
+
+/* Behind the page too, so overscroll and the see-through header stay dark. */
+body:has(.page-night) {
+  background: var(--color-night);
+}
+/* Isometric drawings. Each solid has a top, a left and a right face, coloured from these. */
+.iso {
+  --top: #282d31;
+  --left: #1d2124;
+  --right: #15181a;
+  --edge: #4a5156;
+}
+.iso-paper {
+  --top: #f4f4f2;
+  --left: #e6e6e2;
+  --right: #dadad5;
+  --edge: #171717;
+}
+.iso-lit {
+  --top: #3b2c24;
+  --left: #2a2220;
+  --right: #1f1a19;
+  --edge: var(--color-fox);
+}
+.iso-fox {
+  --top: var(--color-fox);
+  --left: #c95a22;
+  --right: #a84817;
+  --edge: #ffa06c;
+}
+.iso path:not([pathLength]),
+.iso circle {
+  vector-effect: non-scaling-stroke;
+}
+.iso-top,
+.iso-left,
+.iso-right,
+.iso-mark {
+  stroke: var(--edge);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  transition: fill 300ms, stroke 300ms;
+}
+.iso-top {
+  fill: var(--top);
+}
+.iso-left {
+  fill: var(--left);
+}
+.iso-right {
+  fill: var(--right);
+}
+.iso-mark {
+  fill: none;
+}
+
+/* Signals along a route, and agents along a track. They run only while their drawing is on screen. */
+.pulse {
+  stroke-dasharray: 7 93;
+  animation: pulse 3.6s linear infinite paused;
+}
+.glide {
+  animation: glide 7s var(--ease-out) infinite paused;
+}
+.blink {
+  animation: blink 4s steps(1) infinite paused;
+}
+[data-live='true'] :is(.pulse, .glide, .blink) {
+  animation-play-state: running;
+}
+@keyframes pulse {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes glide {
+  0%,
+  12%,
+  100% {
+    transform: translate(0, 0);
+  }
+  45%,
+  62% {
+    transform: translate(var(--run-x), var(--run-y));
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0.25;
   }
 }
 

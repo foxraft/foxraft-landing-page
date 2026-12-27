@@ -15,7 +15,7 @@ export function BackToTop() {
         <motion.button
           type="button"
           aria-label="Back to top"
-          className="fixed bottom-5 right-5 z-30 grid size-12 place-items-center rounded-md bg-white shadow-lift ring-1 ring-ink/15 transition-colors hover:bg-fox"
+          className="fixed bottom-5 right-5 z-30 grid size-12 place-items-center rounded-md night shadow-lift ring-1 ring-seam transition-colors hover:text-fox"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 12 }}

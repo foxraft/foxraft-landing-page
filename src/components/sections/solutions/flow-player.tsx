@@ -57,7 +57,7 @@ export function FlowPlayer({ flow, doneWhen }: { flow: FlowStep[]; doneWhen: str
                 </span>
                 <span>
                   <span className="block font-display text-sub font-medium">{entry ? entry.label : 'Result'}</span>
-                  <span className="text-[0.9375rem] text-soft">{entry ? actors[entry.by].name : 'Delivered'}</span>
+                  <span className="text-[0.9375rem] text-soft">{entry ? actors[entry.by].name : 'Done'}</span>
                 </span>
               </button>
             </li>

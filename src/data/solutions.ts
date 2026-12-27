@@ -4,7 +4,7 @@ export const solutionCategories: SolutionCategory[] = ['Sales & Marketing', 'Fin
 
 /**
  * Every solution on the site. Add an entry here and it appears in the
- * directory, gets its own page and joins the sitemap. Prices are illustrative.
+ * directory, gets its own page and joins the sitemap. The use cases are invented.
  */
 export const solutions: Solution[] = [
   {
@@ -21,10 +21,20 @@ export const solutions: Solution[] = [
       { label: 'Start the conversation', detail: 'Send a short, relevant message and handle the replies.', by: 'person' },
       { label: 'Hand over the lead', detail: 'Put qualified replies in your CRM with their full history.', by: 'automation' },
     ],
-    outcomes: ['Sales time goes to companies that fit', 'A written reason behind every lead', 'Cost per qualified lead known in advance'],
+    outcomes: ['Sales time goes to companies that fit', 'A written reason behind every lead', 'A record of what was sent, and why'],
     doneWhen: 'the company fits your criteria, the contact is confirmed and they’ve agreed to talk',
-    delivery: ['results', 'service'],
-    pricing: { kind: 'per-unit', rate: 45, unit: 'qualified lead', units: 'qualified leads', volume: { min: 10, max: 300, step: 10, start: 80 } },
+    connects: 'Your CRM and a shared sales inbox',
+    parts: ['data', 'models', 'agents', 'execution'],
+    rollout: [
+      'Score companies you already know, and compare the reasons with your sales team’s view.',
+      'Contact one small segment, with a person approving every message.',
+      'Add segments once replies meet your criteria.',
+    ],
+    useCases: [
+      { industry: 'manufacturing', text: 'A parts maker looking for distributors in a new region.' },
+      { industry: 'professional-services', text: 'An accounting firm that wants clients of one particular size.' },
+      { industry: 'logistics', text: 'A freight broker looking for shippers on lanes it already runs.' },
+    ],
   },
   {
     slug: 'invoice-processing-automation', name: 'Invoice Processing Automation', category: 'Finance', weight: 100,
@@ -42,12 +52,22 @@ export const solutions: Solution[] = [
     ],
     outcomes: ['Invoices posted within a day of arrival', 'Duplicates stopped before payment', 'A trail for every approval'],
     doneWhen: 'it’s matched, approved under your rules and posted to your ledger',
-    delivery: ['results', 'service', 'product'],
-    pricing: { kind: 'per-unit', rate: 1.5, unit: 'processed invoice', units: 'processed invoices', volume: { min: 100, max: 10000, step: 100, start: 2000 } },
+    connects: 'Your accounting system, purchase orders and invoice inbox',
+    parts: ['data', 'models', 'agents', 'execution', 'governance'],
+    rollout: [
+      'Read last quarter’s invoices and compare the results with what was posted.',
+      'Process one supplier group, with every posting approved by a person.',
+      'Let clean matches post by themselves, under limits your finance team sets.',
+    ],
+    useCases: [
+      { industry: 'manufacturing', text: 'A plant matching supplier invoices to orders and delivery notes.' },
+      { industry: 'logistics', text: 'A carrier checking fuel and toll charges against each trip.' },
+      { industry: 'retail-ecommerce', text: 'A retailer catching the same bill sent by email and by post.' },
+    ],
   },
   {
     slug: 'business-intelligence', name: 'Business Intelligence', category: 'Data & Insight', weight: 88,
-    industries: ['retail-ecommerce', 'manufacturing', 'logistics', 'financial-services', 'education'],
+    industries: ['retail-ecommerce', 'public-sector', 'manufacturing', 'logistics', 'financial-services', 'education'],
     summary: 'The numbers you decide with, kept correct and explained every month.',
     problem: 'Reports live in five places and disagree. People argue about whose number is right, and the decision waits.',
     approach: 'We connect the sources, agree one definition for each number and maintain the reports. Each month a person writes up what moved and why.',
@@ -60,12 +80,22 @@ export const solutions: Solution[] = [
     ],
     outcomes: ['One agreed set of figures', 'Problems spotted within a day', 'Meetings start with the decision'],
     doneWhen: 'the agreed reports arrive on time, reconcile and come with an explanation',
-    delivery: ['service', 'results', 'product'],
-    pricing: { kind: 'monthly', from: 2400, includes: ['Up to six connected sources', 'Daily checks on every figure', 'A written review each month', 'One new report a month'] },
+    connects: 'Your sales, finance and operations data',
+    parts: ['data', 'knowledge', 'execution', 'governance'],
+    rollout: [
+      'Agree what five important numbers mean, and who owns each one.',
+      'Run the new figures beside the current reports until the differences are explained.',
+      'Retire the old reports, then add sources one at a time.',
+    ],
+    useCases: [
+      { industry: 'manufacturing', text: 'A daily view of output, scrap and delays across three sites.' },
+      { industry: 'public-sector', text: 'One set of service figures for a department and its regional offices.' },
+      { industry: 'retail-ecommerce', text: 'Margin by product after returns, shipping and fees.' },
+    ],
   },
   {
     slug: 'customer-support-automation', name: 'Customer Support Automation', category: 'Customer Operations', weight: 96,
-    industries: ['retail-ecommerce', 'logistics', 'healthcare', 'education', 'financial-services'],
+    industries: ['retail-ecommerce', 'public-sector', 'logistics', 'healthcare', 'education', 'financial-services'],
     summary: 'Requests resolved from start to finish, with a person for the hard ones.',
     problem: 'Most requests are routine, but they wait in the same queue as the serious ones. Customers wait, and agents spend the day copying order numbers.',
     approach: 'Routine requests are answered and acted on straight away, using your policies and live order data. Anything sensitive or unclear goes to a person with the background ready.',
@@ -79,12 +109,22 @@ export const solutions: Solution[] = [
     ],
     outcomes: ['Routine requests closed in minutes', 'Agents spend their time on hard cases', 'Quality measured on a random sample'],
     doneWhen: 'the customer has an answer and doesn’t come back about it within seven days',
-    delivery: ['results', 'service'],
-    pricing: { kind: 'per-unit', rate: 2.25, unit: 'resolved request', units: 'resolved requests', volume: { min: 100, max: 8000, step: 100, start: 1500 } },
+    connects: 'Your support inbox, order records and policies',
+    parts: ['data', 'models', 'knowledge', 'agents', 'execution', 'governance'],
+    rollout: [
+      'Draft answers to past requests, and have your team mark them.',
+      'Handle one type of request, with a person sending each reply.',
+      'Resolve the routine types directly and check a weekly sample.',
+    ],
+    useCases: [
+      { industry: 'retail-ecommerce', text: 'Order changes and returns during a seasonal peak.' },
+      { industry: 'public-sector', text: 'Questions about permits, deadlines and missing forms.' },
+      { industry: 'healthcare', text: 'Booking changes, with anything clinical passed to staff.' },
+    ],
   },
   {
     slug: 'workflow-automation', name: 'Workflow Automation', category: 'Operations', weight: 92,
-    industries: ['manufacturing', 'logistics', 'professional-services', 'healthcare', 'education', 'financial-services'],
+    industries: ['manufacturing', 'public-sector', 'logistics', 'professional-services', 'healthcare', 'education', 'financial-services'],
     summary: 'The hand-offs between people and systems, done without the chasing.',
     problem: 'A simple request passes through six people and four systems. No step is hard. It takes two weeks because it keeps waiting for someone.',
     approach: 'We map the real path, remove steps nobody needs and automate the hand-offs. People keep the decisions and stop being the glue.',
@@ -97,12 +137,22 @@ export const solutions: Solution[] = [
     ],
     outcomes: ['Waiting time removed between steps', 'Everyone can see where a request is', 'Fewer steps than you started with'],
     doneWhen: 'every step has finished, the records agree and nothing is left waiting',
-    delivery: ['results', 'service', 'product'],
-    pricing: { kind: 'per-unit', rate: 4, unit: 'completed workflow', units: 'completed workflows', volume: { min: 50, max: 5000, step: 50, start: 600 } },
+    connects: 'The systems one process already passes through',
+    parts: ['data', 'agents', 'execution', 'governance'],
+    rollout: [
+      'Follow real requests through the process and time each wait.',
+      'Automate the hand-offs in one team, with a manual route kept open.',
+      'Extend to the departments on either side.',
+    ],
+    useCases: [
+      { industry: 'public-sector', text: 'A permit application that crosses four departments.' },
+      { industry: 'manufacturing', text: 'An engineering change that needs quality, purchasing and planning.' },
+      { industry: 'professional-services', text: 'Setting up a new client, from first call to signed terms.' },
+    ],
   },
   {
     slug: 'ai-research-assistant', name: 'AI Research Assistant', category: 'Data & Insight', weight: 84,
-    industries: ['professional-services', 'financial-services', 'healthcare', 'education'],
+    industries: ['professional-services', 'public-sector', 'financial-services', 'healthcare', 'education'],
     summary: 'A sourced brief on the question you asked, checked by a person.',
     problem: 'Good research takes days, so people skip it or trust the first page of results. AI answers are fast and hard to rely on.',
     approach: 'The assistant gathers and compares sources. A researcher checks every claim against its source before the brief reaches you.',
@@ -115,8 +165,18 @@ export const solutions: Solution[] = [
     ],
     outcomes: ['A brief in days rather than weeks', 'A source behind every claim', 'Disagreements shown, not hidden'],
     doneWhen: 'the brief answers your question and every claim has been traced to a source',
-    delivery: ['product', 'results'],
-    pricing: { kind: 'per-unit', rate: 180, unit: 'verified brief', units: 'verified briefs', volume: { min: 1, max: 60, step: 1, start: 8 } },
+    connects: 'Your document library and the outside sources you trust',
+    parts: ['data', 'models', 'knowledge', 'governance'],
+    rollout: [
+      'Repeat a brief you’ve already written, and compare the two.',
+      'Take new questions from one team, with a researcher checking each source.',
+      'Open it to more teams, with access rules for each library.',
+    ],
+    useCases: [
+      { industry: 'financial-services', text: 'A sourced summary of rule changes in three countries.' },
+      { industry: 'professional-services', text: 'Background on a company before a first meeting.' },
+      { industry: 'healthcare', text: 'A review of published guidance for an operations team.' },
+    ],
   },
   {
     slug: 'recruitment-intelligence', name: 'Recruitment Intelligence', category: 'People', weight: 80,
@@ -133,12 +193,22 @@ export const solutions: Solution[] = [
     ],
     outcomes: ['Every application read against the same criteria', 'A reason for each recommendation', 'No applicant left without a reply'],
     doneWhen: 'the candidate meets your criteria, the evidence is written down and they’re available to talk',
-    delivery: ['results', 'service', 'product'],
-    pricing: { kind: 'per-unit', rate: 60, unit: 'shortlisted candidate', units: 'shortlisted candidates', volume: { min: 5, max: 200, step: 5, start: 40 } },
+    connects: 'Your applicant system and written criteria for each role',
+    parts: ['data', 'models', 'execution', 'governance'],
+    rollout: [
+      'Test the criteria on a closed role, including a check for unfair patterns.',
+      'Support one open role, with a recruiter reading every application too.',
+      'Add roles, and keep checking a sample of the ones not shortlisted.',
+    ],
+    useCases: [
+      { industry: 'recruitment', text: 'A shortlist with evidence for a role that drew hundreds of applications.' },
+      { industry: 'healthcare', text: 'Checking that licenses and certificates are complete before interviews.' },
+      { industry: 'manufacturing', text: 'Seasonal hiring for several sites at once.' },
+    ],
   },
   {
     slug: 'document-processing', name: 'Document Processing', category: 'Operations', weight: 86,
-    industries: ['healthcare', 'financial-services', 'logistics', 'education', 'professional-services', 'manufacturing'],
+    industries: ['healthcare', 'public-sector', 'financial-services', 'logistics', 'education', 'professional-services', 'manufacturing'],
     summary: 'Forms, contracts and scans turned into records you can use.',
     problem: 'Important details are locked in PDFs, photos and handwritten forms. People retype them, and mistakes surface months later.',
     approach: 'Documents are sorted, read and checked against your rules. Anything the reader isn’t sure about is confirmed by a person before it’s saved.',
@@ -151,8 +221,18 @@ export const solutions: Solution[] = [
     ],
     outcomes: ['Records ready the same day', 'Doubtful fields checked by a person', 'Accuracy measured on a sample'],
     doneWhen: 'every required field is filled, passes your rules and is saved in your system',
-    delivery: ['results', 'service', 'product'],
-    pricing: { kind: 'per-unit', rate: 0.6, unit: 'processed document', units: 'processed documents', volume: { min: 500, max: 50000, step: 500, start: 8000 } },
+    connects: 'Your document store and the system the records belong in',
+    parts: ['data', 'models', 'knowledge', 'execution', 'governance'],
+    rollout: [
+      'Read a set you’ve already keyed in, and measure the differences field by field.',
+      'Process one type of document, with doubtful fields confirmed by a person.',
+      'Add types, each with its own accuracy target.',
+    ],
+    useCases: [
+      { industry: 'healthcare', text: 'Referral letters that arrive as scans.' },
+      { industry: 'public-sector', text: 'Paper archives that need to be searchable.' },
+      { industry: 'financial-services', text: 'Supporting documents for a loan file.' },
+    ],
   },
   {
     slug: 'ecommerce-operations', name: 'E-commerce Operations', category: 'Operations', weight: 78,
@@ -169,8 +249,18 @@ export const solutions: Solution[] = [
     ],
     outcomes: ['Products live on every channel sooner', 'Fewer orders cancelled for lack of stock', 'One place to see problems'],
     doneWhen: 'the listing is complete, approved, live and showing the right stock',
-    delivery: ['service', 'results'],
-    pricing: { kind: 'per-unit', rate: 6, unit: 'live listing', units: 'live listings', volume: { min: 50, max: 3000, step: 50, start: 400 } },
+    connects: 'Your store, marketplaces and stock records',
+    parts: ['data', 'models', 'agents', 'execution'],
+    rollout: [
+      'Compare stock and listings across channels, and report every mismatch.',
+      'Prepare listings for one category, with a person approving each one.',
+      'Correct stock through the day, inside limits you set.',
+    ],
+    useCases: [
+      { industry: 'retail-ecommerce', text: 'A new season’s range going live on four marketplaces.' },
+      { industry: 'manufacturing', text: 'A maker that has started selling directly.' },
+      { industry: 'logistics', text: 'A fulfilment center keeping counts in step for many sellers.' },
+    ],
   },
   {
     slug: 'marketing-automation', name: 'Marketing Automation', category: 'Sales & Marketing', weight: 74,
@@ -188,8 +278,18 @@ export const solutions: Solution[] = [
     ],
     outcomes: ['Campaigns that leave on schedule', 'Follow-ups that always happen', 'Each send informed by the last'],
     doneWhen: 'the agreed campaigns are approved, sent and reported on each month',
-    delivery: ['service', 'product'],
-    pricing: { kind: 'monthly', from: 1800, includes: ['Four campaigns a month', 'Two versions of each message', 'Opt-outs handled for you', 'A monthly results review'] },
+    connects: 'Your customer list, email tool and brand guidelines',
+    parts: ['data', 'models', 'agents', 'execution'],
+    rollout: [
+      'Draft one campaign from your guidelines, and edit it together.',
+      'Send to a small group, and check opt-outs before anything else.',
+      'Move to a steady calendar, with a person approving each message.',
+    ],
+    useCases: [
+      { industry: 'education', text: 'Reminders for applicants who started and didn’t finish.' },
+      { industry: 'retail-ecommerce', text: 'Follow-ups based on what a customer already owns.' },
+      { industry: 'professional-services', text: 'A monthly update that no longer slips.' },
+    ],
   },
   {
     slug: 'data-enrichment', name: 'Data Enrichment', category: 'Data & Insight', weight: 72,
@@ -206,8 +306,18 @@ export const solutions: Solution[] = [
     ],
     outcomes: ['Duplicates merged, with an undo', 'Required fields filled and dated', 'Records refreshed on a schedule'],
     doneWhen: 'every field you require is filled from an agreed source and dated',
-    delivery: ['results', 'product'],
-    pricing: { kind: 'per-unit', rate: 0.35, unit: 'completed record', units: 'completed records', volume: { min: 1000, max: 100000, step: 1000, start: 20000 } },
+    connects: 'Your CRM or customer database',
+    parts: ['data', 'models', 'governance'],
+    rollout: [
+      'Profile the records and agree which fields matter.',
+      'Clean a copy, and review a sample before anything is changed.',
+      'Refresh the live records on a schedule, with every change logged.',
+    ],
+    useCases: [
+      { industry: 'financial-services', text: 'Client records merged after an acquisition.' },
+      { industry: 'recruitment', text: 'Old candidate profiles checked before they’re used again.' },
+      { industry: 'professional-services', text: 'Contacts spread across several partners’ lists.' },
+    ],
   },
   {
     slug: 'financial-operations-automation', name: 'Financial Operations Automation', category: 'Finance', weight: 90,
@@ -225,8 +335,18 @@ export const solutions: Solution[] = [
     ],
     outcomes: ['Errors found within a day', 'A shorter, calmer month end', 'Evidence ready for the auditor'],
     doneWhen: 'the accounts agree, every exception is explained and the pack is ready to sign',
-    delivery: ['results', 'service'],
-    pricing: { kind: 'monthly', from: 3200, includes: ['Daily matching on up to eight accounts', 'Exceptions cleared within two working days', 'A close pack each month', 'A full audit trail'] },
+    connects: 'Your bank feeds, ledger and payment providers',
+    parts: ['data', 'models', 'agents', 'execution', 'governance'],
+    rollout: [
+      'Match a closed month, and compare it with your own reconciliation.',
+      'Run daily matching beside the current process, without posting anything.',
+      'Post agreed match types. Your accountant still signs off the close.',
+    ],
+    useCases: [
+      { industry: 'financial-services', text: 'Daily matching across accounts in several currencies.' },
+      { industry: 'retail-ecommerce', text: 'Payouts from payment providers matched to orders.' },
+      { industry: 'manufacturing', text: 'Balances between group companies agreed before month end.' },
+    ],
   },
 ]
 

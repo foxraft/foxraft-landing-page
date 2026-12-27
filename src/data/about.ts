@@ -1,13 +1,23 @@
+export const belief =
+  'For decades, organizations have bought software and then rearranged themselves to fit it. Every new tool arrived with its own data, its own login and its own idea of how work should go. Adding AI to that pile only makes it taller. We think the order should be reversed. The organization comes first, and the intelligence is engineered around it.'
+
+export const philosophy = [
+  { title: 'Fit the organization, not the market', text: 'We don’t ask you to work like everyone else who bought the same product. The platform takes its shape from how you already decide and deliver.' },
+  { title: 'Independence is the default', text: 'We design each platform around a single organization, with its own knowledge, rules and environment. Working with us should be a choice you keep making.' },
+  { title: 'Engineer it once, properly', text: 'When we solve something twice, it becomes a component. The next organization starts from there.' },
+  { title: 'People keep the judgment', text: 'Software carries the routine. A decision that needs care stays with someone who can explain it.' },
+  { title: 'Say what’s real', text: 'We’re early. When something is a concept, an example or an estimate, we say so.' },
+]
+
+/** What a supplier is paid for, and what that makes it work towards. Each row is a label and a count out of nine. */
 export const incentives = [
-  { id: 'licences', sells: 'Licences', headline: 'You pay for every login, used or not.', text: 'The supplier gets paid even if nobody opens the software.', bars: [9, 2] },
-  { id: 'hours', sells: 'Hours', headline: 'You pay for time, whether or not the job gets done.', text: 'The longer the work takes, the more the supplier earns.', bars: [8, 4] },
-  { id: 'results', sells: 'Results', headline: 'You pay only for work that’s finished.', text: 'If it isn’t done, you aren’t billed. We earn only when the job gets done.', bars: [8, 8] },
+  { id: 'licences', sells: 'Licenses', headline: 'You pay for every login, used or not.', text: 'The supplier gets paid even if nobody opens the software.', rows: [['Logins you pay for', 9], ['Logins in use', 2]] },
+  { id: 'hours', sells: 'Hours', headline: 'You pay for time, whether or not the job gets done.', text: 'The longer the work takes, the more the supplier earns.', rows: [['Hours you pay for', 8], ['Hours that finished something', 4]] },
+  { id: 'results', sells: 'Outcomes', headline: 'You agree the deliverables and the cost first.', text: 'Every phase has clearly defined deliverables and agreed costs. Payments are tied to the milestones and terms established before work begins.', rows: [['Milestones agreed upfront', 5], ['Milestones with a defined deliverable', 5]] },
 ] as const
 
-export const principles = [
-  { title: 'We’ll tell you if you don’t need us', text: 'If a simple rule or a tool you already own will fix it, we’ll say so.' },
-  { title: 'We start small', text: 'We test on a few of your real cases first. If it doesn’t work, we stop and tell you why.' },
-  { title: 'People make the judgement calls', text: 'Software does the repeat work. Decisions that need care stay with a person.' },
-  { title: 'We don’t hide mistakes', text: 'If work misses the standard, you’ll see it, and you won’t pay for it.' },
-  { title: 'We’re honest about being new', text: 'If something is an example or an estimate, we say so.' },
+export const horizon = [
+  { when: 'Now', title: 'One organization at a time', text: 'We’re designing the core components and looking to partner with a select group of organizations.' },
+  { when: 'Next', title: 'A foundation that repeats', text: 'What the first deployments have in common becomes standard. Each new one needs less that’s new.' },
+  { when: 'In the long run', title: 'Infrastructure', text: 'Intelligence and execution become something an organization runs on, as ordinary and as dependable as its databases are today.' },
 ]

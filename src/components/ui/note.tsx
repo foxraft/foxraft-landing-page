@@ -1,9 +1,16 @@
 import clsx from 'clsx'
 import type { ReactNode } from 'react'
+import type { StatusId } from '@/data/status'
+import { Status } from './status'
 
-/** Marks figures, prices and scenarios that are made up. Always sits next to them. */
-export function Note({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={clsx('text-sm text-soft', className)}>{children}</p>
+/** Marks figures and scenarios that are made up. Always sits next to them, with a status when it's about something Foxraft offers. */
+export function Note({ children, status, className }: { children: ReactNode; status?: StatusId; className?: string }) {
+  return (
+    <div className={clsx('text-sm text-soft', className)}>
+      {status && <Status id={status} className="mb-2" />}
+      <p>{children}</p>
+    </div>
+  )
 }
 
 export function Tag({ children, look = 'plain', className }: { children: ReactNode; look?: 'plain' | 'fox' | 'ink'; className?: string }) {

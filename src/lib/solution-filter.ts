@@ -1,10 +1,9 @@
-import { deliveryModels } from '@/data/delivery'
 import { industries } from '@/data/industries'
 import { solutionCategories, solutions } from '@/data/solutions'
 import { toolById } from '@/data/tools'
 import type { Solution } from '@/types'
 
-export type FilterKey = 'category' | 'industry' | 'delivery'
+export type FilterKey = 'category' | 'industry'
 export type SortKey = 'suggested' | 'name' | 'category'
 export type Selection = Record<FilterKey, string[]>
 
@@ -12,11 +11,10 @@ export const slugify = (text: string) => text.toLowerCase().replace(/[^a-z]+/g, 
 
 export const filterGroups: { key: FilterKey; label: string; options: { value: string; label: string }[] }[] = [
   { key: 'category', label: 'Category', options: solutionCategories.map((name) => ({ value: slugify(name), label: name })) },
-  { key: 'delivery', label: 'Delivery model', options: deliveryModels.map((model) => ({ value: model.id, label: model.name })) },
   { key: 'industry', label: 'Industry', options: industries.map((industry) => ({ value: industry.id, label: industry.name })) },
 ]
 
-export const emptySelection: Selection = { category: [], industry: [], delivery: [] }
+export const emptySelection: Selection = { category: [], industry: [] }
 
 /** Reads filters from the address and drops anything that isn't a real option. */
 export function selectionFrom(params: URLSearchParams): Selection {
@@ -24,15 +22,15 @@ export function selectionFrom(params: URLSearchParams): Selection {
     const allowed = filterGroups.find((group) => group.key === key)!.options.map((option) => option.value)
     return (params.get(key) ?? '').split(',').filter((value) => allowed.includes(value))
   }
-  return { category: read('category'), industry: read('industry'), delivery: read('delivery') }
+  return { category: read('category'), industry: read('industry') }
 }
 
-const valuesOf = (solution: Solution): Selection => ({ category: [slugify(solution.category)], industry: solution.industries, delivery: solution.delivery })
+const valuesOf = (solution: Solution): Selection => ({ category: [slugify(solution.category)], industry: solution.industries })
 
 const searchText = new Map(
   solutions.map((solution) => [
     solution.slug,
-    [solution.name, solution.category, solution.summary, solution.problem, solution.approach, ...solution.outcomes, ...solution.tools.map((id) => toolById(id).name), ...industries.filter((i) => solution.industries.includes(i.id)).map((i) => i.name)].join(' ').toLowerCase().replaceAll('\u2011', '-'),
+    [solution.name, solution.category, solution.summary, solution.problem, solution.approach, ...solution.outcomes, ...solution.useCases.map((entry) => entry.text), ...solution.tools.map((id) => toolById(id).name), ...industries.filter((i) => solution.industries.includes(i.id)).map((i) => i.name)].join(' ').toLowerCase().replaceAll('\u2011', '-'),
   ]),
 )
 

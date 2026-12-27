@@ -7,6 +7,7 @@ import { useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
 import { SolutionCard } from '@/components/cards/solution-card'
 import { Button, ButtonLink } from '@/components/ui/button'
+import { Note } from '@/components/ui/note'
 import { Segmented } from '@/components/ui/segmented'
 import { solutions } from '@/data/solutions'
 import { countFor, emptySelection, filterGroups, findSolutions, selectionFrom, type FilterKey, type Selection, type SortKey } from '@/lib/solution-filter'
@@ -30,7 +31,7 @@ export function Explorer({ params = '' }: { params?: string }) {
   const [query, setQuery] = useState(initial.get('q') ?? '')
   const [selection, setSelection] = useState<Selection>(() => selectionFrom(initial))
   const [sort, setSort] = useState<SortKey>(sorts.find((s) => s.value === initial.get('sort'))?.value ?? 'suggested')
-  const [view, setView] = useState<View>(initial.get('view') === 'list' ? 'list' : 'grid')
+  const [view, setView] = useState<View>(initial.get('view') === 'grid' ? 'grid' : 'list')
   const [showFilters, setShowFilters] = useState(false)
 
   const results = useMemo(() => findSolutions(query, selection, sort), [query, selection, sort])
@@ -43,9 +44,9 @@ export function Explorer({ params = '' }: { params?: string }) {
       if (query.trim()) next.set('q', query.trim())
       for (const { key } of filterGroups) if (selection[key].length) next.set(key, selection[key].join(','))
       if (sort !== 'suggested') next.set('sort', sort)
-      if (view !== 'grid') next.set('view', view)
+      if (view !== 'list') next.set('view', view)
       const search = next.toString().replaceAll('%2C', ',')
-      if (search !== window.location.search.slice(1)) window.history.replaceState(null, '', search ? `?${search}` : window.location.pathname)
+      if (search !== window.location.search.slice(1)) window.history.replaceState(null, '', search ? `?${search}${window.location.hash}` : window.location.pathname + window.location.hash)
     }, 250)
     return () => clearTimeout(timer)
   }, [query, selection, sort, view])
@@ -58,8 +59,8 @@ export function Explorer({ params = '' }: { params?: string }) {
   }
 
   return (
-    <div className="shell pb-24 lg:pb-32">
-      <div className="sticky top-18 z-20 -mx-2 flex flex-wrap items-center gap-3 border-b border-line bg-white px-2 py-4 lg:static lg:flex-nowrap">
+    <div>
+      <div className="sticky top-18 z-20 -mx-2 flex flex-wrap items-center gap-3 border-b border-line bg-night px-2 py-4 lg:static lg:flex-nowrap">
         <label className="flex min-h-12 min-w-0 flex-1 basis-full items-center gap-3 rounded-md border border-edge bg-white px-4 focus-within:border-ink focus-within:outline-1 focus-within:outline-ink sm:basis-64">
           <Search size={19} aria-hidden="true" className="shrink-0" />
           <span className="sr-only">Search solutions</span>
@@ -82,11 +83,12 @@ export function Explorer({ params = '' }: { params?: string }) {
         </label>
         <Segmented<View>
           label="Layout"
+          className="max-sm:hidden"
           value={view}
           onChange={setView}
           options={[
-            { value: 'grid', label: <LayoutGrid size={19} aria-hidden="true" />, name: 'Grid' },
             { value: 'list', label: <List size={19} aria-hidden="true" />, name: 'List' },
+            { value: 'grid', label: <LayoutGrid size={19} aria-hidden="true" />, name: 'Grid' },
           ]}
         />
       </div>
@@ -134,14 +136,14 @@ export function Explorer({ params = '' }: { params?: string }) {
               <AnimatePresence mode="popLayout" initial={false}>
                 {results.map((solution) => (
                   <motion.li key={solution.slug} layout="position" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
-                    <SolutionCard solution={solution} layout={view} headingLevel="h2" />
+                    <SolutionCard solution={solution} layout={view} />
                   </motion.li>
                 ))}
               </AnimatePresence>
             </motion.ul>
           ) : (
             <div className="mt-5 rounded-lg border border-dashed border-ink/25 bg-paper px-6 py-14 text-center lg:py-20">
-              <h2 className="text-head">Nothing here matches that yet</h2>
+              <h3 className="text-head">Nothing here matches that yet</h3>
               <p className="mx-auto mt-3 max-w-[46ch] text-lead text-soft">This list isn’t the limit of what we’d take on. Tell us about the problem, or loosen the filters.</p>
               <div className="mt-7 flex flex-wrap justify-center gap-3">
                 <ButtonLink href={query.trim() ? `/contact/?problem=${encodeURIComponent(query.trim())}` : '/contact'}>Describe the problem</ButtonLink>
@@ -149,7 +151,7 @@ export function Explorer({ params = '' }: { params?: string }) {
               </div>
             </div>
           )}
-          <p className="mt-6 text-sm text-soft">Solutions are proposals we’re exploring. Prices are illustrative.</p>
+          <Note status="engagement" className="mt-8">These are proposals, not finished products. Each would be designed for one organization, with scope and cost agreed first.</Note>
         </div>
       </div>
     </div>

@@ -4,15 +4,22 @@ import clsx from 'clsx'
 import { motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { FoxHead } from '@/components/brand/logo'
-import { Icon } from '@/components/ui/icon'
+import { Icon, type IconName } from '@/components/ui/icon'
 import { actors } from '@/data/actors'
-import type { Scenario } from '@/data/landing'
 import type { Actor } from '@/types'
 
 const lanes: Actor[] = ['ai', 'automation', 'product', 'person']
 const laneNames: Record<Actor, string> = { ai: 'AI', automation: 'Automation', product: 'Products and tools', person: 'Human expertise' }
 const LANE = 94
 const ROW = 66
+
+export interface MappedWork {
+  id: string
+  /** The things that arrive. Odd ones need a person's judgement. */
+  inputs: { icon: IconName; odd?: boolean }[]
+  /** In order. Steps marked `odd` only happen to odd inputs. */
+  steps: { by: Actor; name: string; odd?: boolean }[]
+}
 
 type Point = { x: number; y: number }
 
@@ -33,10 +40,11 @@ const along = (a: Point, b: Point) => {
 }
 
 /**
+ * Kept for future platform pages; nothing uses it yet.
  * Who does what, and when. Wide: one lane each for AI, automation, products and people,
  * with the work crossing between them. Narrow: the same steps down a single line.
  */
-export function ExecutionMap({ scenario, item, position, onPick }: { scenario: Scenario; item: number; position: number; onPick: (step: number) => void }) {
+export function ExecutionMap({ work, item, position, onPick }: { work: MappedWork; item: number; position: number; onPick: (step: number) => void }) {
   const box = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)
   useEffect(() => {
@@ -46,8 +54,8 @@ export function ExecutionMap({ scenario, item, position, onPick }: { scenario: S
   }, [])
 
   const wide = width >= 600
-  const input = scenario.inputs[item]!
-  const steps = scenario.steps
+  const input = work.inputs[item]!
+  const steps = work.steps
   const height = wide ? LANE * lanes.length : ROW * steps.length + 40
 
   const node = (index: number): Point => {
@@ -78,14 +86,14 @@ export function ExecutionMap({ scenario, item, position, onPick }: { scenario: S
 
       {width > 0 && (
         <svg width={width} height={height} className="absolute inset-0" fill="none" aria-hidden="true">
-          <g stroke="#171717" strokeOpacity="0.22" strokeWidth="1.5">
+          <g className="stroke-ink/25" strokeWidth="1.5">
             <path d={curve(entry, node(0), wide) + routeOf(plain) + curve(node(last), exit, wide)} />
             <path d={routeOf(detour)} strokeDasharray="4 5" />
           </g>
           {stops.slice(1).map((stop, index) =>
             index < position ? (
               <motion.path
-                key={`${scenario.id}-${item}-${index}`}
+                key={`${work.id}-${item}-${index}`}
                 d={curve(stops[index]!, stop, wide)}
                 className="stroke-fox"
                 strokeWidth="3"
@@ -106,7 +114,7 @@ export function ExecutionMap({ scenario, item, position, onPick }: { scenario: S
             const now = order > 0 && order === position
             const done = order > 0 && order < position
             return (
-              <li key={`${scenario.id}-${index}`}>
+              <li key={`${work.id}-${index}`}>
                 <button
                   type="button"
                   onClick={() => onPick(index)}
@@ -118,7 +126,7 @@ export function ExecutionMap({ scenario, item, position, onPick }: { scenario: S
                     className={clsx(
                       'flex h-11 items-center justify-center gap-2 rounded-md border text-[0.9375rem] font-medium transition-colors duration-300',
                       wide ? 'px-3.5' : 'w-11 shrink-0',
-                      now ? 'border-ink bg-ink text-white' : done ? 'border-fox bg-peach' : 'border-ink/25 bg-white group-hover:border-ink',
+                      now ? 'border-ink bg-ink text-white' : done ? 'border-fox bg-paper' : 'border-ink/25 bg-white group-hover:border-ink',
                       step.odd && !input.odd && !now && 'border-dashed text-soft',
                     )}
                   >
@@ -139,7 +147,7 @@ export function ExecutionMap({ scenario, item, position, onPick }: { scenario: S
 
       {width > 0 && position > 0 && (
         <motion.span
-          key={`${scenario.id}-${item}-${position}`}
+          key={`${work.id}-${item}-${position}`}
           aria-hidden="true"
           className="pointer-events-none absolute left-0 top-0 z-10"
           initial={{ x: path.x[0], y: path.y[0], opacity: 1 }}

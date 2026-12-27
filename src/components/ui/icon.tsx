@@ -1,17 +1,17 @@
 import {
-  Bell, Braces, Briefcase, ChartNoAxesColumn, Clock, Combine, Contact, Cpu, Database, Factory, FlaskConical, GraduationCap,
-  HeartPulse, History, Inbox, Landmark, Layers, ListChecks, MessageSquareText, Mic, MousePointerClick, Package, Plug, Receipt,
-  ScanText, Search, ShoppingBag, Store, Target, TrendingUp, Truck, UserCheck, UserRound, Users, Webhook, Workflow,
+  Bell, Braces, ChartNoAxesColumn, Clock, Combine, Contact, Cpu, Database, FlaskConical, History, Inbox, Layers, ListChecks,
+  MessageSquareText, Mic, MousePointerClick, Package, Plug, Receipt, ScanText, Search, Store, Target, TrendingUp, UserCheck,
+  UserRound, Webhook, Workflow,
   type LucideProps,
 } from 'lucide-react'
 
 /** Data files name their icons with these keys, so content never imports UI code. */
 const icons = {
-  bag: ShoppingBag, bell: Bell, braces: Braces, briefcase: Briefcase, chart: ChartNoAxesColumn, clock: Clock, contact: Contact,
-  cpu: Cpu, database: Database, factory: Factory, flask: FlaskConical, graduation: GraduationCap, heart: HeartPulse, history: History,
-  inbox: Inbox, landmark: Landmark, layers: Layers, listCheck: ListChecks, merge: Combine, message: MessageSquareText, mic: Mic,
-  package: Package, person: UserRound, plug: Plug, pointer: MousePointerClick, receipt: Receipt, scan: ScanText, search: Search,
-  store: Store, target: Target, trend: TrendingUp, truck: Truck, userCheck: UserCheck, users: Users, webhook: Webhook, workflow: Workflow,
+  bell: Bell, braces: Braces, chart: ChartNoAxesColumn, clock: Clock, contact: Contact, cpu: Cpu, database: Database,
+  flask: FlaskConical, history: History, inbox: Inbox, layers: Layers, listCheck: ListChecks, merge: Combine,
+  message: MessageSquareText, mic: Mic, package: Package, person: UserRound, plug: Plug, pointer: MousePointerClick,
+  receipt: Receipt, scan: ScanText, search: Search, store: Store, target: Target, trend: TrendingUp, userCheck: UserCheck,
+  webhook: Webhook, workflow: Workflow,
 }
 
 export type IconName = keyof typeof icons

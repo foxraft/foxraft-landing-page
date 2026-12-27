@@ -11,23 +11,22 @@ import { Button } from '@/components/ui/button'
 import { industries } from '@/data/industries'
 import { products } from '@/data/products'
 import { solutionBySlug } from '@/data/solutions'
-import { emptyEnquiry, modelOptions, submitEnquiry, validateEnquiry, type Enquiry, type EnquiryErrors, type EnquiryResult } from '@/lib/enquiry'
+import { channel, contactEmail, emptyEnquiry, mailto, stageOptions, submitEnquiry, validateEnquiry, type Enquiry, type EnquiryErrors, type EnquiryResult } from '@/lib/enquiry'
 
 const industryOptions = [...industries.map((industry) => ({ value: industry.id as string, label: industry.name })), { value: 'other', label: 'Something else' }]
-const order: (keyof Enquiry)[] = ['problem', 'model', 'name', 'email', 'company', 'industry', 'more']
+const order: (keyof Enquiry)[] = ['problem', 'stage', 'name', 'email', 'company', 'industry', 'more']
 const control = 'w-full rounded-md border bg-white px-4 text-[1.0625rem] outline-none transition-colors placeholder:text-soft focus:border-ink focus:outline-1 focus:outline-ink'
 
-/** Links across the site arrive with a solution, product, industry, model or problem. */
+/** Links across the site arrive with a solution, product, industry or problem. */
 function startFrom(params: URLSearchParams): Enquiry {
   const solution = solutionBySlug(params.get('solution') ?? '')
   const product = products.find((entry) => entry.id === params.get('product'))
   const industry = params.get('industry') ?? ''
-  const model = params.get('model') ?? ''
   return {
     ...emptyEnquiry,
     problem: (params.get('problem') ?? (solution ? `We’re interested in ${solution.name}. ` : product ? `We’re interested in ${product.name}. ` : '')).slice(0, 1200),
     industry: industryOptions.some((option) => option.value === industry) ? industry : '',
-    model: modelOptions.some((option) => option.value === model) ? model : product ? 'product' : '',
+    stage: solution ? 'outcome' : '',
   }
 }
 
@@ -60,7 +59,7 @@ export function EnquiryForm({ start = emptyEnquiry }: { start?: Enquiry }) {
       return
     }
     setSending(true)
-    const outcome = await submitEnquiry(values)
+    const outcome = await submitEnquiry(values, textOf(values))
     setSending(false)
     setResult(outcome)
   }
@@ -84,28 +83,29 @@ export function EnquiryForm({ start = emptyEnquiry }: { start?: Enquiry }) {
   return (
     <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_23rem] lg:items-start">
       <form ref={form} noValidate onSubmit={submit} className="space-y-8">
+        {channel === 'preview' && <p className="border-l-2 border-fox pl-4 text-lead">Enquiries aren’t open yet. You can try the form, but nothing you write here is sent.</p>}
         <Field name="problem" label="What problem are you trying to solve?" error={errors.problem}>
           <textarea {...field('problem')} rows={5} maxLength={1200} onChange={(event) => set('problem')(event.target.value)} placeholder="What happens today, how often, and what would “fixed” look like?" className={clsx(control, 'block resize-y py-3.5', errors.problem ? 'border-ink' : 'border-edge')} />
         </Field>
 
-        <fieldset aria-describedby={errors.model ? 'enquiry-model-error' : undefined}>
-          <legend className="font-medium">How would you prefer to work with us?</legend>
+        <fieldset aria-describedby={errors.stage ? 'enquiry-stage-error' : undefined}>
+          <legend className="font-medium">Where are you with this?</legend>
           <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
-            {modelOptions.map((option) => {
-              const on = values.model === option.value
+            {stageOptions.map((option) => {
+              const on = values.stage === option.value
               return (
                 <label key={option.value} className={clsx('flex items-center justify-between gap-3 rounded-md border px-4 py-3.5 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink', on ? 'border-fox bg-fox' : 'border-edge hover:border-ink')}>
                   <span>
                     <span className="block font-medium">{option.label}</span>
                     <span className={clsx('block text-[0.9375rem]', !on && 'text-soft')}>{option.text}</span>
                   </span>
-                  <input type="radio" name="model" value={option.value} checked={on} onChange={() => set('model')(option.value)} className="sr-only" />
+                  <input type="radio" name="stage" value={option.value} checked={on} onChange={() => set('stage')(option.value)} className="sr-only" />
                   {on && <Check size={20} aria-hidden="true" />}
                 </label>
               )
             })}
           </div>
-          <Problem name="model" text={errors.model} />
+          <Problem name="stage" text={errors.stage} />
         </fieldset>
 
         <div className="grid gap-x-5 gap-y-7 sm:grid-cols-2">
@@ -115,7 +115,7 @@ export function EnquiryForm({ start = emptyEnquiry }: { start?: Enquiry }) {
           <Field name="email" label="Work email" error={errors.email}>
             <input {...field('email')} type="email" autoComplete="email" onChange={(event) => set('email')(event.target.value)} className={clsx(control, 'h-13', errors.email ? 'border-ink' : 'border-edge')} />
           </Field>
-          <Field name="company" label="Company" error={errors.company}>
+          <Field name="company" label="Organization" error={errors.company}>
             <input {...field('company')} autoComplete="organization" onChange={(event) => set('company')(event.target.value)} className={clsx(control, 'h-13', errors.company ? 'border-ink' : 'border-edge')} />
           </Field>
           <Field name="industry" label="Industry" error={errors.industry}>
@@ -136,10 +136,10 @@ export function EnquiryForm({ start = emptyEnquiry }: { start?: Enquiry }) {
         <div>
           <Button type="submit" disabled={sending} className="min-w-44">
             {sending && <LoaderCircle size={18} className="animate-spin" aria-hidden="true" />}
-            {sending ? 'Sending…' : 'Send enquiry'}
+            {sending ? 'Sending…' : { form: 'Send enquiry', email: 'Open as an email', preview: 'Review my enquiry' }[channel]}
           </Button>
           <p role="alert" className="mt-4 text-[0.9375rem] empty:hidden">
-            {result?.status === 'failed' ? 'That didn’t go through. Your answers are still here, so please try again in a minute.' : tried && ready < needed.length ? `Check the ${needed.length - ready === 1 ? 'field' : `${needed.length - ready} fields`} marked above.` : ''}
+            {result?.status === 'failed' ? <>That didn’t go through. Your answers are still here, so please try again in a minute{contactEmail ? <>, or <a className="textlink" href={mailto('Enquiry', textOf(values))}>send them by email</a></> : ''}.</> : tried && ready < needed.length ? `Check the ${needed.length - ready === 1 ? 'field' : `${needed.length - ready} fields`} marked above.` : ''}
           </p>
         </div>
       </form>
@@ -148,11 +148,11 @@ export function EnquiryForm({ start = emptyEnquiry }: { start?: Enquiry }) {
         <div className="flex items-center justify-between gap-4 border-b border-line p-6">
           <div>
             <h2 className="text-sub">Your enquiry</h2>
-            <p className="mt-0.5 text-[0.9375rem] text-soft">{ready === needed.length ? 'Ready to send' : `${ready} of ${needed.length} parts ready`}</p>
+            <p className="mt-0.5 text-[0.9375rem] text-soft">{ready === needed.length ? (channel === 'preview' ? 'Complete' : 'Ready to send') : `${ready} of ${needed.length} parts ready`}</p>
           </div>
           {/* The fox fills in as the form does. */}
           <span className="relative block w-14" aria-hidden="true">
-            <FoxMark className="w-full text-[#dededa] [&_.fill-fox]:fill-[#dededa]" />
+            <FoxMark className="w-full text-line [&_.fill-fox]:fill-line" />
             <motion.span className="absolute inset-0" initial={false} animate={{ clipPath: `inset(${100 - (ready / needed.length) * 100}% 0% 0% 0%)` }} transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}><FoxMark className="w-full" /></motion.span>
           </span>
         </div>
@@ -189,12 +189,14 @@ function Field({ name, label, hint, error, children }: { name: keyof Enquiry; la
 
 const rowsOf = (values: Enquiry): [string, string][] => [
   ['Problem', values.problem.trim()],
-  ['Engagement', modelOptions.find((option) => option.value === values.model)?.label ?? ''],
+  ['Stage', stageOptions.find((option) => option.value === values.stage)?.label ?? ''],
   ['From', [values.name.trim(), values.company.trim()].filter(Boolean).join(', ')],
   ['Email', values.email.trim()],
   ['Industry', industryOptions.find((option) => option.value === values.industry)?.label ?? ''],
   ['More', values.more.trim()],
 ]
+
+const textOf = (values: Enquiry) => rowsOf(values).filter(([, value]) => value).map(([label, value]) => `${label}: ${value}`).join('\n')
 
 function Summary({ values }: { values: Enquiry }) {
   return (
@@ -209,7 +211,7 @@ function Summary({ values }: { values: Enquiry }) {
   )
 }
 
-function Done({ values, status, onAgain }: { values: Enquiry; status: 'sent' | 'preview'; onAgain: () => void }) {
+function Done({ values, status, onAgain }: { values: Enquiry; status: 'sent' | 'drafted' | 'preview'; onAgain: () => void }) {
   const [copied, setCopied] = useState(false)
   const panel = useRef<HTMLDivElement>(null)
   const first = values.name.trim().split(/\s+/)[0]
@@ -221,7 +223,7 @@ function Done({ values, status, onAgain }: { values: Enquiry; status: 'sent' | '
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(rowsOf(values).filter(([, value]) => value).map(([label, value]) => `${label}: ${value}`).join('\n'))
+      await navigator.clipboard.writeText(textOf(values))
       setCopied(true)
       setTimeout(() => setCopied(false), 2500)
     } catch {
@@ -240,13 +242,15 @@ function Done({ values, status, onAgain }: { values: Enquiry; status: 'sent' | '
       <div className="flex flex-col justify-between gap-12 bg-fox p-7 lg:p-12">
         <motion.div initial={{ scale: 0.5, y: -24 }} animate={{ scale: 1, y: 0 }} transition={{ type: 'spring', bounce: 0.45, duration: 0.8 }} className="origin-top-left"><FoxHead className="h-20 w-auto fill-ink" /></motion.div>
         <div>
-          <h2 className="text-title">{status === 'sent' ? `Thanks, ${first}. We’ve got it.` : `That’s a complete enquiry, ${first}.`}</h2>
+          <h2 className="text-title">{{ sent: `Thanks, ${first}. We’ve got it.`, drafted: `Nearly there, ${first}. Press send in your mail app.`, preview: `Not sent yet, ${first}.` }[status]}</h2>
           <p className="mt-4 max-w-[44ch] text-lead">
-            {status === 'sent' ? 'We’ll read it properly and reply by email, with questions or with an honest “this isn’t for us”.' : 'This form is still in preview, so nothing has been sent or stored. Copy your answers if you’d like to keep them.'}
+{status === 'sent' && 'We’ll read it properly and reply by email, with questions or with an honest “this isn’t for us”.'}
+            {status === 'drafted' && <>Your answers are in a new message to <a href={mailto('Enquiry', textOf(values))} className="font-medium underline underline-offset-4">{contactEmail}</a>. If nothing opened, copy them and write to us there.</>}
+            {status === 'preview' && 'Enquiries aren’t open yet, so nothing has been sent or stored. Copy your answers if you’d like to keep them.'}
           </p>
         </div>
       </div>
-      <div className="flex flex-col justify-between bg-white">
+      <div className="flex flex-col justify-between bg-paper">
         <Summary values={values} />
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line p-6">
           <Button look="ink" onClick={copy}>{copied ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}{copied ? 'Copied' : 'Copy my answers'}</Button>

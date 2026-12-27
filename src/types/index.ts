@@ -1,18 +1,5 @@
 import type { IconName } from '@/components/ui/icon'
-
-export type DeliveryModelId = 'product' | 'service' | 'results'
-
-export interface DeliveryModel {
-  id: DeliveryModelId
-  name: string
-  short: string
-  summary: string
-  youBuy: string
-  youPayFor: string
-  bestWhen: string
-  /** How many of the five links in the chain Foxraft carries, counted from the left. */
-  carries: number
-}
+import type { CapabilityId } from '@/data/platform'
 
 export type SolutionCategory = 'Sales & Marketing' | 'Finance' | 'Customer Operations' | 'Data & Insight' | 'People' | 'Operations'
 
@@ -23,16 +10,6 @@ export interface FlowStep {
   detail: string
   by: Actor
 }
-
-export type Pricing =
-  | {
-      kind: 'per-unit'
-      rate: number
-      unit: string
-      units: string
-      volume: { min: number; max: number; step: number; start: number }
-    }
-  | { kind: 'monthly'; from: number; includes: string[] }
 
 export interface Solution {
   slug: string
@@ -47,8 +24,13 @@ export interface Solution {
   outcomes: string[]
   /** What has to be true before a unit counts as delivered. */
   doneWhen: string
-  delivery: DeliveryModelId[]
-  pricing: Pricing
+  /** What it would need to reach in the organization's own systems. */
+  connects: string
+  /** The parts of the platform it would draw on. */
+  parts: CapabilityId[]
+  /** How it would go live: tested on past work, then a small live scope, then wider. */
+  rollout: [string, string, string]
+  useCases: { industry: IndustryId; text: string }[]
   /** Higher sorts first under "Suggested". */
   weight: number
 }
@@ -91,6 +73,7 @@ export interface Tool {
 
 export type IndustryId =
   | 'financial-services'
+  | 'public-sector'
   | 'healthcare'
   | 'logistics'
   | 'retail-ecommerce'
@@ -102,9 +85,10 @@ export type IndustryId =
 export interface Industry {
   id: IndustryId
   name: string
-  icon: IconName
   headline: string
   summary: string
+  /** One piece of work, and who would hold it at each step. */
+  example: { name: string; steps: { label: string; person?: true }[] }
   pressures: { problem: string; result: string }[]
   care: string
 }
@@ -121,16 +105,6 @@ export interface Product {
   icon: IconName
   /** The tools it packages together. */
   tools: ToolId[]
-}
-
-export interface ProcessStep {
-  number: string
-  name: string
-  line: string
-  text: string
-  youGet: string[]
-  yourPart: string
-  typical: string
 }
 
 export interface Faq {

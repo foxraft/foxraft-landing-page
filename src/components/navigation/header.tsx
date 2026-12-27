@@ -44,7 +44,7 @@ export function Header() {
   }, [open])
 
   return (
-    <header className={clsx('sticky top-0 z-40 border-b bg-white transition-colors duration-200', scrolled || open ? 'border-line' : 'border-transparent')}>
+    <header className={clsx('night sticky top-0 z-40 border-b transition-colors duration-300', scrolled || open ? 'border-seam' : 'border-transparent', pathname === '/' && !scrolled && !open && 'bg-transparent')}>
       <div className="shell flex h-18 items-center justify-between gap-6">
         <Link href="/" aria-label="Foxraft home" className="-m-2 p-2" onClick={() => setOpenedAt(null)}>
           <Logo className={clsx('h-8 w-auto origin-left transition-transform duration-300 ease-out', scrolled && 'lg:scale-[0.88]')} />
@@ -57,20 +57,20 @@ export function Header() {
                 <Link
                   href={item.href}
                   aria-current={active(item.href) ? 'page' : undefined}
-                  className={clsx('flex h-full items-center px-3 text-base transition-colors', active(item.href) ? 'font-medium text-ink' : 'text-soft hover:text-ink')}
+                  className={clsx('flex h-full items-center whitespace-nowrap px-2.5 text-[0.9375rem] transition-colors xl:px-3 xl:text-base', active(item.href) ? 'font-medium text-bone' : 'text-ash hover:text-bone')}
                 >
                   {item.label}
                 </Link>
-                {!active(item.href) && <span aria-hidden="true" className="absolute inset-x-3 -bottom-px h-[3px] origin-left scale-x-0 bg-ink transition-transform duration-300 ease-out group-hover:scale-x-100" />}
-                {active(item.href) && <motion.span layoutId="nav-active" className="absolute inset-x-3 -bottom-px h-[3px] bg-fox" transition={{ type: 'spring', bounce: 0.15, duration: 0.5 }} />}
+                {!active(item.href) && <span aria-hidden="true" className="absolute inset-x-2.5 -bottom-px xl:inset-x-3 h-[3px] origin-left scale-x-0 bg-bone transition-transform duration-300 ease-out group-hover:scale-x-100" />}
+                {active(item.href) && <motion.span layoutId="nav-active" className="absolute inset-x-2.5 -bottom-px xl:inset-x-3 h-[3px] bg-fox" transition={{ type: 'spring', bounce: 0.15, duration: 0.5 }} />}
               </li>
             ))}
           </ul>
         </nav>
 
         <div className="flex items-center gap-2">
-          <ButtonLink href="/contact" look="ink" className="max-sm:hidden">
-            Start a project
+          <ButtonLink href="/contact" look="ink" className="min-h-11 max-sm:hidden">
+            Start a conversation
           </ButtonLink>
           <button
             ref={toggle}
@@ -82,8 +82,8 @@ export function Header() {
             onClick={() => setOpenedAt(open ? null : pathname)}
           >
             <span aria-hidden="true" className="relative block h-3.5 w-6">
-              <motion.span className="absolute left-0 top-0 h-0.5 w-6 bg-ink" animate={open ? { y: 6, rotate: 45 } : { y: 0, rotate: 0 }} transition={{ duration: 0.25 }} />
-              <motion.span className="absolute bottom-0 left-0 h-0.5 w-6 bg-ink" animate={open ? { y: -6, rotate: -45 } : { y: 0, rotate: 0 }} transition={{ duration: 0.25 }} />
+              <motion.span className="absolute left-0 top-0 h-0.5 w-6 bg-bone" animate={open ? { y: 6, rotate: 45 } : { y: 0, rotate: 0 }} transition={{ duration: 0.25 }} />
+              <motion.span className="absolute bottom-0 left-0 h-0.5 w-6 bg-bone" animate={open ? { y: -6, rotate: -45 } : { y: 0, rotate: 0 }} transition={{ duration: 0.25 }} />
             </span>
           </button>
         </div>
@@ -94,7 +94,7 @@ export function Header() {
           <motion.nav
             id="mobile-menu"
             aria-label="Main"
-            className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto bg-white lg:hidden"
+            className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto bg-night lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -103,7 +103,7 @@ export function Header() {
             <div className="shell flex min-h-full flex-col justify-between gap-10 pb-8 pt-4">
               <ul>
                 {mainNav.map((item, index) => (
-                  <motion.li key={item.href} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.04 * index, duration: 0.35 }} className="border-b border-line">
+                  <motion.li key={item.href} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.04 * index, duration: 0.35 }} className="border-b border-seam">
                     <Link
                       href={item.href}
                       onClick={() => setOpenedAt(null)}
@@ -117,8 +117,8 @@ export function Header() {
                 ))}
               </ul>
               <div>
-                <ButtonLink href="/contact" className="w-full">Start a project</ButtonLink>
-                <p className="mt-5 text-soft">{site.tagline}</p>
+                <ButtonLink href="/contact" className="w-full">Start a conversation</ButtonLink>
+                <p className="mt-5 text-ash">{site.tagline}</p>
               </div>
             </div>
           </motion.nav>

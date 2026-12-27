@@ -1,68 +1,60 @@
-import Link from 'next/link'
-import { FoxMark } from '@/components/brand/logo'
+import { Belief } from '@/components/sections/about/belief'
+import { Blueprint } from '@/components/sections/about/blueprint'
+import { Horizon } from '@/components/sections/about/horizon'
 import { Incentives } from '@/components/sections/about/incentives'
-import { FinalCta } from '@/components/sections/final-cta'
+import { Closing } from '@/components/sections/closing'
 import { Reveal } from '@/components/ui/reveal'
-import { principles } from '@/data/about'
-import { pageMeta } from '@/lib/metadata'
+import { NightPage, Section, SectionHead } from '@/components/ui/section'
+import { philosophy } from '@/data/about'
+import { nightViewport, pageMeta } from '@/lib/metadata'
 
 export const metadata = pageMeta({
   title: 'About',
-  description: 'Foxraft is an early-stage technology and business innovation company. We’re exploring what happens when a company sells outcomes instead of software.',
+  description: 'Foxraft is an early-stage company with a long ambition: intelligence and execution infrastructure, engineered around the organization it serves.',
   path: '/about',
 })
+export const viewport = nightViewport
 
 export default function AboutPage() {
   return (
-    <>
-      <section className="shell grid items-center gap-x-16 gap-y-12 pb-16 pt-14 lg:grid-cols-12 lg:pb-24 lg:pt-24">
-        <div className="lg:col-span-8">
-          <h1 className="max-w-[22ch] text-title">Software was a promise. We want to keep it.</h1>
-          <div className="mt-8 max-w-[58ch] space-y-4 text-lead text-soft">
-            <p>Foxraft is a young technology and business innovation company. We combine products, automation, AI and people, and we take responsibility for what comes out at the end.</p>
-            <p>We’re early. There are no trophies on this page, only what we believe and where we’re heading.</p>
-          </div>
+    <NightPage>
+      <section className="shell grid items-center gap-x-8 gap-y-14 pb-20 pt-14 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-12 lg:py-16">
+        <div className="lg:col-span-7">
+          <h1 className="text-display">Every organization should run on its own intelligence</h1>
+          <p className="mt-8 max-w-[46ch] text-lead text-soft lg:mt-10">Foxraft is an early-stage company building intelligence and execution infrastructure for organizations. Each platform is engineered around one organization, from parts designed to be reused and improved.</p>
         </div>
-        <FoxMark className="mx-auto w-48 lg:col-span-4 lg:w-full lg:max-w-[22rem]" />
+        <Blueprint className="mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none" />
       </section>
 
-      <section className="border-t border-line bg-paper">
-        <div className="shell band">
-          <div className="grid gap-x-16 gap-y-5 lg:grid-cols-12 lg:items-end">
-            <h2 className="text-title lg:col-span-7">Why Results as a Service</h2>
-            <p className="max-w-[46ch] text-lead text-soft lg:col-span-5">What a supplier sells decides what they work towards. Pick one and see who carries the risk.</p>
-          </div>
-          <div className="mt-12"><Incentives /></div>
-          <Link href="/#raas" className="textlink mt-8 inline-block">Compare product, service and results</Link>
-        </div>
+      <section className="border-t border-line" aria-label="What we believe">
+        <div className="shell py-28 lg:py-48"><Belief /></div>
       </section>
 
-      <section className="border-t border-line">
-        <div className="shell band grid gap-x-16 gap-y-10 lg:grid-cols-12">
-          <h2 className="text-title lg:col-span-4">What we stand by</h2>
-          <div className="lg:col-span-8">
-            {principles.map((principle) => (
-              <Reveal key={principle.title}>
-                <div className="grid gap-x-10 gap-y-2 border-t border-ink/15 py-7 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-                  <h3 className="text-head">{principle.title}</h3>
-                  <p className="text-lead text-soft">{principle.text}</p>
-                </div>
+      <Section titled="philosophy-title" deck>
+        <h2 id="philosophy-title" className="text-plate">How we think</h2>
+        <ul className="mt-12 lg:mt-20">
+          {philosophy.map((entry) => (
+            <li key={entry.title} className="border-t border-line">
+              <Reveal className="grid gap-x-8 gap-y-3 py-8 lg:grid-cols-12 lg:py-10">
+                <h3 className="text-title lg:col-span-7">{entry.title}</h3>
+                <p className="max-w-[46ch] text-lead text-soft lg:col-span-5 lg:pt-1.5">{entry.text}</p>
               </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-      <section className="border-t border-line bg-paper">
-        <div className="shell band grid gap-x-16 gap-y-8 lg:grid-cols-12">
-          <h2 className="text-title lg:col-span-4">Where this goes</h2>
-          <div className="space-y-6 lg:col-span-8">
-            <p className="max-w-[32ch] font-display text-head font-medium">One day, buying a result should be as normal as buying a licence is now.</p>
-            <p className="max-w-[60ch] text-lead text-soft">We want to grow a set of outcomes that any business can order, with a clear standard and a clear price. Some will come from our own products and some from other people’s tools. The industries will follow the evidence.</p>
-          </div>
-        </div>
-      </section>
-      <FinalCta title="Bring us something hard to fix" />
-    </>
+      <Section titled="outcomes-title">
+        <SectionHead id="outcomes-title" title="Why we answer for outcomes"><p>What a supplier is paid for shapes what it works towards. Compare three ways to buy the same work.</p></SectionHead>
+        <div className="mt-12 lg:mt-16"><Incentives /></div>
+      </Section>
+
+      <Section titled="horizon-title" deck>
+        <h2 id="horizon-title" className="max-w-[18ch] text-plate">The ambition is infrastructure</h2>
+        <div className="mt-14 lg:mt-20"><Horizon /></div>
+      </Section>
+
+      <Closing title="Build one of the first platforms with us." text="We’re looking to partner with a select group of organizations to engineer intelligence systems around their real operational needs." action="Start a conversation" />
+    </NightPage>
   )
 }

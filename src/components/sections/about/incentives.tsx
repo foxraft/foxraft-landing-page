@@ -12,7 +12,6 @@ const UNITS = 9
 export function Incentives() {
   const [active, setActive] = useState(2)
   const item = incentives[active]!
-  const [paid, done] = item.bars
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
@@ -33,8 +32,8 @@ export function Incentives() {
           </motion.div>
         </AnimatePresence>
         <div className="space-y-5" aria-hidden="true">
-          {[{ label: 'What you pay for', value: paid, fox: false }, { label: 'What gets finished', value: done, fox: true }].map((row) => (
-            <div key={row.label}>
+          {item.rows.map(([label, value], index) => ({ label, value, fox: index === 1 })).map((row) => (
+            <div key={row.fox ? 'got' : 'paid'}>
               <p className="text-[0.9375rem] text-soft">{row.label}</p>
               <div className="mt-2 grid grid-cols-9 gap-1.5">
                 {Array.from({ length: UNITS }, (_, i) => (

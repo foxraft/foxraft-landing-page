@@ -10,6 +10,7 @@ import { IntelligenceDemo } from '@/components/sections/products/intelligence-de
 import { ProductNav } from '@/components/sections/products/product-nav'
 import { ResearchDemo } from '@/components/sections/products/research-demo'
 import { Icon } from '@/components/ui/icon'
+import { Status } from '@/components/ui/status'
 import { Reveal } from '@/components/ui/reveal'
 import { products } from '@/data/products'
 import { toolById } from '@/data/tools'
@@ -31,6 +32,7 @@ export default function ProductsPage() {
       <PageHero title="Tools that already work as a team">
         <p>A tool does one job. A product joins several, so they work together from day one. Your team runs it and stays in control.</p>
         <p className="mt-4">These five are still in development. Try each one here with sample data.</p>
+        <Status id="direction" className="mt-6" />
       </PageHero>
       <ProductNav />
       {products.map((product, index) => {

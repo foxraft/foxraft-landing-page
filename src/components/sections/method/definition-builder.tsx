@@ -11,7 +11,7 @@ import { doneExamples } from '@/data/definition'
 
 const join = (parts: string[]) => (parts.length < 2 ? (parts[0] ?? '') : `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}`)
 
-/** Visitors write the sentence that every Results as a Service agreement rests on. */
+/** Visitors write the sentence that says when a piece of work is done. */
 export function DefinitionBuilder() {
   const [id, setId] = useState(doneExamples[0]!.id)
   const [chosen, setChosen] = useState<string[]>(['matched', 'posted', 'answered', 'quiet', 'fit', 'agreed'])
@@ -19,7 +19,7 @@ export function DefinitionBuilder() {
   const example = doneExamples.find((entry) => entry.id === id)!
   const clauses = example.checks.filter((check) => chosen.includes(check.id)).map((check) => check.clause)
   const within = days === 1 ? 'one working day' : `${days} working days`
-  const sentence = clauses.length ? `You pay when ${example.unit === 'invoice' ? 'an' : 'a'} ${example.unit} ${join(clauses)}, within ${within}.` : ''
+  const sentence = clauses.length ? `${example.unit === 'invoice' ? 'An' : 'A'} ${example.unit} is done when it ${join(clauses)}, within ${within}.` : ''
 
   return (
     <div className="grid overflow-hidden rounded-lg border border-ink/15 lg:grid-cols-2">
@@ -44,7 +44,7 @@ export function DefinitionBuilder() {
         </fieldset>
         <div className="mt-8"><RangeField label="Finished within" value={days} min={1} max={10} step={1} onChange={setDays} text={within} /></div>
       </div>
-      <div className={clsx('flex flex-col justify-between gap-10 p-6 transition-colors duration-300 lg:p-10', clauses.length ? 'bg-fox' : 'bg-paper')}>
+      <div className={clsx('flex flex-col justify-between gap-10 p-6 transition-colors duration-300 lg:p-10', clauses.length ? 'day' : 'bg-paper')}>
         <div aria-live="polite" className="lg:min-h-72">
           <AnimatePresence mode="wait" initial={false}>
             <motion.p key={sentence} initial={{ opacity: 0.4 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }} className="font-display text-[clamp(1.5rem,1.2rem+1.1vw,2.1rem)] font-medium leading-[1.12] tracking-[-0.03em]">
@@ -53,8 +53,8 @@ export function DefinitionBuilder() {
           </AnimatePresence>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-5">
-          <p className="max-w-[32ch] text-[0.9375rem]">{clauses.length > 3 ? 'That’s strict. Expect a higher price for each result.' : clauses.length ? 'An example of the sentence we’d agree on together.' : ''}</p>
-          {sentence && <ButtonLink look="ink" href={`/contact/?model=results&problem=${encodeURIComponent(`I’d like to agree on something like this: “${sentence}”`)}`}>Send this to us</ButtonLink>}
+          <p className="max-w-[32ch] text-[0.9375rem]">{clauses.length > 3 ? 'That’s strict. It will shape the scope and the cost we agree on.' : clauses.length ? 'An example of the sentence we’d agree on together.' : ''}</p>
+          {sentence && <ButtonLink look="ink" href={`/contact/?problem=${encodeURIComponent(`I’d like to agree on something like this: “${sentence}”`)}`}>Send this to us</ButtonLink>}
         </div>
       </div>
     </div>

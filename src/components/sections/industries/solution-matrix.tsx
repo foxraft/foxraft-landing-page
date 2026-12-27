@@ -3,7 +3,6 @@
 import clsx from 'clsx'
 import Link from 'next/link'
 import { Fragment, useState } from 'react'
-import { FoxHead } from '@/components/brand/logo'
 import { industries } from '@/data/industries'
 import { solutions } from '@/data/solutions'
 
@@ -14,7 +13,7 @@ export function SolutionMatrix() {
 
   return (
     <div className="relative overflow-x-auto rounded-lg border border-line bg-white" tabIndex={0} role="region" aria-label="Solutions by industry">
-      <table className="w-full min-w-[72rem] table-fixed border-collapse text-[0.9375rem]" onMouseLeave={() => setOver(null)}>
+      <table className="w-full min-w-[76rem] table-fixed border-collapse text-[0.9375rem]" onMouseLeave={() => setOver(null)}>
         <thead>
           <tr>
             <th className="sticky left-0 z-10 w-68 bg-white p-4 text-left align-bottom font-medium leading-tight lg:pl-6">Solution</th>
@@ -38,11 +37,11 @@ export function SolutionMatrix() {
                   <td key={industry.id} onMouseEnter={() => setOver({ row: solution.slug, col: industry.id })} className={clsx('h-12 text-center transition-colors', lit && 'bg-paper')}>
                     {fits ? (
                       <>
-                        <FoxHead className={clsx('mx-auto h-4 w-auto fill-fox transition-transform duration-200', over?.row === solution.slug && over.col === industry.id && 'scale-150')} />
+                        <span aria-hidden="true" className={clsx('mx-auto block size-3 bg-fox transition-transform duration-200', over?.row === solution.slug && over.col === industry.id && 'scale-150')} />
                         <span className="sr-only">Fits</span>
                       </>
                     ) : (
-                      <span className="mx-auto block size-1 rounded-full bg-ink/20"><span className="sr-only">Not a focus</span></span>
+                      <span className="mx-auto block size-1 bg-ink/20"><span className="sr-only">Not a focus</span></span>
                     )}
                   </td>
                 )
