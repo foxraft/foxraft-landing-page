@@ -126,8 +126,8 @@ export function HeroFilm() {
         )}
       </div>
       {shape && (
-        // On the page grid, level with the buttons in the hero.
-        <div className="shell pointer-events-none absolute inset-x-0 bottom-3 z-20 flex justify-end lg:bottom-[5.125rem]">
+        // On the page grid, in the bottom corner.
+        <div className="shell pointer-events-none absolute inset-x-0 bottom-3 z-20 flex justify-end lg:bottom-10">
           <p aria-hidden="true" className="flex items-center bg-night/60 pl-4 pr-1 text-[0.8125rem] font-medium uppercase tracking-[0.06em] text-[#d5d6d6] lg:max-xl:hidden">{scenes[scene]![1]}</p>
           <button type="button" onClick={press} aria-label={`${label} the background film`} className="pointer-events-auto grid size-11 place-items-center bg-night/60 text-[#d5d6d6] transition-colors hover:bg-night/85 hover:text-ink">
             <Glyph size={16} aria-hidden="true" />

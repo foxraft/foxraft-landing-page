@@ -1,25 +1,23 @@
 import { industries } from './industries'
-import { solutionCategories, solutions } from './solutions'
+import { products } from './products'
 
-export interface MenuLink { href: string; label: string }
+export interface MenuLink { href: string; label: string; /** A few words under the label. */ note?: string }
 export interface MenuItem extends MenuLink {
   /** What's behind the link, in columns. A column without a title carries on from the one before. */
   columns: { title?: string; links: MenuLink[] }[]
 }
 
-const inCategories = (names: string[]) => names.map((name) => ({ title: name, links: solutions.filter((solution) => solution.category === name).map(({ slug, name: label }) => ({ href: `/solutions/${slug}`, label })) }))
 const industryLinks = industries.map(({ id, name }) => ({ href: `/industries/?industry=${id}`, label: name }))
 
-/** The main menu. The layout hands it to the header, so the full solution texts never reach the browser with it. */
+/** The main menu. The layout hands it to the header, so the full product texts never reach the browser with it. */
 export const mainMenu: MenuItem[] = [
   {
-    href: '/#platform', label: 'Platform',
+    href: '/products', label: 'Products',
     columns: [
-      { title: 'What it is', links: [{ href: '/#platform', label: 'Overview' }, { href: '/#capabilities', label: 'Capabilities in detail' }, { href: '/#architecture', label: 'Architecture' }, { href: '/#deployment', label: 'Set up a deployment' }] },
-      { title: 'How it pays off', links: [{ href: '/#outcome', label: 'Define “done”' }, { href: '/#raas', label: 'Results as a Service' }] },
+      { title: 'In development', links: products.map(({ id, name, short }) => ({ href: `/products/${id}`, label: name, note: short })) },
+      { title: 'Find your way in', links: [{ href: '/products', label: 'All three products' }, { href: '/products/#problems', label: 'Start with a problem' }, { href: '/#platform', label: 'The platform underneath' }] },
     ],
   },
-  { href: '/solutions', label: 'Solutions', columns: inCategories(solutionCategories) },
   { href: '/industries', label: 'Industries', columns: [{ title: 'By industry', links: industryLinks.slice(0, 5) }, { links: industryLinks.slice(5) }] },
   {
     href: '/how-we-work', label: 'How we work',

@@ -1,75 +1,6 @@
-import type { IconName } from '@/components/ui/icon'
 import type { CapabilityId } from '@/data/platform'
 
-export type SolutionCategory = 'Sales & Marketing' | 'Finance' | 'Customer Operations' | 'Data & Insight' | 'People' | 'Operations'
-
 export type Actor = 'ai' | 'automation' | 'person' | 'product'
-
-export interface FlowStep {
-  label: string
-  detail: string
-  by: Actor
-}
-
-export interface Solution {
-  slug: string
-  name: string
-  category: SolutionCategory
-  industries: IndustryId[]
-  summary: string
-  problem: string
-  approach: string
-  tools: ToolId[]
-  flow: FlowStep[]
-  outcomes: string[]
-  /** What has to be true before a unit counts as delivered. */
-  doneWhen: string
-  /** What it would need to reach in the organization's own systems. */
-  connects: string
-  /** The parts of the platform it would draw on. */
-  parts: CapabilityId[]
-  /** How it would go live: tested on past work, then a small live scope, then wider. */
-  rollout: [string, string, string]
-  useCases: { industry: IndustryId; text: string }[]
-  /** Higher sorts first under "Suggested". */
-  weight: number
-}
-
-export type ToolCategory = 'AI & LLM' | 'Automation' | 'Data Processing' | 'Analytics' | 'Integrations' | 'Developer Tools'
-
-export type ToolId =
-  | 'language-models'
-  | 'document-reading'
-  | 'speech-to-text'
-  | 'semantic-search'
-  | 'workflow-engine'
-  | 'browser-automation'
-  | 'job-scheduler'
-  | 'approval-queue'
-  | 'enrichment'
-  | 'matching'
-  | 'data-pipelines'
-  | 'rule-checks'
-  | 'dashboards'
-  | 'forecasting'
-  | 'quality-sampling'
-  | 'anomaly-alerts'
-  | 'crm-connector'
-  | 'accounting-connector'
-  | 'inbox-connector'
-  | 'store-connector'
-  | 'private-apis'
-  | 'webhooks'
-  | 'audit-log'
-  | 'model-testing'
-
-export interface Tool {
-  id: ToolId
-  name: string
-  category: ToolCategory
-  does: string
-  icon: IconName
-}
 
 export type IndustryId =
   | 'financial-services'
@@ -87,24 +18,44 @@ export interface Industry {
   name: string
   headline: string
   summary: string
-  /** One piece of work, and who would hold it at each step. */
-  example: { name: string; steps: { label: string; person?: true }[] }
-  pressures: { problem: string; result: string }[]
+  /** One operating decision, on one product. */
+  example: {
+    product: ProductId; place: string; name: string
+    signals: { source: string; says: string }[]
+    finding: string
+    who: string
+    options: { id: string; name: string; then: string }[]
+  }
+  /** One line for each of the other two products. */
+  others: Partial<Record<ProductId, string>>
   care: string
 }
 
-export type ProductId = 'intelligence' | 'automate' | 'research' | 'insights' | 'connect'
+export type ProductId = 'span' | 'bearing' | 'den'
+
+export interface UseCase {
+  name: string
+  text: string
+  /** Invented situations, by industry. */
+  examples: Partial<Record<IndustryId, string>>
+}
 
 export interface Product {
+  /** Who it's for, after “For”. */
+  users: string
+  /** What it plugs into, without either of the other products. */
+  connects: string
   id: ProductId
   name: string
+  /** For menus and links. */
+  short: string
   line: string
   summary: string
-  features: { title: string; text: string }[]
-  useCases: string[]
-  icon: IconName
-  /** The tools it packages together. */
-  tools: ToolId[]
+  /** The two platform capabilities it's built from. */
+  parts: CapabilityId[]
+  screen: { title: string; hint: string }
+  does: { title: string; text: string }[]
+  cases: UseCase[]
 }
 
 export interface Faq {

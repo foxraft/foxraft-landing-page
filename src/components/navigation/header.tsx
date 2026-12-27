@@ -99,7 +99,7 @@ export function Header({ menu }: { menu: MenuItem[] }) {
                           <div key={at}>
                             <p className="min-h-5 text-sm text-ash">{column.title}</p>
                             <ul className="mt-2">
-                              {column.links.map((link) => <li key={link.href}><Link href={link.href} onClick={() => setPanel(null)} className="inline-block py-1.5 text-[0.9375rem] font-medium decoration-fox decoration-2 underline-offset-4 hover:underline">{link.label}</Link></li>)}
+                              {column.links.map((link) => <li key={link.href}><Link href={link.href} onClick={() => setPanel(null)} className="inline-block py-1.5 text-[0.9375rem] font-medium decoration-fox decoration-2 underline-offset-4 hover:underline">{link.label}{link.note && <span className="block font-normal text-ash">{link.note}</span>}</Link></li>)}
                             </ul>
                           </div>
                         ))}

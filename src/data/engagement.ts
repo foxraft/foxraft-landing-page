@@ -60,7 +60,7 @@ export const tenants = [
 ] as const
 
 export const faqs: Faq[] = [
-  { question: 'What does Results as a Service mean here?', answer: 'We start from the outcome you want, such as every permit checked within a day, and organize the technology and the people around reaching it. Progress is measured against a definition of done that we write together.' },
+  { question: 'What would we be buying?', answer: 'An intelligence system engineered around your organization. It can start with one product, such as Span, Bearing or Den, set up for one decision or operation that matters to you. The products are still in development, so we’d agree together what the first version has to do.' },
   { question: 'How are fees and payments handled?', answer: 'Every phase has clearly defined deliverables and agreed costs. Payments are tied to the milestones and terms established before work begins.' },
   { question: 'What happens if we decide not to go on after a phase?', answer: 'You review the outcomes at the end of each phase and decide whether to proceed to the next. Deliverables, fees and any transition requirements are agreed upfront, so both sides know what finishing there involves.' },
   { question: 'Does our data help your other customers?', answer: 'What we want to reuse is engineering: component code, tests and patterns, not customer data. How your data is stored, who can reach it, who owns any model adapted to it and what happens when an engagement ends are written into the agreement before any data is shared.' },

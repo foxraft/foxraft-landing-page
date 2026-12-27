@@ -13,10 +13,10 @@ export function StatusMark({ id, className }: { id: StatusId; className?: string
 }
 
 /** Says how real something is, and links to what the label means. */
-export function Status({ id, className }: { id: StatusId; className?: string }) {
+export function Status({ id, label, className }: { id: StatusId; /** Other words for the same status, such as “In development”. */ label?: string; className?: string }) {
   return (
     <Link href="/how-we-work/#status" className={clsx('inline-flex items-center gap-2.5 text-[0.9375rem] font-medium text-ink decoration-fox decoration-2 underline-offset-4 hover:underline', className)}>
-      <StatusMark id={id} /> {statusById(id).name}
+      <StatusMark id={id} /> {label ?? statusById(id).name}
     </Link>
   )
 }

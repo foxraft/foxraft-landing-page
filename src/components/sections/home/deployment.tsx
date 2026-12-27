@@ -31,7 +31,7 @@ export function Deployment() {
   const gated = boundary === 'gated'
 
   return (
-    <Section id="deployment" titled="deployment-title" deck>
+    <Section id="deployment" titled="deployment-title">
       <Reveal>
         <SectionHead id="deployment-title" title={<><span className="block">Your infrastructure.</span> <span className="block">Your models.</span> <span className="block text-fox">Your control.</span></>}>
           <p>We’re designing the platform so that each organization has its own, with models, data and access kept apart from everyone else’s.</p>
@@ -41,7 +41,7 @@ export function Deployment() {
       <Live className="mt-14 grid grid-cols-1 lg:mt-20 lg:h-[27rem] lg:grid-cols-[17rem_5.5rem_1fr_9rem_10rem]">
         {/* The organization's edge. It takes in the platform unless that lives in a dedicated environment. */}
         <motion.div layout transition={smooth} aria-hidden="true" className={clsx('pointer-events-none relative col-start-1 row-start-1 -m-3 border border-dashed border-soft/60 lg:-m-5 lg:row-end-2', apart ? 'row-end-2 lg:col-end-2' : 'row-end-4 lg:col-end-4')}>
-          <motion.span layout="position" className="absolute -top-3 left-4 bg-paper px-2 leading-6 text-soft">Your organization</motion.span>
+          <motion.span layout="position" className="absolute -top-3 left-4 bg-night px-2 leading-6 text-soft">Your organization</motion.span>
         </motion.div>
 
         <div className="col-start-1 row-start-1 flex flex-col bg-white p-5 lg:p-6">
@@ -119,7 +119,7 @@ function Link({ className, name }: { className?: string; name?: string }) {
         {[30, 50, 70].map((y) => <path key={y} d={`M0 ${y}H100`} vectorEffect="non-scaling-stroke" className="stroke-ash" />)}
       </svg>
       <span aria-hidden="true" className="absolute inset-y-0 left-1/2 w-px bg-ash lg:hidden" />
-      {name && <span className="relative bg-paper px-1 text-center text-[0.9375rem] leading-tight">{name}</span>}
+      {name && <span className="relative bg-night px-1 text-center text-[0.9375rem] leading-tight">{name}</span>}
     </div>
   )
 }

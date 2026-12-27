@@ -20,20 +20,18 @@ All content lives in `src/data`, away from the components. The types in `src/typ
 
 | To change | Edit |
 |---|---|
-| Solutions (each entry gets its own page) | `src/data/solutions.ts` |
-| Products | `src/data/products.ts` |
-| Tools | `src/data/tools.ts` |
+| Products and their use cases | `src/data/products.ts` |
 | Industries | `src/data/industries.ts` |
 | The three labels: Available today, Built per engagement, Platform direction | `src/data/status.ts` |
-| The six organizational problems on Solutions | `src/data/problems.ts` |
+| The six organizational problems on Products | `src/data/problems.ts` |
 | The five phases, the plan and the questions on How we work | `src/data/engagement.ts` |
-| Everything on the homepage (architecture, capabilities, deployment, lifecycle, industry examples) | `src/data/platform.ts` |
-| "Definition of done" exercise near the end of the homepage | `src/data/definition.ts` |
+| The platform's six layers and the deployment options on the homepage | `src/data/platform.ts` |
+| "Definition of done" exercise on How we work | `src/data/definition.ts` |
 | About page | `src/data/about.ts` |
 | Name, tagline and address | `src/data/site.ts` |
 | Main menu | `src/data/menu.ts` |
 
-A new solution appears in the directory, filters, industry pages, tool builder and sitemap by itself. A new product also needs a demo, listed in `src/app/products/page.tsx`.
+Each product has its own page. Each industry has one worked example on one product, in `src/data/industries.ts`. A new product needs a mark in `src/components/brand/product-mark.tsx`, a screen listed in `src/app/products/[id]/page.tsx`, a line in each industry’s `others` and an address in `src/data/site.ts`. The records inside the screens are invented and live in the screen files in `src/components/sections/products`.
 
 ## Connect the contact form
 
@@ -53,7 +51,7 @@ Both values end up in the page, so don't put anything secret in them. The checks
 ## Design rules
 
 - Colours are set once, at the top of `src/app/globals.css`. Fox orange `#f47735` is for emphasis.
-- There are two grounds. Products and Tools are still white. Everything else is dark.
+- There are two grounds. Every page is dark except the 404 page, and `Closing` is the one light area on each.
 - To make a page dark, wrap it in `NightPage` and export `nightViewport`. `night` redefines the shared colours (`ink`, `soft`, `line`, `paper`, `white`), so shared components need no changes. `day` switches a light area back.
 - Text on orange is always ink. Orange is never used for small text on white, because it's too faint to read. On the dark ground it's fine.
 - The fox head marks a delivered result. Don't use it as decoration.
@@ -65,10 +63,11 @@ Both values end up in the page, so don't put anything secret in them. The checks
 ## Good to know
 
 - `brand/` holds the original logo files. The logo on the page is drawn in `src/components/brand/logo.tsx`.
-- `public/*.html` redirect the old site's addresses to the new ones.
+- `public/*.html`, `public/solutions` and `public/tools` redirect old addresses to the new ones.
 - The font, Geist, is in `src/fonts` under the SIL Open Font License.
 - `src/components/ui` has the page building blocks (`Intro`, `Section`, `SectionHead`, `Choices`, `Button`), and `src/components/sections/closing.tsx` ends every dark page.
-- `src/components/drawing` has the technical drawings. `iso.tsx` is the isometric kit, `raft.tsx` and `stack.tsx` are built from it, and `Live` runs loops only while they're on screen. `execution-map.tsx` and `platform-site.tsx` (the earlier hero) are kept for future platform pages and aren't used yet.
+- `src/components/drawing` has the technical drawings. `iso.tsx` is the isometric kit, `raft.tsx` and `stack.tsx` are built from it, and `Live` runs loops only while they're on screen. `execution-map.tsx` is kept for future platform pages and isn't used yet.
 - `src/components/layout/loader.tsx` is the fox loader. It plays on a full load and between pages. Its timings are at the top of that file, and its motion is under "The loader" in `globals.css`.
 - The hero film is in `public/hero`: a wide cut, a square one for phones, each in AV1 with H.264 as a fallback, and its first and last frames. The grade is part of these files, set per scene, and on wide screens the last scene is moved right to leave calm water behind the headline. The scene captions and their timings are in `hero-film.tsx`. The original is `brand/foxraft-film-20s.mp4`, outside `public` so it isn't deployed.
+- The homepage stays short: hero, platform, products, deployment, industries, closing. Detail belongs on the other pages. Its earlier sections (capability demos, architecture diagram, delivery, problem) are in git, at commit `9b5a9f9`.
 - The rest of `src/components/sections` is one folder per page.

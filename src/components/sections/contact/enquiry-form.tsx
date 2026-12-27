@@ -10,23 +10,20 @@ import { FoxHead, FoxMark } from '@/components/brand/logo'
 import { Button } from '@/components/ui/button'
 import { industries } from '@/data/industries'
 import { products } from '@/data/products'
-import { solutionBySlug } from '@/data/solutions'
 import { channel, contactEmail, emptyEnquiry, mailto, stageOptions, submitEnquiry, validateEnquiry, type Enquiry, type EnquiryErrors, type EnquiryResult } from '@/lib/enquiry'
 
 const industryOptions = [...industries.map((industry) => ({ value: industry.id as string, label: industry.name })), { value: 'other', label: 'Something else' }]
 const order: (keyof Enquiry)[] = ['problem', 'stage', 'name', 'email', 'company', 'industry', 'more']
 const control = 'w-full rounded-md border bg-white px-4 text-[1.0625rem] outline-none transition-colors placeholder:text-soft focus:border-ink focus:outline-1 focus:outline-ink'
 
-/** Links across the site arrive with a solution, product, industry or problem. */
+/** Links across the site arrive with a product, industry or problem. */
 function startFrom(params: URLSearchParams): Enquiry {
-  const solution = solutionBySlug(params.get('solution') ?? '')
   const product = products.find((entry) => entry.id === params.get('product'))
   const industry = params.get('industry') ?? ''
   return {
     ...emptyEnquiry,
-    problem: (params.get('problem') ?? (solution ? `We’re interested in ${solution.name}. ` : product ? `We’re interested in ${product.name}. ` : '')).slice(0, 1200),
+    problem: (params.get('problem') ?? (product ? `We’re interested in early access to Foxraft ${product.name}. ` : '')).slice(0, 1200),
     industry: industryOptions.some((option) => option.value === industry) ? industry : '',
-    stage: solution ? 'outcome' : '',
   }
 }
 
@@ -255,7 +252,7 @@ function Done({ values, status, onAgain }: { values: Enquiry; status: 'sent' | '
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line p-6">
           <Button look="ink" onClick={copy}>{copied ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}{copied ? 'Copied' : 'Copy my answers'}</Button>
           <button type="button" className="textlink min-h-11" onClick={onAgain}>Start another</button>
-          <Link href="/solutions" className="textlink">Browse solutions</Link>
+          <Link href="/products" className="textlink">See the products</Link>
         </div>
       </div>
     </motion.div>

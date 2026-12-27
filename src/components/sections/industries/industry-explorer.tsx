@@ -4,13 +4,13 @@ import clsx from 'clsx'
 import { AnimatePresence, motion } from 'motion/react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { Handover } from '@/components/drawing/handover'
-import { Live } from '@/components/drawing/live'
+import { ProductMark } from '@/components/brand/product-mark'
+import { WorkedExample } from '@/components/sections/industries/worked-example'
 import { ButtonLink } from '@/components/ui/button'
 import { Note } from '@/components/ui/note'
 import { industries } from '@/data/industries'
-import { solutions } from '@/data/solutions'
-import type { Industry, Solution } from '@/types'
+import { products } from '@/data/products'
+import type { Industry } from '@/types'
 
 export function IndustryExplorerFromUrl() {
   const asked = useSearchParams().get('industry')
@@ -21,9 +21,6 @@ export function IndustryExplorerFromUrl() {
 /** The address holds the choice, so any industry can be linked to. */
 export function IndustryExplorer({ active = industries[0]!.id, onChoose }: { active?: Industry['id']; onChoose?: (id: Industry['id']) => void }) {
   const industry = industries.find((entry) => entry.id === active)!
-  // Solutions with a use case from this industry come first.
-  const caseFor = (solution: Solution) => solution.useCases.find((entry) => entry.industry === active)?.text
-  const matched = solutions.filter((solution) => solution.industries.includes(active)).sort((a, b) => Number(!!caseFor(b)) - Number(!!caseFor(a)) || b.weight - a.weight)
 
   return (
     <div className="grid gap-x-8 gap-y-12 lg:grid-cols-12 lg:items-start">
@@ -45,29 +42,16 @@ export function IndustryExplorer({ active = industries[0]!.id, onChoose }: { act
           <h2 className="max-w-[20ch] text-title">{industry.headline}</h2>
           <p className="mt-6 max-w-[58ch] text-lead text-soft">{industry.summary}</p>
 
-          <Live className="mt-12 border border-line bg-paper p-5 sm:p-8">
-            <h3 className="mb-6 text-sub md:mb-2">{industry.example.name}, and who holds each step</h3>
-            <Handover steps={industry.example.steps} />
-          </Live>
-          <p className="mt-5 max-w-[62ch] text-[1.0625rem] leading-relaxed"><span className="font-medium">Where we’d be careful. </span><span className="text-soft">{industry.care}</span></p>
+          <div className="mt-12"><WorkedExample example={industry.example} /></div>
+          <p className="mt-6 max-w-[62ch] text-[1.0625rem] leading-relaxed"><span className="font-medium">Where we’d draw the line. </span><span className="text-soft">{industry.care}</span></p>
 
-          <div className="mt-14 hidden grid-cols-2 gap-8 pb-3 text-soft sm:grid" aria-hidden="true"><p>What gets in the way</p><p>What we’d aim for</p></div>
-          <ul className="border-t border-line max-sm:mt-12">
-            {industry.pressures.map((pressure) => (
-              <li key={pressure.problem} className="grid gap-x-8 gap-y-2 border-b border-line py-5 text-lead sm:grid-cols-2">
-                <p className="text-soft">{pressure.problem}</p>
-                <p>{pressure.result}</p>
-              </li>
-            ))}
-          </ul>
-
-          <h3 className="mt-14 text-head">Smaller places to start</h3>
+          <h3 className="mt-14 text-head">Where the other two could help</h3>
           <ul className="mt-5 border-t border-line">
-            {matched.slice(0, 4).map((solution) => (
-              <li key={solution.slug} className="border-b border-line">
-                <Link href={`/solutions/${solution.slug}`} className="group grid gap-x-8 gap-y-1 py-4 sm:grid-cols-2">
-                  <span className="font-medium decoration-fox decoration-2 underline-offset-4 group-hover:underline">{solution.name}</span>
-                  <span className="text-soft">{caseFor(solution) ?? solution.summary}</span>
+            {products.filter(({ id }) => id !== industry.example.product).map(({ id, name }) => (
+              <li key={id} className="border-b border-line">
+                <Link href={`/products/${id}`} className="group grid gap-x-8 gap-y-1 py-5 sm:grid-cols-[10rem_1fr]">
+                  <span className="flex items-center gap-3 self-start font-medium"><ProductMark id={id} className="size-5" /><span className="decoration-fox decoration-2 underline-offset-4 group-hover:underline">{name}</span></span>
+                  <span className="text-[1.0625rem] text-soft">{industry.others[id]}</span>
                 </Link>
               </li>
             ))}
@@ -76,7 +60,7 @@ export function IndustryExplorer({ active = industries[0]!.id, onChoose }: { act
 
           <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
             <ButtonLink href={`/contact/?industry=${industry.id}`}>Talk about your organization</ButtonLink>
-            <Link href={`/solutions/?industry=${industry.id}#start`} className="textlink">See all {matched.length} matching solutions</Link>
+            <Link href={`/products/${industry.example.product}`} className="textlink">Explore {products.find(({ id }) => id === industry.example.product)!.name}</Link>
           </div>
         </motion.article>
       </AnimatePresence>

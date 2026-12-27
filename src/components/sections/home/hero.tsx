@@ -4,8 +4,8 @@ import { HeroFilm } from './hero-film'
 
 export function Hero() {
   return (
-    <section className="relative -mt-18 overflow-hidden pt-18 lg:flex lg:min-h-[max(42rem,100svh)] lg:flex-col lg:justify-end">
-      <div className="shell relative z-10 pt-12 lg:pb-20 lg:pt-16">
+    <section className="relative -mt-18 overflow-hidden pt-18 lg:flex lg:min-h-[max(42rem,100svh)] lg:flex-col lg:justify-center">
+      <div className="shell relative z-10 pt-12 lg:pb-20 lg:pt-10">
         <p className="text-sm font-medium uppercase tracking-[0.08em] text-soft lg:text-[#c4c6c7]">Independent enterprise intelligence</p>
         <h1 className="mt-5 max-w-[47rem] text-mast">
           <span className="rise">

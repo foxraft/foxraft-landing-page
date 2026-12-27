@@ -3,13 +3,12 @@ import { Logo } from '@/components/brand/logo'
 import { industries } from '@/data/industries'
 import { products } from '@/data/products'
 import { site } from '@/data/site'
-import { solutions } from '@/data/solutions'
 
 const columns = [
-  { title: 'Solutions', links: [...[...solutions].sort((a, b) => b.weight - a.weight).slice(0, 5).map((s) => ({ href: `/solutions/${s.slug}`, label: s.name })), { href: '/solutions', label: 'All solutions' }] },
-  { title: 'Products and tools', links: [...products.map((p) => ({ href: `/products#${p.id}`, label: p.name })), { href: '/tools', label: 'All tools' }] },
+  { title: 'Platform', links: [{ href: '/#platform', label: 'Overview' }, { href: '/#deployment', label: 'Deployment' }, { href: '/how-we-work/#foundation', label: 'Shared engineering' }, { href: '/how-we-work/#outcome', label: 'Define “done”' }] },
+  { title: 'Products', links: [...products.map((p) => ({ href: `/products/${p.id}`, label: p.name })), { href: '/products', label: 'All products' }] },
   { title: 'Industries', links: [...industries.slice(0, 5).map((i) => ({ href: `/industries/?industry=${i.id}`, label: i.name })), { href: '/industries', label: 'All industries' }] },
-  { title: 'Company', links: [{ href: '/#platform', label: 'Platform' }, { href: '/about', label: 'About' }, { href: '/how-we-work', label: 'How we work' }, { href: '/#raas', label: 'Results as a Service' }, { href: '/how-we-work#questions', label: 'Questions' }, { href: '/contact', label: 'Contact' }] },
+  { title: 'Company', links: [{ href: '/about', label: 'About' }, { href: '/how-we-work', label: 'How we work' }, { href: '/how-we-work#questions', label: 'Questions' }, { href: '/contact', label: 'Contact' }] },
 ]
 
 export function Footer() {

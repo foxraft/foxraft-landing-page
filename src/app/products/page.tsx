@@ -1,73 +1,54 @@
-import type { ComponentType } from 'react'
-import clsx from 'clsx'
+import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
-import { PageHero } from '@/components/layout/page-hero'
-import { FinalCta } from '@/components/sections/final-cta'
-import { AutomateDemo } from '@/components/sections/products/automate-demo'
-import { ConnectDemo } from '@/components/sections/products/connect-demo'
-import { InsightsDemo } from '@/components/sections/products/insights-demo'
-import { IntelligenceDemo } from '@/components/sections/products/intelligence-demo'
-import { ProductNav } from '@/components/sections/products/product-nav'
-import { ResearchDemo } from '@/components/sections/products/research-demo'
-import { Icon } from '@/components/ui/icon'
+import { ProductMark } from '@/components/brand/product-mark'
+import { Closing } from '@/components/sections/closing'
+import { Problems } from '@/components/sections/products/problems'
+import { Intro } from '@/components/ui/intro'
+import { NightPage } from '@/components/ui/section'
 import { Status } from '@/components/ui/status'
-import { Reveal } from '@/components/ui/reveal'
 import { products } from '@/data/products'
-import { toolById } from '@/data/tools'
-import { uncap } from '@/lib/format'
-import { pageMeta } from '@/lib/metadata'
-import type { ProductId } from '@/types'
+import { nightViewport, pageMeta } from '@/lib/metadata'
 
 export const metadata = pageMeta({
   title: 'Products',
-  description: 'Sets of tools packaged into software your team can run: Foxraft Intelligence, Automate, Research, Insights and Connect. Try each one in the page.',
+  description: 'Span, Bearing and Den: three separate products in development, each designed to run on its own. One to see the organization, one to decide and act, one to run models under your rules.',
   path: '/products',
 })
-
-const demos: Record<ProductId, ComponentType> = { intelligence: IntelligenceDemo, automate: AutomateDemo, research: ResearchDemo, insights: InsightsDemo, connect: ConnectDemo }
+export const viewport = nightViewport
 
 export default function ProductsPage() {
   return (
-    <>
-      <PageHero title="Tools that already work as a team">
-        <p>A tool does one job. A product joins several, so they work together from day one. Your team runs it and stays in control.</p>
-        <p className="mt-4">These five are still in development. Try each one here with sample data.</p>
-        <Status id="direction" className="mt-6" />
-      </PageHero>
-      <ProductNav />
-      {products.map((product, index) => {
-        const Demo = demos[product.id]
-        const flip = index % 2 === 1
-        return (
-          <section key={product.id} id={product.id} className={clsx('scroll-mt-32 border-b border-line', flip && 'bg-paper')}>
-            <div className="shell band grid items-center gap-x-16 gap-y-12 lg:grid-cols-12">
-              <div className={clsx('lg:col-span-5', flip && 'lg:order-2')}>
-                <h2 className="text-lead font-medium">{product.name}</h2>
-                <p className="mt-3 font-display text-[clamp(1.7rem,1.3rem+1.4vw,2.4rem)] font-medium leading-[1.05] tracking-[-0.035em] text-balance">{product.line}</p>
-                <p className="mt-5 text-lead text-soft">{product.summary}</p>
-                <h3 className="mt-7 text-[0.9375rem] font-medium">Tools inside</h3>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {product.tools.map((id) => (
-                    <li key={id} className="flex min-h-9 items-center gap-2 rounded-sm border border-ink/15 bg-white px-3 text-[0.9375rem]"><Icon name={toolById(id).icon} className="shrink-0" />{toolById(id).name}</li>
-                  ))}
-                </ul>
-                <dl className="mt-8 border-t border-ink/15">
-                  {product.features.map((feature) => (
-                    <div key={feature.title} className="border-b border-ink/15 py-3.5">
-                      <dt className="font-medium">{feature.title}</dt>
-                      <dd className="mt-0.5 text-soft">{feature.text}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="mt-6 text-[1.0625rem]"><span className="text-soft">Good for: </span>{product.useCases.map((use, i) => (i ? uncap(use) : use)).join(', ')}.</p>
-                <Link href={`/tools/?use=${product.tools.join(',')}`} className="textlink mt-8 inline-block">See these tools</Link>
+    <NightPage>
+      <Intro title={<><span className="block">Three products.</span> <span className="block">Each stands on its own.</span></>}>
+        <p>One to see your organization, one to decide and act, and one to run models under your rules. Start with any of them. None needs the other two.</p>
+        <Status id="direction" label="In development" />
+      </Intro>
+
+      <ul aria-label="Products">
+        {products.map((product) => (
+          <li key={product.id} className="group relative border-t border-line transition-colors duration-300 hover:bg-paper">
+            <div className="shell grid items-center gap-x-8 gap-y-8 py-14 lg:grid-cols-12 lg:py-16">
+              <h2 className="flex items-center gap-5 text-display lg:col-span-5 lg:gap-7">
+                <ProductMark id={product.id} className="size-[0.72em]" />
+                <Link href={`/products/${product.id}`} className="after:absolute after:inset-0">{product.name}</Link>
+              </h2>
+              <div className="lg:col-span-4">
+                <p className="text-head font-medium">{product.line}</p>
+                <p className="mt-4 max-w-[44ch] text-[1.0625rem] leading-relaxed text-soft">{product.summary}</p>
+                <p aria-hidden="true" className="mt-6 inline-flex items-center gap-2 font-medium">Open the screen <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" /></p>
               </div>
-              <Reveal className="min-w-0 lg:col-span-7"><Demo /></Reveal>
+              <dl className="space-y-4 lg:col-span-3">
+                {[['Made for', product.users], ['Connects to', product.connects]].map(([label, text]) => (
+                  <div key={label} className="border-t border-line pt-3"><dt className="text-[0.9375rem] text-soft">{label}</dt><dd className="mt-1 first-letter:uppercase">{text}</dd></div>
+                ))}
+              </dl>
             </div>
-          </section>
-        )
-      })}
-      <FinalCta title="Would you rather have the result than the software?" text="Tell us what the product should achieve. We can run it for you." />
-    </>
+          </li>
+        ))}
+      </ul>
+
+      <Problems />
+      <Closing title="Help shape the first release." text="We’re looking to partner with a select group of organizations to build these around real operational needs." action="Discuss early access" />
+    </NightPage>
   )
 }

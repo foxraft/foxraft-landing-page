@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { Outcome } from '@/components/sections/method/outcome'
 import { Closing } from '@/components/sections/closing'
 import { Divide } from '@/components/sections/method/divide'
 import { PhaseList } from '@/components/sections/method/phase-list'
@@ -30,9 +30,9 @@ export default function HowWeWorkPage() {
       <section className="shell pb-10" aria-labelledby="phases-title">
         <h2 id="phases-title" className="sr-only">The phases in detail</h2>
         <PhaseList />
-        <p className="border-t border-line pt-8 text-lead text-soft">Every phase is measured against one sentence. <Link href="/#outcome" className="textlink text-ink">Write your own definition of done</Link></p>
       </section>
-      <Section titled="divide-title" deck>
+      <Outcome />
+      <Section id="foundation" titled="divide-title">
         <SectionHead id="divide-title" title="Shared engineering. Separate organizations."><p>The design reuses engineering and keeps each organization’s data apart.</p></SectionHead>
         <div className="mt-12 lg:mt-16"><Divide /></div>
       </Section>
