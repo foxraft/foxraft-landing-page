@@ -8,13 +8,14 @@ const plates: CapabilityId[] = ['data', 'models', 'knowledge', 'agents', 'execut
 const posts: Spot[] = [[-3.9, -3.9], [3.9, -3.9], [-3.9, 3.9], [3.9, 3.9]]
 const height = GAP * (plates.length - 1) + 1.4
 
-/** The platform pulled apart into its layers. The ones in `parts` are lit. Governance is the frame that holds the rest. */
+/** The platform pulled apart into its layers. The ones in `parts` are lit; with none, the whole drawing rests in grey. Governance is the frame that holds the rest. */
 export function Stack({ parts, className }: { parts: CapabilityId[]; className?: string }) {
+  const resting = parts.length === 0
   const framed = parts.includes('governance')
-  const frame = clsx('transition-[stroke] duration-500', framed ? 'stroke-fox' : 'stroke-line')
+  const frame = clsx('transition-[stroke] duration-500', framed ? 'stroke-fox' : resting ? 'stroke-edge' : 'stroke-line')
   const post = ([x, y]: Spot) => <path key={`${x}${y}`} d={line([x, y, -0.6], [x, y, height])} fill="none" strokeWidth="1.5" className={frame} />
   return (
-    <svg viewBox="-212 -500 545 625" className={clsx('iso block', className)} role="img" aria-label={`Uses ${parts.map((id) => partNames[id].toLowerCase()).join(', ')}`}>
+    <svg viewBox="-212 -500 545 625" className={clsx('iso block', className)} role="img" aria-label={resting ? 'Five layers, held in a frame of governance' : `Uses ${parts.map((id) => partNames[id].toLowerCase()).join(', ')}`}>
       <path d={flat(-3.9, -3.9, 7.8, 7.8, -0.6)} fill="none" strokeWidth="1.5" className={frame} />
       {posts.slice(0, 1).map(post)}
       {plates.map((id, i) => {
@@ -23,17 +24,17 @@ export function Stack({ parts, className }: { parts: CapabilityId[]; className?:
         const end = project([SIZE / 2, -SIZE / 2, z])
         return (
           <g key={id}>
-            <g className={clsx('transition-opacity duration-500', on ? 'iso-lit' : 'opacity-45')}>
+            <g className={clsx('transition-opacity duration-500', on ? 'iso-lit' : !resting && 'opacity-45')}>
               <Box x={-SIZE / 2} y={-SIZE / 2} z={z} w={SIZE} d={SIZE} h={0.35} />
               <Marks id={id} z={z + 0.35} />
             </g>
-            <text x={end.x + 34} y={end.y + 7} className={clsx('text-[21px] transition-[fill] duration-500', on ? 'fill-ink font-medium' : 'fill-soft')}>{partNames[id]}</text>
+            <text x={end.x + 34} y={end.y + 7} className={clsx('text-[21px] transition-[fill] duration-500', on || resting ? 'fill-ink font-medium' : 'fill-soft')}>{partNames[id]}</text>
           </g>
         )
       })}
       {posts.slice(1).map(post)}
       <path d={flat(-3.9, -3.9, 7.8, 7.8, height)} fill="none" strokeWidth="1.5" className={frame} />
-      <text x="0" y="-474" textAnchor="middle" className={clsx('text-[21px] font-medium transition-[fill] duration-500', framed ? 'fill-ink' : 'fill-soft')}>Governance</text>
+      <text x="0" y="-474" textAnchor="middle" className={clsx('text-[21px] font-medium transition-[fill] duration-500', framed || resting ? 'fill-ink' : 'fill-soft')}>Governance</text>
     </svg>
   )
 }

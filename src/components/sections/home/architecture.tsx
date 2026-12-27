@@ -2,6 +2,7 @@
 
 import clsx from 'clsx'
 import { Fragment, useState } from 'react'
+import { Hint } from '@/components/ui/hint'
 import { Note } from '@/components/ui/note'
 import { Section, SectionHead } from '@/components/ui/section'
 import { layers, wires, type Layer } from '@/data/platform'
@@ -14,15 +15,17 @@ const middle = (layer: Layer, id: string) => ((layer.parts.findIndex((part) => p
 export function Architecture() {
   const [chosen, setChosen] = useState('documents')
   const [over, setOver] = useState<string | null>(null)
+  const [used, setUsed] = useState(false)
   const shown = over ?? chosen
   const part = layers.flatMap((layer) => layer.parts).find((entry) => entry.id === shown)!
   const lit = new Set([shown, ...part.trace])
 
   return (
-    <Section id="platform" titled="platform-title">
-      <SectionHead id="platform-title" title="From the systems you have to the outcomes you need"><p>Choose any part to trace its path through the platform.</p></SectionHead>
+    <Section id="architecture" titled="architecture-title">
+      <SectionHead id="architecture-title" title="From the systems you have to the outcomes you need"><p>Eighteen parts in four layers. Each one is there because something further along depends on it.</p></SectionHead>
 
-      <Live className="mt-12 lg:mt-20 lg:grid lg:grid-cols-[1.12fr_6.5vw_1.05fr_6.5vw_1.12fr_6.5vw_1.12fr]">
+      <Hint className="mt-10 lg:mt-14">Select any part to trace its path, from source to outcome.</Hint>
+      <Live className="mt-8 lg:mt-6 lg:grid lg:grid-cols-[1.12fr_6.5vw_1.05fr_6.5vw_1.12fr_6.5vw_1.12fr]">
         {layers.map((layer, index) => (
           <Fragment key={layer.id}>
             <div className={clsx('relative max-lg:border-l max-lg:border-line max-lg:pb-9 max-lg:pl-5 max-lg:last:pb-0', index === 1 && 'z-10')}>
@@ -37,13 +40,13 @@ export function Architecture() {
                       <button
                         type="button"
                         aria-pressed={entry.id === chosen}
-                        onClick={() => { setChosen(entry.id); setOver(null) }}
+                        onClick={() => { setChosen(entry.id); setOver(null); setUsed(true) }}
                         onPointerEnter={(event) => event.pointerType === 'mouse' && setOver(entry.id)}
                         onPointerLeave={() => setOver(null)}
-                        className={clsx('flex items-center gap-3 py-2 text-left text-[1.0625rem] leading-tight transition-colors duration-200 lg:py-0', current ? 'text-fox' : on ? 'text-ink' : 'text-soft hover:text-ink')}
+                        className={'group flex items-center gap-3 py-1 text-left lg:py-0'}
                       >
                         {index > 0 && <Port on={on} />}
-                        <span className={clsx('max-lg:order-2', current && 'font-medium')}>{entry.name}</span>
+                        <span data-on={on} className={clsx('chip px-3 py-2 text-[0.9375rem] max-lg:order-2 max-lg:min-h-11 max-lg:flex-1 max-lg:content-center group-hover:border-ink', current && 'bg-fox', entry.id === 'apps' && !used && 'nudge')}>{entry.name}</span>
                         {index < layers.length - 1 && (
                           <>
                             <span aria-hidden="true" className={clsx('h-px flex-1 transition-colors duration-200 max-lg:hidden', on ? 'bg-fox' : 'bg-seam')} />

@@ -1,7 +1,4 @@
-'use client'
-
 import clsx from 'clsx'
-import { motion } from 'motion/react'
 import type { CSSProperties } from 'react'
 import { phases, tracks } from '@/data/engagement'
 
@@ -31,17 +28,13 @@ export function Plan() {
             <p className="text-[0.8125rem] font-medium leading-tight max-lg:absolute max-lg:bottom-full max-lg:pb-3 lg:w-44 lg:shrink-0 lg:text-base">{track.name}</p>
             <ul className="relative max-lg:h-full lg:h-11 lg:flex-1">
               {track.bars.map((bar) => (
-                <motion.li
+                <li
                   key={bar.name}
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: 0.15 * bar.from }}
                   style={{ '--from': share(bar.from), '--size': share(bar.to - bar.from) } as CSSProperties}
                   className={clsx('absolute flex items-start p-1.5 text-xs font-medium leading-tight max-lg:inset-x-0 max-lg:top-(--from) max-lg:h-(--size) lg:inset-y-0 lg:left-(--from) lg:w-(--size) lg:items-center sm:p-2 sm:text-sm lg:px-4 lg:text-[0.9375rem]', looks[track.look])}
                 >
                   {bar.name}
-                </motion.li>
+                </li>
               ))}
             </ul>
           </div>

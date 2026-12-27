@@ -1,0 +1,108 @@
+/*
+ * The loader. A dark sheet, cut at the angle of the X's legs, sweeps across. The legs grow out of the ground, the fox head
+ * snaps on, and signals climb the legs for as long as the wait lasts. loader.tsx sets data-loader and holds the timings.
+ */
+.loader {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+}
+[data-loader] .loader {
+  display: grid;
+  place-items: center;
+}
+/* 31.8 degrees across the full height needs 62vh of extra width. */
+.loader-sheet {
+  position: absolute;
+  inset-block: 0;
+  left: -36vh;
+  width: calc(100vw + 72vh);
+  border-inline: 4px solid var(--color-fox);
+  background: var(--color-night);
+  transform: skewX(-31.8deg);
+}
+[data-loader='in'] .loader-sheet {
+  animation: loader-sheet 400ms cubic-bezier(0.5, 0, 0.1, 1) backwards;
+}
+[data-loader='lift'] .loader-sheet {
+  animation: loader-sheet-off 560ms cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+.loader-mark {
+  --wait: 80ms;
+  position: relative;
+  width: clamp(4.5rem, 3.5rem + 3vw, 6.5rem);
+  overflow: hidden;
+}
+[data-loader='in'] .loader-mark {
+  --wait: 180ms;
+}
+[data-loader='lift'] .loader-mark {
+  animation: loader-out 200ms steps(1) forwards;
+}
+.loader-leg {
+  animation: loader-leg 380ms cubic-bezier(0.3, 0, 0.1, 1) var(--wait) backwards;
+}
+.loader-head {
+  animation: loader-head 260ms steps(1) calc(var(--wait) + 300ms) backwards;
+}
+.loader-signal {
+  stroke-dasharray: 26 200;
+  stroke-dashoffset: 27;
+  animation: loader-signal 900ms cubic-bezier(0.5, 0, 0.5, 1) calc(var(--wait) + 480ms) infinite;
+}
+/* A headline waits for the sheet to go before it rises. */
+:is([data-loader='intro'], [data-loader='in']) .rise > span {
+  animation-play-state: paused;
+}
+@keyframes loader-sheet {
+  from {
+    transform: translateX(-102%) skewX(-31.8deg);
+  }
+}
+@keyframes loader-sheet-off {
+  to {
+    transform: translateX(102%) skewX(-31.8deg);
+  }
+}
+@keyframes loader-leg {
+  from {
+    transform: translate(var(--from), 83.5px);
+  }
+}
+@keyframes loader-head {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  25% {
+    opacity: 0.8;
+    transform: translateY(-7px);
+  }
+  50% {
+    opacity: 0.2;
+    transform: none;
+  }
+  75% {
+    opacity: 1;
+  }
+}
+@keyframes loader-signal {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes loader-out {
+  0% {
+    opacity: 0.3;
+  }
+  35% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+  }
+}
+

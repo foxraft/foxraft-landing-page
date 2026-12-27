@@ -35,6 +35,10 @@ export function Explorer({ params = '' }: { params?: string }) {
   const [showFilters, setShowFilters] = useState(false)
 
   const results = useMemo(() => findSolutions(query, selection, sort), [query, selection, sort])
+  const [all, setAll] = useState(false)
+  // Half the list to begin with. Any search or filter shows everything it finds.
+  const short = !all && results.length === solutions.length
+  const listed = short ? results.slice(0, 6) : results
   const chosen = filterGroups.flatMap((group) => group.options.filter((option) => selection[group.key].includes(option.value)).map((option) => ({ ...option, key: group.key })))
 
   // Keep the address in step, so a filtered list can be shared or reloaded.
@@ -121,7 +125,7 @@ export function Explorer({ params = '' }: { params?: string }) {
         <div>
           <div className="flex min-h-10 flex-wrap items-center gap-2">
             <p role="status" className="mr-2 font-medium">
-              {results.length === solutions.length ? `All ${solutions.length} solutions` : `${results.length} of ${solutions.length} solutions`}
+              {short ? `Showing ${listed.length} of ${solutions.length} solutions` : results.length === solutions.length ? `All ${solutions.length} solutions` : `${results.length} of ${solutions.length} solutions`}
             </p>
             {chosen.map((option) => (
               <button key={option.key + option.value} type="button" aria-label={`Remove ${option.label}`} onClick={() => toggle(option.key, option.value)} className="flex min-h-9 items-center gap-1.5 rounded-sm bg-paper pl-3 pr-2 text-[0.9375rem] ring-1 ring-inset ring-ink/15 hover:ring-ink">
@@ -134,7 +138,7 @@ export function Explorer({ params = '' }: { params?: string }) {
           {results.length ? (
             <motion.ul layout="position" className={clsx('mt-5', view === 'grid' ? 'grid gap-4 md:grid-cols-2' : 'border-b border-ink/15')}>
               <AnimatePresence mode="popLayout" initial={false}>
-                {results.map((solution) => (
+                {listed.map((solution) => (
                   <motion.li key={solution.slug} layout="position" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
                     <SolutionCard solution={solution} layout={view} />
                   </motion.li>
@@ -151,6 +155,7 @@ export function Explorer({ params = '' }: { params?: string }) {
               </div>
             </div>
           )}
+          {short && <Button look="secondary" className="mt-6" onClick={() => setAll(true)}>Show all {solutions.length} solutions</Button>}
           <Note status="engagement" className="mt-8">These are proposals, not finished products. Each would be designed for one organization, with scope and cost agreed first.</Note>
         </div>
       </div>

@@ -1,3 +1,5 @@
+import type { StatusId } from './status'
+
 /** Everything written on the homepage. The platform is a concept: keep the notes that say so. */
 
 export type CapabilityId = 'data' | 'models' | 'knowledge' | 'agents' | 'execution' | 'governance'
@@ -71,13 +73,14 @@ export const fragments = [
 
 /* ---------- Capabilities ---------- */
 
-export const capabilities: { id: CapabilityId; name: string; text: string; role: string }[] = [
-  { id: 'data', name: 'Data Infrastructure', text: 'Connects databases, applications and documents, and maps their different names for the same thing onto one shared model.', role: 'The ground floor. Every other part reads from here, so it’s where quality, lineage and access begin.' },
-  { id: 'models', name: 'Model Infrastructure', text: 'Serves private and open-source models side by side, and sends each request to the one that fits its sensitivity and difficulty.', role: 'Keeps the choice of model open. One can be replaced without rebuilding what depends on it.' },
-  { id: 'knowledge', name: 'Organizational Intelligence', text: 'Links people, contracts, sites and rules into a graph of how the organization works, with a source behind each fact.', role: 'Gives models and people the same context, so an answer is about your organization and not about the internet.' },
-  { id: 'agents', name: 'Agent Orchestration', text: 'Plans multi-step work, hands each step to an agent with limited tools, and pauses wherever a person has to approve.', role: 'Turns understanding into action, with a visible plan and a stopping point.' },
-  { id: 'execution', name: 'Operational Execution', text: 'Completes routine cases in your own systems and routes the uncertain ones to the right person. You set where that line falls.', role: 'Where outcomes happen. Anything decided upstream ends here as finished work.' },
-  { id: 'governance', name: 'Security and Governance', text: 'Applies one set of access rules to people, agents and models alike, and records each request with the answer it received.', role: 'Runs through every layer. No part of the platform sits outside the rules.' },
+/** `short` and `summary` are the overview after the hero; `text` and `role` sit beside the working models. Set `status` to what's true now. */
+export const capabilities: { id: CapabilityId; name: string; short: string; summary: string; status: StatusId; text: string; role: string }[] = [
+  { id: 'data', name: 'Data Infrastructure', short: 'Data Infrastructure', summary: 'Enterprise data sources, connectors and pipelines.', status: 'engagement', text: 'Connects databases, applications and documents, and maps their different names for the same thing onto one shared model.', role: 'The ground floor. Every other part reads from here, so it’s where quality, lineage and access begin.' },
+  { id: 'models', name: 'Model Infrastructure', short: 'Model Infrastructure', summary: 'Private model serving and configurable model infrastructure.', status: 'direction', text: 'Serves private and open-source models side by side, and sends each request to the one that fits its sensitivity and difficulty.', role: 'Keeps the choice of model open. One can be replaced without rebuilding what depends on it.' },
+  { id: 'knowledge', name: 'Organizational Intelligence', short: 'Organizational Intelligence', summary: 'Knowledge systems, context and organizational intelligence.', status: 'direction', text: 'Links people, contracts, sites and rules into a graph of how the organization works, with a source behind each fact.', role: 'Gives models and people the same context, so an answer is about your organization and not about the internet.' },
+  { id: 'agents', name: 'Agent Orchestration', short: 'Agent Orchestration', summary: 'Coordinated agents and workflow execution.', status: 'direction', text: 'Plans multi-step work, hands each step to an agent with limited tools, and pauses wherever a person has to approve.', role: 'Turns understanding into action, with a visible plan and a stopping point.' },
+  { id: 'execution', name: 'Operational Execution', short: 'Operational Execution', summary: 'Connecting intelligence to real operational systems.', status: 'engagement', text: 'Completes routine cases in your own systems and routes the uncertain ones to the right person. You set where that line falls.', role: 'Where outcomes happen. Anything decided upstream ends here as finished work.' },
+  { id: 'governance', name: 'Security and Governance', short: 'Governance', summary: 'Security, access control and operational oversight.', status: 'engagement', text: 'Applies one set of access rules to people, agents and models alike, and records each request with the answer it received.', role: 'Runs through every layer. No part of the platform sits outside the rules.' },
 ]
 
 /** The six capabilities where there's only room for a word. */
@@ -94,7 +97,7 @@ export const deployment = {
   models: [
     { id: 'own', name: 'Organization-specific', parts: ['Your fine-tuned model'], line: 'on models adapted to your organization' },
     { id: 'open', name: 'Open-source', parts: ['Open-source model'], line: 'on open-source models you can inspect' },
-    { id: 'both', name: 'Both', parts: ['Your fine-tuned model', 'Open-source model'], line: 'on a mix of your own and open-source models' },
+    { id: 'both', name: 'Both kinds', parts: ['Your fine-tuned model', 'Open-source model'], line: 'on a mix of your own and open-source models' },
   ],
   boundary: [
     { id: 'closed', name: 'Closed', line: 'No data crosses the boundary.' },

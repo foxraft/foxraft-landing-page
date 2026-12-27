@@ -42,7 +42,7 @@ export function ConnectDemo() {
   return (
     <DemoFrame name="Connect">
       <div className="p-4 lg:p-6">
-        <p className="text-[0.9375rem] text-soft">Order 5520, in three systems. Press any value to change it.</p>
+        <p className="text-[0.9375rem] text-soft">Order 5520, in three systems. Select any value to change it.</p>
         <div className="mt-4 grid gap-2.5">
           {systems.map((system, index) => (
             <div key={system.name} className={clsx('rounded-md border p-4 transition-colors', change?.from === index && !settled ? 'border-ink' : 'border-line')}>

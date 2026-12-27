@@ -6,7 +6,7 @@ import { applications, capabilities, partNames } from '@/data/platform'
 /** A plain ledger. The six marks show which parts of the platform each case would lean on. */
 export function Industries() {
   return (
-    <Section titled="industries-title">
+    <Section id="applications" titled="industries-title">
       <SectionHead id="industries-title" title="Where it would go to work"><p>Six invented organizations with ordinary problems, and how the platform could be applied to each.</p></SectionHead>
 
       <ul className="mt-12 border-b border-line lg:mt-20">

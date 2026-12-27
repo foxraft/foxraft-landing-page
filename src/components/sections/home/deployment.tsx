@@ -3,7 +3,9 @@
 import clsx from 'clsx'
 import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
+import { Carry } from '@/components/ui/carry'
 import { Choices } from '@/components/ui/choices'
+import { Hint } from '@/components/ui/hint'
 import { Note } from '@/components/ui/note'
 import { Reveal } from '@/components/ui/reveal'
 import { Section, SectionHead } from '@/components/ui/section'
@@ -29,10 +31,10 @@ export function Deployment() {
   const gated = boundary === 'gated'
 
   return (
-    <Section titled="deployment-title" deck>
+    <Section id="deployment" titled="deployment-title" deck>
       <Reveal>
         <SectionHead id="deployment-title" title={<><span className="block">Your infrastructure.</span> <span className="block">Your models.</span> <span className="block text-fox">Your control.</span></>}>
-          <p>We’re designing the platform so that each organization has its own, with models, data and access kept apart from everyone else’s. Set one up below and watch the plan change.</p>
+          <p>We’re designing the platform so that each organization has its own, with models, data and access kept apart from everyone else’s.</p>
         </SectionHead>
       </Reveal>
 
@@ -82,14 +84,16 @@ export function Deployment() {
         </div>
       </Live>
 
-      <div className="mt-16 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
-        <Setting name="Where it runs"><Choices label="Where it runs" options={deployment.place} value={place} onChange={setPlace} /></Setting>
+      <Hint className="mt-14 lg:mt-20">Select your own setup. The plan above redraws as you go.</Hint>
+      <Live className="mt-6 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        <Setting name="Where it runs"><Choices nudge label="Where it runs" options={deployment.place} value={place} onChange={setPlace} /></Setting>
         <Setting name="Which models"><Choices label="Which models" options={deployment.models} value={models} onChange={setModels} /></Setting>
         <Setting name="Data boundary"><Choices label="Data boundary" options={deployment.boundary} value={boundary} onChange={setBoundary} /></Setting>
         <Setting name="Security policy"><Choices label="Security policy" options={deployment.policy} value={policy} onChange={setPolicy} /></Setting>
-      </div>
+      </Live>
 
       <p className="mt-12 max-w-[46ch] text-head lg:mt-16" aria-live="polite">{site.line}, {model.line}. {edge.line} {rule.line}</p>
+      <Carry className="mt-8" action="Discuss this setup" text={`The setup we’d like to discuss. Where it runs: ${site.name.toLowerCase()}. Models: ${model.name.toLowerCase()}. Data boundary: ${edge.name.toLowerCase()}. Security policy: ${rule.name.toLowerCase()}.`} />
       <Note status="direction" className="mt-8 max-w-[70ch] text-soft">This is a design concept, not a list of certified or finished options. Hosting, model ownership and security terms are agreed for each engagement.</Note>
     </Section>
   )

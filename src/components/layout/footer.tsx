@@ -33,11 +33,7 @@ export function Footer() {
           ))}
         </div>
 
-        <Link href="/" aria-label="Foxraft home" className="mt-20 block lg:mt-28">
-          <Logo className="h-auto w-full" />
-        </Link>
-
-        <div className="mt-8 flex flex-col gap-3 border-t border-seam pt-6 text-sm text-ash lg:flex-row lg:items-baseline lg:justify-between lg:gap-12">
+        <div className="mt-14 flex flex-col gap-3 border-t border-seam pt-6 text-sm text-ash lg:flex-row lg:items-baseline lg:justify-between lg:gap-12">
           <p className="shrink-0">
             © {new Date().getFullYear()} {site.name}. {site.tagline}
           </p>
@@ -45,6 +41,10 @@ export function Footer() {
             Foxraft is an early-stage company. The platform and products on this site are concepts, the examples are fictional, and the figures are illustrative.
           </p>
         </div>
+
+        <Link href="/" aria-label="Foxraft home" className="mt-14 block lg:mt-16">
+          <Logo className="h-auto w-full" />
+        </Link>
       </div>
     </footer>
   )

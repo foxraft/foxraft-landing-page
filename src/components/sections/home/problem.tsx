@@ -20,7 +20,7 @@ export function Problem() {
   const beam = useTransform(scrollYProgress, (value) => (still ? 1 : Math.min(1, Math.max(0, (value - 0.72) / 0.28))))
 
   return (
-    <section className="overflow-hidden border-t border-line" aria-labelledby="problem-title">
+    <section id="problem" className="overflow-clip border-t border-line" aria-labelledby="problem-title">
       <div className="shell pt-20 lg:pt-28">
         <Reveal>
           <h2 id="problem-title" className="max-w-[24ch] text-plate">

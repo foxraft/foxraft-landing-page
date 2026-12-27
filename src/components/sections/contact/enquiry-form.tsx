@@ -121,7 +121,7 @@ export function EnquiryForm({ start = emptyEnquiry }: { start?: Enquiry }) {
           <Field name="industry" label="Industry" error={errors.industry}>
             <div className="relative">
               <select {...field('industry')} onChange={(event) => set('industry')(event.target.value)} className={clsx(control, 'h-13 cursor-pointer appearance-none pr-11', errors.industry ? 'border-ink' : 'border-edge')}>
-                <option value="">Choose one</option>
+                <option value="">Select one</option>
                 {industryOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
               </select>
               <ChevronDown size={18} aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />

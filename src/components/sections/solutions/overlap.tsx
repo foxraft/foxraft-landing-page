@@ -2,6 +2,8 @@
 
 import clsx from 'clsx'
 import { useState } from 'react'
+import { Carry } from '@/components/ui/carry'
+import { Hint } from '@/components/ui/hint'
 import { Note } from '@/components/ui/note'
 import { Section, SectionHead } from '@/components/ui/section'
 import { capabilities, partNames, type CapabilityId } from '@/data/platform'
@@ -24,13 +26,15 @@ export function Overlap() {
     })
     return { entry, on, cells }
   })
-  const needed = problems.filter(({ id }) => chosen.includes(id)).reduce((sum, { parts }) => sum + parts.length, 0)
+  const picked = problems.filter(({ id }) => chosen.includes(id))
+  const needed = picked.reduce((sum, { parts }) => sum + parts.length, 0)
 
   return (
     <Section titled="overlap-title" deck>
-      <SectionHead id="overlap-title" title="Most of the second solution is already there"><p>They all stand on the same platform. Choose a few and see what they’d share.</p></SectionHead>
+      <SectionHead id="overlap-title" title="Most of the second solution is already there"><p>They’d all stand on the same platform, so each new one needs fewer new parts.</p></SectionHead>
 
-      <div className="mt-12 lg:mt-16">
+      <Hint className="mt-10 lg:mt-14">Select the solutions you’d want, and see what they’d share.</Hint>
+      <div className="mt-6">
         <div aria-hidden="true" className="hidden grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-x-8 pb-3 text-[0.9375rem] text-soft lg:grid">
           <span />
           <span className="grid grid-cols-6 gap-1">{capabilities.map(({ id }) => <span key={id}>{partNames[id]}</span>)}</span>
@@ -68,12 +72,13 @@ export function Overlap() {
 
       <p className="mt-10 max-w-[34ch] text-title lg:mt-14" aria-live="polite">
         {chosen.length === 0
-          ? 'Choose a solution to begin.'
+          ? 'Select a solution to begin.'
           : chosen.length === 1
-            ? `One solution needs ${needed} parts of the platform. Add another.`
+            ? `One solution needs ${needed} parts of the platform. Select another.`
             : <>{words[chosen.length]} solutions built separately would need {needed} parts. On one platform they need <span className="text-fox">{seen.size}</span>.</>}
       </p>
-      <Note className="mt-6">A simplified count, to show the principle. Real parts still have to be adapted to each use.</Note>
+      {picked.length > 0 && <Carry className="mt-8" action="Discuss this selection" text={`We’re interested in: ${picked.map((entry) => entry.solution.toLowerCase()).join(', ')}.`} />}
+      <Note className="mt-8">A simplified count, to show the principle. Real parts still have to be adapted to each use.</Note>
     </Section>
   )
 }

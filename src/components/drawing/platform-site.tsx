@@ -1,6 +1,7 @@
 'use client'
 
 import clsx from 'clsx'
+import { ArrowDown } from 'lucide-react'
 import { useId, useState, type CSSProperties, type ReactNode } from 'react'
 import { Box, flat, Ground, line, project, shift, U, type Spot } from '@/components/drawing/iso'
 import { Live } from '@/components/drawing/live'
@@ -43,13 +44,13 @@ const tall: Plan = {
   ],
 }
 
-/** The hero drawing: five systems laid out around one shared layer. Point at a system, or its name, to trace it. */
+/** The earlier hero drawing, before the film: five systems laid out around one shared layer. Hovering a system lights it; selecting it, or its name, opens what it does. */
 export function PlatformSite() {
   const [on, setOn] = useState<SystemId | null>(null)
   return (
     <Live className="relative mx-auto max-w-[98rem] lg:-mt-[min(14.5rem,15.5vw)]">
       <Drawing plan={wide} on={on} setOn={setOn} className="max-lg:hidden" />
-      <Drawing plan={tall} on={on} setOn={setOn} className="mt-4 lg:hidden" />
+      <Drawing plan={tall} on={on} setOn={setOn} className="mt-12 lg:hidden" />
     </Live>
   )
 }
@@ -57,6 +58,7 @@ export function PlatformSite() {
 function Drawing({ plan, on, setOn, className }: { plan: Plan; on: SystemId | null; setOn: (id: SystemId | null) => void; className?: string }) {
   const { view } = plan
   const fade = useId()
+  const [used, setUsed] = useState(false)
   const place = (spot: Spot, dy = 0): CSSProperties => {
     const p = project(spot)
     return { left: `${((p.x - view.x) / view.w) * 100}%`, top: `${((p.y + dy - view.y) / view.h) * 100}%` }
@@ -83,13 +85,15 @@ function Drawing({ plan, on, setOn, className }: { plan: Plan; on: SystemId | nu
           >
             <a
               href={`#capability-${id}`}
-              className={clsx('block px-2 py-1.5 text-[0.9375rem] font-medium transition-colors sm:text-base', on === id ? 'text-fox' : 'text-ink')}
+              data-on={on === id}
+              className={clsx('chip flex min-h-10 items-center gap-2 px-2.5 py-1.5 text-sm sm:px-3 sm:text-[0.9375rem]', id === 'agents' && !used && 'nudge')}
+              onClick={() => setUsed(true)}
               onPointerEnter={() => setOn(id)}
               onPointerLeave={() => setOn(null)}
               onFocus={() => setOn(id)}
               onBlur={() => setOn(null)}
             >
-              {names[id]}
+              {names[id]} <ArrowDown size={15} aria-hidden="true" className="shrink-0 text-fox max-sm:hidden" />
             </a>
           </li>
         ))}
@@ -103,7 +107,7 @@ function Drawing({ plan, on, setOn, className }: { plan: Plan; on: SystemId | nu
   function draw({ id, at }: Plan['systems'][number]) {
     const Shape = shapes[id]
     return (
-      <g key={id} transform={shift(at)} className={clsx(on === id && 'iso-lit')} onPointerEnter={() => setOn(id)} onPointerLeave={() => setOn(null)}>
+      <g key={id} transform={shift(at)} className={clsx('cursor-pointer', on === id && 'iso-lit')} onClick={() => { window.location.hash = `capability-${id}` }} onPointerEnter={() => setOn(id)} onPointerLeave={() => setOn(null)}>
         <Box x={-2.5} y={-2.5} w={5} d={5} h={0.3} />
         <Shape />
       </g>

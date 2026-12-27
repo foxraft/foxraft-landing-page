@@ -28,9 +28,10 @@ All content lives in `src/data`, away from the components. The types in `src/typ
 | The six organizational problems on Solutions | `src/data/problems.ts` |
 | The five phases, the plan and the questions on How we work | `src/data/engagement.ts` |
 | Everything on the homepage (architecture, capabilities, deployment, lifecycle, industry examples) | `src/data/platform.ts` |
-| "Definition of done" exercise | `src/data/definition.ts` |
+| "Definition of done" exercise near the end of the homepage | `src/data/definition.ts` |
 | About page | `src/data/about.ts` |
-| Name, tagline, address and menu | `src/data/site.ts` |
+| Name, tagline and address | `src/data/site.ts` |
+| Main menu | `src/data/menu.ts` |
 
 A new solution appears in the directory, filters, industry pages, tool builder and sitemap by itself. A new product also needs a demo, listed in `src/app/products/page.tsx`.
 
@@ -57,6 +58,7 @@ Both values end up in the page, so don't put anything secret in them. The checks
 - Text on orange is always ink. Orange is never used for small text on white, because it's too faint to read. On the dark ground it's fine.
 - The fox head marks a delivered result. Don't use it as decoration.
 - Anything made up says so next to it. Don't publish prices.
+- Anything inside a drawing that can be selected uses the `chip` class and has a `Hint` above it. The verb is always "Select". Give each drawing one `nudge`, and never make something work by hover alone.
 - Anything on offer carries a status: `<Status id="engagement" />`, or `<Note status="direction">` with a line of text. List something under Available today only if Foxraft can deliver it now.
 - Hosting, model ownership, data separation and security are set in each agreement. Describe them as design aims, not promises.
 
@@ -66,5 +68,7 @@ Both values end up in the page, so don't put anything secret in them. The checks
 - `public/*.html` redirect the old site's addresses to the new ones.
 - The font, Geist, is in `src/fonts` under the SIL Open Font License.
 - `src/components/ui` has the page building blocks (`Intro`, `Section`, `SectionHead`, `Choices`, `Button`), and `src/components/sections/closing.tsx` ends every dark page.
-- `src/components/drawing` has the technical drawings. `iso.tsx` is the isometric kit, `raft.tsx` and `stack.tsx` are built from it, and `Live` runs loops only while they're on screen. `execution-map.tsx` is kept for future platform pages and isn't used yet.
+- `src/components/drawing` has the technical drawings. `iso.tsx` is the isometric kit, `raft.tsx` and `stack.tsx` are built from it, and `Live` runs loops only while they're on screen. `execution-map.tsx` and `platform-site.tsx` (the earlier hero) are kept for future platform pages and aren't used yet.
+- `src/components/layout/loader.tsx` is the fox loader. It plays on a full load and between pages. Its timings are at the top of that file, and its motion is under "The loader" in `globals.css`.
+- The hero film is in `public/hero`: a wide cut, a square one for phones, each in AV1 with H.264 as a fallback, and its first and last frames. The grade is part of these files, set per scene, and on wide screens the last scene is moved right to leave calm water behind the headline. The scene captions and their timings are in `hero-film.tsx`. The original is `brand/foxraft-film-20s.mp4`, outside `public` so it isn't deployed.
 - The rest of `src/components/sections` is one folder per page.

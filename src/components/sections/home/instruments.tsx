@@ -4,9 +4,10 @@ import clsx from 'clsx'
 import { motion } from 'motion/react'
 import { useState, type ReactNode } from 'react'
 import { Choices } from '@/components/ui/choices'
+import { Hint } from '@/components/ui/hint'
 import { RangeField } from '@/components/ui/range-field'
 
-const Prompt = ({ children }: { children: ReactNode }) => <p className="mb-5 text-soft sm:mb-7">{children}</p>
+const Prompt = ({ children }: { children: ReactNode }) => <Hint className="mb-5 sm:mb-7">{children}</Hint>
 
 /* ---------- 1. Data: many names for one thing ---------- */
 
@@ -28,10 +29,11 @@ const rightY = (i: number) => i * 68 + 32 + 16
 
 export function FieldMap() {
   const [at, setAt] = useState(0)
+  const [used, setUsed] = useState(false)
   const from: readonly number[] = record[at]!.from
   return (
     <div>
-      <Prompt>Three systems, three sets of names. Choose a field to see where it comes from.</Prompt>
+      <Prompt>Three systems, three sets of names. Select a field to see where it comes from.</Prompt>
       <div className="grid h-[348px] grid-cols-[1fr_12%_1fr] sm:grid-cols-[1fr_20%_1fr]">
         <div>
           {sources.map((source, s) => (
@@ -56,7 +58,7 @@ export function FieldMap() {
         </svg>
         <div className="grid content-start gap-1 pt-4">
           {record.map((field, i) => (
-            <button key={field.name} type="button" aria-pressed={i === at} onClick={() => setAt(i)} onPointerEnter={(event) => event.pointerType === 'mouse' && setAt(i)} className={clsx('flex h-16 flex-col justify-center bg-white px-3 text-left leading-tight transition-colors sm:px-4', i === at ? 'ring-1 ring-inset ring-fox' : 'hover:bg-seam')}>
+            <button key={field.name} type="button" aria-pressed={i === at} onClick={() => { setAt(i); setUsed(true) }} className={clsx('chip flex h-16 flex-col justify-center px-3 text-left sm:px-4', i === 2 && !used && 'nudge')}>
               <span className="text-sm text-soft">{field.name}</span>
               <span className="mt-1 font-medium tabular-nums">{field.value}</span>
             </button>
@@ -89,8 +91,8 @@ export function Router() {
   const request = requests.find((entry) => entry.id === id)!
   return (
     <div>
-      <Prompt>Send a request and see which model takes it.</Prompt>
-      <Choices label="Request" options={requests} value={id} onChange={setId} />
+      <Prompt>Select a request to see which model takes it.</Prompt>
+      <Choices nudge label="Request" options={requests} value={id} onChange={setId} />
       <ul className="mt-6 border-t border-line">
         {models.map((model, index) => {
           const on = request.to === index
@@ -132,13 +134,14 @@ const relations = [
 
 export function Graph() {
   const [at, setAt] = useState(1)
+  const [used, setUsed] = useState(false)
   const near = relations.filter(([a, b]) => a === at || b === at)
   const close = new Set<number>(near.flatMap(([a, b]) => [a, b]))
   const lower = (i: number) => facts[i]!.name.toLowerCase()
   const said = near.map(([a, b, how], i) => `${i === 0 ? 'The' : i === near.length - 1 ? 'and the' : 'the'} ${lower(a)} ${how} the ${lower(b)}`).join(', ')
   return (
     <div>
-      <Prompt>Choose anything to see what the platform knows is attached to it.</Prompt>
+      <Prompt>Select a fact to see what the platform knows is attached to it.</Prompt>
       <div className="relative mx-auto aspect-[660/350] w-full max-w-[36rem]">
         <svg viewBox="0 0 660 350" className="absolute inset-0 size-full" aria-hidden="true">
           {relations.map(([a, b]) => {
@@ -151,9 +154,11 @@ export function Graph() {
             key={fact.name}
             type="button"
             aria-pressed={i === at}
-            onClick={() => setAt(i)}
-            onPointerEnter={(event) => event.pointerType === 'mouse' && setAt(i)}
-            className={clsx('absolute -translate-x-1/2 -translate-y-1/2 border bg-paper px-2 py-1.5 text-sm font-medium transition-colors duration-200 sm:px-3.5 sm:py-2.5 sm:text-base', i === at ? 'border-fox bg-fox' : close.has(i) ? 'border-fox text-ink' : 'border-[#4a5156] text-soft')}
+            onClick={() => {
+              setAt(i)
+              setUsed(true)
+            }}
+            className={clsx('absolute -translate-x-1/2 -translate-y-1/2 border px-2 py-2 text-sm font-medium transition-colors duration-200 sm:px-3.5 sm:py-2.5 sm:text-base', i === at ? 'border-fox bg-fox' : close.has(i) ? 'border-fox bg-paper hover:bg-white' : 'border-edge bg-white hover:border-ink', i === 4 && !used && 'nudge')}
             style={{ left: `${(fact.x / 660) * 100}%`, top: `${(fact.y / 350) * 100}%` }}
           >
             {fact.name}
@@ -179,7 +184,7 @@ export function AgentPlan() {
   const [approved, setApproved] = useState(false)
   return (
     <div>
-      <Prompt>The request: replace a worn conveyor belt before Friday.</Prompt>
+      <Prompt>Replace a worn conveyor belt before Friday. Select Approve when the plan reaches you.</Prompt>
       <ol className="border-t border-line">
         {plan.map((step, i) => {
           const person = step.who === 'You'
@@ -224,7 +229,7 @@ export function Threshold() {
   const done = columns.filter((column) => column.from >= line).reduce((sum, column) => sum + column.count, 0)
   return (
     <div>
-      <Prompt>Sixty claims came in overnight. Decide how sure the platform must be to finish one by itself.</Prompt>
+      <Prompt>Sixty claims came in overnight. Drag the line to set how sure the platform must be to finish one by itself.</Prompt>
       <div className="flex h-44 items-end gap-[3px] border-b border-line" aria-hidden="true">
         {columns.map((column) => (
           <div key={column.from} className="flex flex-1 flex-col-reverse gap-[3px] pb-[3px]">
@@ -258,8 +263,8 @@ export function Matrix() {
   const refused = classes[(role.can as readonly string[]).indexOf('No')]
   return (
     <div>
-      <Prompt>People, agents and models answer to the same rules. Choose who is asking.</Prompt>
-      <Choices label="Who is asking" options={roles} value={id} onChange={setId} />
+      <Prompt>People, agents and models answer to the same rules. Select who is asking.</Prompt>
+      <Choices nudge label="Who is asking" options={roles} value={id} onChange={setId} />
       <table className="mt-6 w-full border-t border-line text-left">
         <caption className="sr-only">What {role.name} can do</caption>
         <tbody>

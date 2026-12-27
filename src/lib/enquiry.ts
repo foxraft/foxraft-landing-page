@@ -31,9 +31,9 @@ export function validateEnquiry(enquiry: Enquiry): EnquiryErrors {
   if (!enquiry.email.trim()) errors.email = 'Enter your work email.'
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(enquiry.email.trim())) errors.email = 'Enter a full email address, like name@company.com.'
   if (!enquiry.company.trim()) errors.company = 'Enter your organization’s name.'
-  if (!enquiry.industry) errors.industry = 'Choose an industry, or “Something else”.'
+  if (!enquiry.industry) errors.industry = 'Select an industry, or “Something else”.'
   if (enquiry.problem.trim().length < 15) errors.problem = enquiry.problem.trim() ? 'Add a little more detail, a sentence is enough.' : 'Tell us what you’d like to solve.'
-  if (!enquiry.stage) errors.stage = 'Choose one. “Not sure yet” is fine.'
+  if (!enquiry.stage) errors.stage = 'Select one. “Not sure yet” is fine.'
   return errors
 }
 

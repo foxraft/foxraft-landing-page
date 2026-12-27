@@ -3,9 +3,11 @@ import localFont from 'next/font/local'
 import type { ReactNode } from 'react'
 import { BackToTop } from '@/components/layout/back-to-top'
 import { Footer } from '@/components/layout/footer'
+import { Loader } from '@/components/layout/loader'
 import { MotionProvider } from '@/components/layout/motion-provider'
 import { RepeatJump } from '@/components/layout/repeat-jump'
 import { Header } from '@/components/navigation/header'
+import { mainMenu } from '@/data/menu'
 import { site } from '@/data/site'
 import './globals.css'
 
@@ -37,17 +39,15 @@ const organisation = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={geist.variable} data-scroll-behavior="smooth">
+    <html lang="en" className={geist.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
-        <noscript>
-          <style>{'[data-reveal]{opacity:1!important;transform:none!important}'}</style>
-        </noscript>
+        <Loader />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }} />
         <MotionProvider>
           <a id="top" href="#main" className="fixed left-4 top-3 z-50 -translate-y-20 rounded-md bg-ink px-4 py-3 font-medium text-white focus-visible:translate-y-0">
             Skip to content
           </a>
-          <Header />
+          <Header menu={mainMenu} />
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>

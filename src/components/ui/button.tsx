@@ -2,16 +2,17 @@ import clsx from 'clsx'
 import Link from 'next/link'
 import type { ComponentProps, ReactNode } from 'react'
 
-type Look = 'primary' | 'secondary' | 'ink'
+type Look = 'primary' | 'secondary' | 'ink' | 'line'
 
 const looks: Record<Look, string> = {
   primary: 'bg-fox text-ink hover:bg-ember',
   secondary: 'bg-white text-ink ring-1 ring-inset ring-ink/20 hover:ring-ink',
   ink: 'bg-ink text-white hover:bg-ink/85',
+  line: 'text-ink ring-1 ring-inset ring-ink/35 hover:bg-ink hover:text-night hover:ring-ink',
 }
 
 const base =
-  'inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md px-5 py-2.5 text-base font-medium transition duration-150 active:scale-[0.98]'
+  'group inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-[2px] px-5 py-2.5 text-base font-medium transition duration-150 active:scale-[0.98]'
 
 export function ButtonLink({ href, look = 'primary', className, children }: { href: string; look?: Look; className?: string; children: ReactNode }) {
   return (

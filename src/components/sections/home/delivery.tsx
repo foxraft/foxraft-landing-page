@@ -2,7 +2,8 @@
 
 import clsx from 'clsx'
 import { motion, useMotionValueEvent, useScroll } from 'motion/react'
-import { useRef, useState } from 'react'
+import { useRef, useState, type PointerEvent } from 'react'
+import { Hint } from '@/components/ui/hint'
 import { Reveal } from '@/components/ui/reveal'
 import { components, lifecycle } from '@/data/platform'
 import { Box, flat, line, project, type Spot } from '@/components/drawing/iso'
@@ -14,7 +15,15 @@ const ease = { type: 'spring', bounce: 0, duration: 0.9 } as const
 /** One foundation, several separate deployments. Scrolling through the five steps builds the drawing. */
 export function Delivery() {
   const [step, setStep] = useState(0)
-  const [part, setPart] = useState<number | null>(null)
+  const [chosen, setChosen] = useState<number | null>(null)
+  const [over, setOver] = useState<number | null>(null)
+  const [used, setUsed] = useState(false)
+  const part = over ?? chosen
+  const choose = (kind: number) => {
+    setChosen(chosen === kind ? null : kind)
+    setOver(null)
+    setUsed(true)
+  }
   const list = useRef<HTMLOListElement>(null)
   const { scrollY } = useScroll()
 
@@ -22,7 +31,10 @@ export function Delivery() {
   useMotionValueEvent(scrollY, 'change', () => {
     const line = window.innerHeight * (window.innerWidth >= 1024 ? 0.42 : 0.62)
     const passed = [...list.current!.children].filter((item) => item.getBoundingClientRect().top < line).length
-    setStep(Math.max(0, passed - 1))
+    const next = Math.max(0, passed - 1)
+    if (next === step) return
+    setStep(next)
+    setChosen(null)
   })
 
   return (
@@ -37,20 +49,21 @@ export function Delivery() {
       <div className="shell mt-8 pb-16 lg:mt-12 lg:grid lg:grid-cols-12 lg:gap-x-8 lg:pb-24">
         <div className="top-18 z-10 max-lg:sticky max-lg:-mx-[clamp(1.25rem,4vw,3rem)] max-lg:border-b max-lg:border-line max-lg:bg-night max-lg:px-4 max-lg:pb-3 lg:col-span-8 lg:col-start-5 lg:row-start-1">
           <Live className="flex flex-col justify-center lg:sticky lg:top-18 lg:h-[calc(100svh-4.5rem)] lg:py-6">
-            <Foundation step={step} part={part} setPart={setPart} />
-            <div className="mt-6 max-lg:hidden">
-              <p className="text-soft">Point at a component to see everywhere it’s used.</p>
-              <div className="mt-3 flex flex-wrap gap-2">
+            <Foundation step={step} part={part} setOver={setOver} choose={choose} />
+            {/* One sliding row on small screens, so it stays on screen with the drawing. */}
+            <div className="mt-2 lg:mt-6">
+              <Hint className="max-lg:text-sm">Select a component to see where it’s used.</Hint>
+              <div className="mt-3 flex gap-2 max-lg:-mx-4 max-lg:overflow-x-auto max-lg:px-4 max-lg:py-1 lg:flex-wrap">
                 {components.map((name, i) => (
                   <button
                     key={name}
                     type="button"
-                    aria-pressed={part === i}
-                    onClick={() => setPart(part === i ? null : i)}
-                    onPointerEnter={(event) => event.pointerType === 'mouse' && setPart(i)}
-                    onPointerLeave={() => setPart(null)}
-                    onBlur={() => setPart(null)}
-                    className={clsx('min-h-10 border px-3 text-[0.9375rem] font-medium transition-colors', part === i ? 'border-fox text-ink' : 'border-line text-soft hover:text-ink')}
+                    aria-pressed={chosen === i}
+                    data-on={part === i}
+                    onClick={() => choose(i)}
+                    onPointerEnter={(event) => event.pointerType === 'mouse' && setOver(i)}
+                    onPointerLeave={() => setOver(null)}
+                    className={clsx('chip min-h-11 shrink-0 px-3 text-[0.9375rem]', i === IMPROVED && !used && 'nudge')}
                   >
                     {name}
                   </button>
@@ -88,17 +101,23 @@ const PLATE = { w: 5, d: 5.4 }
 /** The component that gets better in the last step. All three organizations use it. */
 const IMPROVED = 3
 
-function Foundation({ step, part, setPart }: { step: number; part: number | null; setPart: (part: number | null) => void }) {
+function Foundation({ step, part, setOver, choose }: { step: number; part: number | null; setOver: (part: number | null) => void; choose: (part: number) => void }) {
   const lit = (kind: number) => (part === null ? step === 4 && kind === IMPROVED : part === kind)
+  // The chips do the same for keyboards.
+  const pointer = (kind: number) => ({
+    onClick: () => choose(kind),
+    onPointerEnter: (event: PointerEvent) => event.pointerType === 'mouse' && setOver(kind),
+    onPointerLeave: () => setOver(null),
+  })
   const here = (s: number) => s === 0 || step === 4
   return (
-    <svg viewBox="-262 -384 850 752" className="iso mx-auto block max-h-[42svh] w-full lg:max-h-[calc(100svh-15.5rem)]" role="img" aria-label="Three separate deployments above one shared foundation. Each uses some of the same six components, plus one of its own.">
+    <svg viewBox="-262 -384 850 752" className="iso mx-auto block max-h-[38svh] w-full lg:max-h-[calc(100svh-15.5rem)]" role="img" aria-label="Three separate deployments above one shared foundation. Each uses some of the same six components, plus one of its own.">
       {/* The shared foundation */}
       <motion.g initial={false} animate={{ opacity: step === 0 && part === null ? 0.4 : 1 }} transition={ease}>
         <Box x={0} y={0} w={21.6} d={PLATE.d} h={0.5} />
         <path className="iso-mark" d={Array.from({ length: 20 }, (_, i) => line([i + 1, 3.2, 0.5], [i + 1, 5.1, 0.5])).join('') + line([0.4, 4.15, 0.5], [21.2, 4.15, 0.5])} />
         {kinds.map((kind, i) => (
-          <g key={i} onPointerEnter={() => setPart(i)} onPointerLeave={() => setPart(null)}>
+          <g key={i} className="cursor-pointer" {...pointer(i)}>
             <Box x={kind.x} y={0.8} z={0.5} w={SIDE} d={SIDE} h={kind.h} className={clsx(lit(i) && 'iso-fox')} />
           </g>
         ))}
@@ -137,7 +156,7 @@ function Foundation({ step, part, setPart }: { step: number; part: number | null
               own ? (
                 <motion.g key="own" initial={false} animate={{ opacity: step >= 2 ? 1 : 0, y: step >= 2 ? 0 : -40 }} transition={ease}><Own at={[site.x + at[0], at[1], LIFT + 0.3]} /></motion.g>
               ) : (
-                <motion.g key={kind} initial={false} animate={{ opacity: step >= 1 ? 1 : 0, y: step >= 1 ? 0 : 130 }} transition={{ ...ease, delay: 0.1 * kind }} onPointerEnter={() => setPart(kind)} onPointerLeave={() => setPart(null)}>
+                <motion.g key={kind} initial={false} animate={{ opacity: step >= 1 ? 1 : 0, y: step >= 1 ? 0 : 130 }} transition={{ ...ease, delay: 0.1 * kind }} className="cursor-pointer" {...pointer(kind)}>
                   <Box x={site.x + at[0]} y={at[1]} z={LIFT + 0.3} w={SIDE} d={SIDE} h={kinds[kind]!.h} className={clsx(lit(kind) && 'iso-fox')} />
                 </motion.g>
               ),

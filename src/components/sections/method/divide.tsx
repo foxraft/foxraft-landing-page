@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import { Live } from '@/components/drawing/live'
 import { Choices } from '@/components/ui/choices'
+import { Hint } from '@/components/ui/hint'
 import { Note } from '@/components/ui/note'
 import { tenants } from '@/data/engagement'
 import { components } from '@/data/platform'
@@ -19,7 +20,10 @@ export function Divide() {
   const height = ROW * components.length
   return (
     <div>
-      <Choices label="Organization" options={tenants} value={id} onChange={setId} />
+      <Live>
+        <Hint className="mb-5">Select an organization to see which shared parts it uses.</Hint>
+        <Choices nudge label="Organization" options={tenants} value={id} onChange={setId} />
+      </Live>
       <Live className="mt-8 grid grid-cols-1 lg:mt-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,2.5fr)_minmax(0,5.5fr)]">
         <div>
           <h3 className="text-sub lg:h-14">Shared engineering</h3>

@@ -1,5 +1,5 @@
+import Link from 'next/link'
 import { Closing } from '@/components/sections/closing'
-import { DefinitionBuilder } from '@/components/sections/method/definition-builder'
 import { Divide } from '@/components/sections/method/divide'
 import { PhaseList } from '@/components/sections/method/phase-list'
 import { Plan } from '@/components/sections/method/plan'
@@ -30,16 +30,13 @@ export default function HowWeWorkPage() {
       <section className="shell pb-10" aria-labelledby="phases-title">
         <h2 id="phases-title" className="sr-only">The phases in detail</h2>
         <PhaseList />
+        <p className="border-t border-line pt-8 text-lead text-soft">Every phase is measured against one sentence. <Link href="/#outcome" className="textlink text-ink">Write your own definition of done</Link></p>
       </section>
       <Section titled="divide-title" deck>
-        <SectionHead id="divide-title" title="Shared engineering. Separate organizations."><p>The design reuses engineering and keeps each organization’s data apart. Switch organization and watch what changes.</p></SectionHead>
+        <SectionHead id="divide-title" title="Shared engineering. Separate organizations."><p>The design reuses engineering and keeps each organization’s data apart.</p></SectionHead>
         <div className="mt-12 lg:mt-16"><Divide /></div>
       </Section>
-      <Section titled="done-title">
-        <SectionHead id="done-title" title="“Done” is written down before we build"><p>One sentence says exactly when a result counts. Everything we do is measured against it. Try writing one.</p></SectionHead>
-        <div className="mt-12 lg:mt-16"><DefinitionBuilder /></div>
-      </Section>
-      <Section id="status" titled="status-title" deck>
+      <Section id="status" titled="status-title">
         <SectionHead id="status-title" title="What exists, what we build, where it’s heading"><p>We’re early, so we label things. You’ll see these three marks across the site.</p></SectionHead>
         <div className="mt-12 lg:mt-20"><Statuses /></div>
       </Section>

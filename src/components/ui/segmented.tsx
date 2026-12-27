@@ -27,7 +27,7 @@ export function Segmented<T extends string>({ label, options, value, onChange, c
         <label key={option.value} className="relative flex min-h-10 items-center justify-center rounded-sm px-3 text-center text-[0.9375rem] font-medium leading-tight has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink">
           <input type="radio" name={id} value={option.value} checked={value === option.value} onChange={() => onChange(option.value)} aria-label={option.name} className="sr-only" />
           {value === option.value && <motion.span layoutId={id} className="absolute inset-0 rounded-sm bg-fox" transition={{ type: 'spring', bounce: 0.12, duration: 0.45 }} />}
-          <span className="relative">{option.label}</span>
+          <span className={clsx('relative', value === option.value && 'text-coal')}>{option.label}</span>
         </label>
       ))}
     </div>

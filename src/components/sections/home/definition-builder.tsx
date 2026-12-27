@@ -4,7 +4,7 @@ import clsx from 'clsx'
 import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import { FoxHead } from '@/components/brand/logo'
-import { ButtonLink } from '@/components/ui/button'
+import { Carry } from '@/components/ui/carry'
 import { RangeField } from '@/components/ui/range-field'
 import { Segmented } from '@/components/ui/segmented'
 import { doneExamples } from '@/data/definition'
@@ -48,13 +48,13 @@ export function DefinitionBuilder() {
         <div aria-live="polite" className="lg:min-h-72">
           <AnimatePresence mode="wait" initial={false}>
             <motion.p key={sentence} initial={{ opacity: 0.4 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }} className="font-display text-[clamp(1.5rem,1.2rem+1.1vw,2.1rem)] font-medium leading-[1.12] tracking-[-0.03em]">
-              {sentence || 'Choose at least one check. If nothing can be checked, nobody can agree that it’s done.'}
+              {sentence || 'Select at least one check. If nothing can be checked, nobody can agree that it’s done.'}
             </motion.p>
           </AnimatePresence>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-5">
           <p className="max-w-[32ch] text-[0.9375rem]">{clauses.length > 3 ? 'That’s strict. It will shape the scope and the cost we agree on.' : clauses.length ? 'An example of the sentence we’d agree on together.' : ''}</p>
-          {sentence && <ButtonLink look="ink" href={`/contact/?problem=${encodeURIComponent(`I’d like to agree on something like this: “${sentence}”`)}`}>Send this to us</ButtonLink>}
+          {sentence && <Carry look="ink" action="Take this to us" text={`I’d like to agree on something like this: “${sentence}”`} />}
         </div>
       </div>
     </div>

@@ -51,7 +51,7 @@ export function ResearchDemo() {
           })}
         </ul>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[0.9375rem] text-soft">
-          <p>{total === 0 ? 'Choose at least one source.' : `Brief built from ${total} ${total === 1 ? 'source' : 'sources'}.`}</p>
+          <p>{total === 0 ? 'Select at least one source.' : `Brief built from ${total} ${total === 1 ? 'source' : 'sources'}.`}</p>
           <p className="flex items-center gap-4" aria-hidden="true">
             <span className="flex items-center gap-1.5"><span className="h-2.5 w-4 rounded-[2px] bg-fox" />Supports</span>
             <span className="flex items-center gap-1.5"><span className="h-2.5 w-4 rounded-[2px] bg-ink" />Disputes</span>
