@@ -4,14 +4,13 @@ import { mainMenu, type MenuLink } from '@/data/menu'
 import { site } from '@/data/site'
 import { contactEmail } from '@/lib/enquiry'
 
-const [platform, industries, approach] = mainMenu.map((item) => item.panel!)
+const [platform, industries] = mainMenu.map((item) => item.panel!)
 
-/** The same places as the main menu, so the two can't drift apart. */
+/** The places in the main menu, taken from it so the two can't drift apart, and the pages that are only linked from here and the text. */
 const columns: { title: string; links: MenuLink[] }[] = [
   { title: 'Platform', links: [...platform!.links, ...platform!.more] },
   { title: 'Industries', links: [...industries!.links.slice(0, 5), ...industries!.more] },
-  { title: 'Approach', links: [{ href: '/how-we-work', label: 'The five phases' }, ...approach!.more] },
-  { title: 'Company', links: [{ href: '/about', label: 'About' }, { href: '/contact', label: 'Contact' }, ...(contactEmail ? [{ href: `mailto:${contactEmail}`, label: contactEmail }] : [])] },
+  { title: 'Company', links: [{ href: '/about', label: 'About' }, { href: '/how-we-work', label: 'How we work' }, { href: '/how-we-work/#questions', label: 'Questions' }, { href: '/contact', label: 'Contact' }, ...(contactEmail ? [{ href: `mailto:${contactEmail}`, label: contactEmail }] : [])] },
 ]
 
 export function Footer() {
@@ -24,7 +23,7 @@ export function Footer() {
 
         <div className="mt-14 grid gap-x-8 gap-y-14 lg:mt-20 xl:grid-cols-12">
           <p className="text-balance text-title font-medium max-sm:max-w-[14ch] xl:col-span-4 xl:max-w-[14ch]">{site.tagline}</p>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4 xl:col-span-8">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-3 xl:col-span-8">
             {columns.map((column) => (
               <nav key={column.title} aria-label={column.title}>
                 <h2 className="text-base font-medium">{column.title}</h2>

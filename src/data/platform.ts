@@ -141,7 +141,3 @@ export const deployment = {
     { id: 'window', name: 'In a set window', plan: 'Updates in a window you set', line: 'updates arrive in a window you set' },
   ],
 } as const
-
-/* ---------- Shared components ---------- */
-
-export const components = ['Connectors', 'Knowledge graph', 'Model serving', 'Agents', 'Workflows', 'Policies']

@@ -1,5 +1,4 @@
 import type { ProductId } from '@/types'
-import { phases } from './engagement'
 import { industries } from './industries'
 import { stages } from './northstar'
 
@@ -9,7 +8,7 @@ export interface MenuProduct extends MenuLink { id: ProductId; /** Its one job: 
 /** What opens under an item: a line about it, its main links in their own layout, and a few quieter ones. */
 export type MenuPanel = { line: string; more: MenuLink[] } & (
   | { look: 'products'; links: MenuProduct[] }
-  | { look: 'phases' | 'list'; links: MenuLink[] }
+  | { look: 'list'; links: MenuLink[] }
 )
 
 /** Without a panel, an item is a plain link. */
@@ -39,14 +38,5 @@ export const mainMenu: MenuItem[] = [
       more: [{ href: '/industries', label: 'All industries' }],
     },
   },
-  {
-    href: '/how-we-work', label: 'Approach',
-    panel: {
-      look: 'phases', line: 'Five phases, with a decision at the end of each.',
-      links: phases.map(({ id, name, gate }) => ({ href: `/how-we-work/#${id}`, label: name, note: gate })),
-      more: [{ href: '/how-we-work/#status', label: 'What exists today' }, { href: '/how-we-work/#foundation', label: 'Shared engineering' }, { href: '/how-we-work/#questions', label: 'Questions' }],
-    },
-  },
   { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
 ]

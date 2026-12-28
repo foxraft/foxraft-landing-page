@@ -35,20 +35,6 @@ export function MenuPanel({ panel }: { panel: Panel }) {
         </ul>
       )}
 
-      {panel.look === 'phases' && (
-        <ol className="col-span-9 grid grid-cols-5 pt-2">
-          {panel.links.map((link) => (
-            <li key={link.href}>
-              <Link href={link.href} className="group/entry relative block h-full border-t border-edge pr-5 pt-6">
-                <span aria-hidden="true" className="absolute -top-[5.5px] left-0 size-2.5 border border-edge bg-night transition-colors group-hover/entry:border-fox group-hover/entry:bg-fox group-focus-visible/entry:border-fox group-focus-visible/entry:bg-fox" />
-                <span className="block text-sub font-medium"><span className={rule}>{link.label}</span></span>
-                <span className="mt-2 block text-balance text-[0.9375rem] leading-normal text-ash">{link.note}</span>
-              </Link>
-            </li>
-          ))}
-        </ol>
-      )}
-
       {panel.look === 'list' && (
         <ul className="col-span-9 grid auto-cols-fr grid-flow-col grid-rows-3 gap-x-8 self-start">
           {panel.links.map((link) => (

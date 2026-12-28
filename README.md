@@ -27,14 +27,13 @@ All content lives in `src/data`, away from the components. The types in `src/typ
 | The three longer stories on Industries, and their short overview on the homepage | `src/data/stories.ts` |
 | What you receive, on the homepage | `src/data/deliverables.ts` |
 | The three labels: Available today, Built per engagement, Platform direction | `src/data/status.ts` |
-| The five phases, the plan and the questions, on the homepage and on Approach | `src/data/engagement.ts` |
+| The five phases and the questions, on the homepage and on How we work | `src/data/engagement.ts` |
 | The platform's six layers and the deployment options on the homepage | `src/data/platform.ts` |
-| "Definition of done" exercise on Approach | `src/data/definition.ts` |
 | About page | `src/data/about.ts` |
 | Name, tagline and address | `src/data/site.ts` |
 | Main menu | `src/data/menu.ts` |
 
-The menu calls `/products` "Platform" and `/how-we-work` "Approach". The addresses stay as they are, because the old redirects and any existing links point to them.
+The menu calls `/products` "Platform". `/how-we-work` isn't in the menu: the homepage, the footer and the status labels link to it. Both addresses stay as they are, because old redirects and existing links point to them.
 
 ### The three products
 

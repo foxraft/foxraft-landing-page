@@ -1,6 +1,6 @@
 import type { Faq } from '@/types'
 
-/** How we work: the five phases, the plan drawn from them, and the questions. Timings are indicative and say so on the page. */
+/** How we work: the five phases and the questions. Timings are indicative and say so on the page. */
 export interface Phase {
   id: string
   name: string
@@ -44,20 +44,6 @@ export const phases: Phase[] = [
     weNeed: 'Your priorities for the year ahead', gate: 'What should it take on next?',
   },
 ]
-
-/** The plan, in phases: 0 is the start of Understand, 5 the end of Expand. */
-export const tracks: { name: string; look: 'line' | 'fox' | 'soft'; bars: { name: string; from: number; to: number }[] }[] = [
-  { name: 'Your organization', look: 'line', bars: [{ name: 'Interviews', from: 0, to: 0.9 }, { name: 'Sample cases', from: 1, to: 1.9 }, { name: 'Security review', from: 2, to: 2.9 }, { name: 'Owns the outcomes', from: 3, to: 5 }] },
-  { name: 'Your deployment', look: 'fox', bars: [{ name: 'In testing', from: 1.15, to: 2.2 }, { name: 'Live, in your environment', from: 2.35, to: 5 }] },
-  { name: 'Shared foundation', look: 'soft', bars: [{ name: 'Reusable parts, improving throughout', from: 0, to: 5 }] },
-]
-
-/** Three invented organizations on one foundation. `uses` points into the component list in platform.ts. */
-export const tenants = [
-  { id: 'lender', name: 'A regional lender', uses: [0, 1, 2, 5], own: ['Loan files and ledgers', 'A graph of its credit policy', 'A model tuned on past reviews', 'A case screen for reviewers'] },
-  { id: 'maker', name: 'A pump manufacturer', uses: [0, 1, 3, 4], own: ['Machine logs and repair notes', 'A graph of parts and faults', 'A model tuned on sensor data', 'A work-order screen for technicians'] },
-  { id: 'city', name: 'A city permits office', uses: [0, 1, 3, 5], own: ['Applications and drawings', 'A graph of building rules', 'A model tuned on past permits', 'A checklist for officers'] },
-] as const
 
 /** The four questions that close the homepage. How we work opens its longer list with the same ones. */
 export const homeFaqs: Faq[] = [
