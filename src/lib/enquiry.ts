@@ -51,7 +51,7 @@ export const mailto = (subject: string, body: string) => `mailto:${contactEmail}
 export async function submitEnquiry(enquiry: Enquiry, text: string): Promise<EnquiryResult> {
   if (channel === 'preview') return { status: 'preview' }
   if (channel === 'email') {
-    window.location.href = mailto(`Enquiry from ${enquiry.company.trim()}`, text)
+    window.location.href = mailto(`Inquiry from ${enquiry.company.trim()}`, text)
     return { status: 'drafted' }
   }
   try {

@@ -3,7 +3,7 @@ import { shift } from '@/components/drawing/iso'
 import { ButtonLink } from '@/components/ui/button'
 
 /** The last word on a dark page, and its one light area: the finished raft, on paper. */
-export function Closing({ title, text, action = 'Discuss an engagement', href = '/contact' }: { title: string; text: string; action?: string; href?: string }) {
+export function Closing({ title, text, action = 'Start a conversation', href = '/contact' }: { title: string; text: string; action?: string; href?: string }) {
   return (
     <section className="day relative overflow-hidden" aria-labelledby="closing-title">
       <div className="shell relative z-10 pt-20 lg:pb-28 lg:pt-32">

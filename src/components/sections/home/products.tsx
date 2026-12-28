@@ -1,52 +1,38 @@
-import clsx from 'clsx'
+import { ArrowRight } from 'lucide-react'
+import Link from 'next/link'
 import { ProductMark } from '@/components/brand/product-mark'
 import { Live } from '@/components/drawing/live'
-import { BearingScreen } from '@/components/sections/products/bearing-screen'
-import { DenScreen } from '@/components/sections/products/den-screen'
-import { SpanScreen } from '@/components/sections/products/span-screen'
-import { ButtonLink } from '@/components/ui/button'
-import { Hint } from '@/components/ui/hint'
-import { SectionHead } from '@/components/ui/section'
+import { ProductLine } from '@/components/navigation/product-line'
+import { Section } from '@/components/ui/section'
 import { Status } from '@/components/ui/status'
-import { products } from '@/data/products'
 import type { ProductId } from '@/types'
 
-const screens: Record<ProductId, () => React.ReactNode> = { span: SpanScreen, bearing: BearingScreen, den: DenScreen }
+const products: { id: ProductId; name: string; verb: string; text: string }[] = [
+  { id: 'span', name: 'Span', verb: 'Connect', text: 'Joins your scattered systems into one picture.' },
+  { id: 'bearing', name: 'Bearing', verb: 'Decide', text: 'Sets out the options, so a person can choose.' },
+  { id: 'den', name: 'Den', verb: 'Execute', text: 'Carries out the choice, and records every step.' },
+]
 
-/** Three separate products, each in its own band with its own screen. The screens need room, so small screens link to each product's page instead. */
+/** The three products as one line of work. No example here: the Platform page and each product page have one. */
 export function Products() {
   return (
-    <section id="products" aria-labelledby="products-title">
-      <div className="border-t border-line bg-paper">
-        <div className="shell pb-14 pt-20 lg:pb-20 lg:pt-28">
-          <SectionHead id="products-title" title={<><span className="block">Three products.</span> <span className="block text-soft">Each stands on its own.</span></>}>
-            <p>Start with the one you need. Each is designed to run without the other two.</p>
-            <Status id="direction" label="In development" className="mt-5" />
-          </SectionHead>
-        </div>
+    <Section id="products" titled="products-title">
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-6">
+        <h2 id="products-title" className="text-plate">Connect. Decide. Execute.</h2>
+        <Status id="direction" label="In development" className="min-h-11" />
       </div>
-      {products.map((product, i) => {
-        const Demo = screens[product.id]
-        const deck = i % 2 === 0
-        return (
-          <article key={product.id} id={`product-${product.id}`} aria-labelledby={`product-${product.id}-name`} className={clsx('border-t border-line', deck && 'bg-paper')}>
-            <div className="shell py-14 lg:py-24">
-              <div className="grid gap-x-8 gap-y-6 lg:grid-cols-12 lg:items-end">
-                <h3 id={`product-${product.id}-name`} className="flex items-center gap-[0.24em] text-display lg:col-span-5"><ProductMark id={product.id} className="size-[0.72em]" />{product.name}</h3>
-                <div className="lg:col-span-5">
-                  <p className="text-head font-medium">{product.line}</p>
-                  <p className="mt-2 text-soft">For {product.users}</p>
-                </div>
-                <div className="lg:col-span-2 lg:justify-self-end"><ButtonLink href={`/products/${product.id}`} look="line">Explore {product.name}</ButtonLink></div>
-              </div>
-              <div className="max-lg:hidden">
-                <Hint className="mb-5 mt-12">{product.screen.hint}</Hint>
-                <Live className={deck ? '[&>div]:bg-night' : undefined}><Demo /></Live>
-              </div>
-            </div>
-          </article>
-        )
-      })}
-    </section>
+      {/* The drawings have no gap between them, so on wide screens the line runs through all three. */}
+      <Live className="mt-14 grid gap-y-16 lg:mt-24 lg:grid-cols-3 lg:gap-y-0">
+        {products.map(({ id, name, verb, text }) => (
+          <Link key={id} href={`/products/${id}`} className="group/entry block">
+            <ProductLine id={id} lit className="w-full max-lg:max-w-md" />
+            <span className="mt-8 flex items-center gap-3.5 text-title font-medium lg:mt-14"><ProductMark id={id} className="size-8" />{name}</span>
+            <span className="mt-4 block text-head font-medium">{verb}</span>
+            <span className="mt-2 block max-w-[26ch] text-lead text-soft">{text}</span>
+            <span className="mt-6 inline-flex items-center gap-2.5 font-medium decoration-fox decoration-2 underline-offset-[6px] group-hover/entry:underline">Explore {name}<ArrowRight size={18} aria-hidden="true" className="transition-transform duration-200 group-hover/entry:translate-x-1" /></span>
+          </Link>
+        ))}
+      </Live>
+    </Section>
   )
 }

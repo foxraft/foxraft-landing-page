@@ -1,0 +1,560 @@
+/*
+ * The sample documents. A page is US Letter, 816 by 1056 units, and everything on it is measured in --u, so the same
+ * markup is a preview on the homepage, a readable page in the viewer and a sheet of paper in print.
+ */
+
+.frame {
+  container-type: inline-size;
+}
+
+.page {
+  --u: calc(100cqw / 816);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(1056 * var(--u));
+  padding: calc(40 * var(--u)) calc(60 * var(--u)) calc(34 * var(--u));
+  background: #fff;
+  color: var(--color-ink);
+  font-size: calc(14 * var(--u));
+  line-height: 1.5;
+}
+
+/* ---------- Letterhead and footer ---------- */
+
+.letterhead {
+  display: flex;
+  align-items: center;
+  gap: calc(18 * var(--u));
+  padding-bottom: calc(14 * var(--u));
+  border-bottom: max(1px, calc(1.5 * var(--u))) solid;
+}
+.logo {
+  width: calc(82 * var(--u));
+  height: auto;
+  margin-right: auto;
+}
+.sample {
+  padding: calc(4 * var(--u)) calc(9 * var(--u));
+  border: max(1px, calc(1.5 * var(--u))) solid;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(24 * var(--u));
+  margin-top: auto;
+  padding-top: calc(12 * var(--u));
+  border-top: 1px solid var(--color-line);
+  color: var(--color-soft);
+  font-size: calc(12 * var(--u));
+}
+.footer span:last-child {
+  white-space: nowrap;
+}
+
+/* ---------- First page ---------- */
+
+.cover {
+  padding: calc(44 * var(--u)) 0 calc(28 * var(--u));
+}
+.type {
+  color: var(--color-soft);
+  font-size: calc(17 * var(--u));
+}
+.title {
+  max-width: 15em;
+  margin-top: calc(8 * var(--u));
+  font-size: calc(40 * var(--u));
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+.meta {
+  display: grid;
+  grid-template-columns: 1.35fr 1.35fr 1fr 0.8fr;
+  gap: calc(16 * var(--u));
+  margin-top: calc(28 * var(--u));
+  line-height: 1.4;
+}
+.meta dt {
+  color: var(--color-soft);
+}
+.summary {
+  margin-top: calc(24 * var(--u));
+  padding: calc(14 * var(--u)) calc(18 * var(--u));
+  border-left: calc(5 * var(--u)) solid var(--color-fox);
+  background: #f5f4f0;
+  font-size: calc(18 * var(--u));
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* ---------- Sections ---------- */
+
+.part {
+  display: grid;
+  grid-template-columns: calc(148 * var(--u)) minmax(0, 1fr);
+  gap: calc(10 * var(--u)) calc(28 * var(--u));
+  padding: calc(18 * var(--u)) 0 calc(26 * var(--u));
+  border-top: 1px solid var(--color-edge);
+}
+.wide {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(18 * var(--u));
+}
+.letterhead + .part {
+  margin-top: calc(24 * var(--u));
+  border-top: 0;
+}
+.heading {
+  display: grid;
+  grid-template-columns: calc(22 * var(--u)) 1fr;
+  align-self: start;
+  font-size: calc(15 * var(--u));
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.heading:focus-visible {
+  outline-offset: calc(4 * var(--u));
+}
+.body > * + * {
+  margin-top: calc(12 * var(--u));
+}
+.lead {
+  font-size: calc(18 * var(--u));
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.body > div:has(> .table) + div,
+.body > figure + dl,
+.body > p + div:has(> .table) {
+  margin-top: calc(20 * var(--u));
+}
+.lists h5,
+.small {
+  font-weight: 500;
+}
+.small {
+  margin-bottom: calc(8 * var(--u));
+}
+.caption {
+  color: var(--color-soft);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: calc(104 * var(--u)) minmax(0, 1fr);
+  gap: calc(12 * var(--u));
+  padding: calc(8 * var(--u)) 0;
+  border-bottom: 1px solid var(--color-line);
+}
+.facts > div:first-child {
+  padding-top: 0;
+}
+.facts dt {
+  color: var(--color-soft);
+}
+
+.lists {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: calc(28 * var(--u));
+}
+.lists h5 {
+  padding-bottom: calc(6 * var(--u));
+  border-bottom: 1px solid;
+}
+.lists li {
+  padding: calc(7 * var(--u)) 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+  font-size: calc(13.5 * var(--u));
+  line-height: 1.4;
+}
+.table th,
+.table td {
+  padding: calc(8 * var(--u)) calc(14 * var(--u)) calc(8 * var(--u)) 0;
+  border-bottom: 1px solid var(--color-line);
+  vertical-align: top;
+  font-weight: 400;
+}
+.table thead th {
+  padding-top: 0;
+  border-bottom-color: var(--color-ink);
+  color: var(--color-soft);
+}
+.table tbody th {
+  font-weight: 500;
+}
+.table tr > :last-child {
+  padding-right: 0;
+}
+.table .pick > * {
+  border-bottom: 1px solid var(--color-line);
+  background: #f5f4f0;
+}
+.pick .caption {
+  display: block;
+  font-weight: 400;
+}
+.table .pick > :first-child {
+  box-shadow: inset calc(4 * var(--u)) 0 var(--color-fox);
+  padding-left: calc(14 * var(--u));
+}
+
+.signature {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: calc(28 * var(--u));
+  padding: calc(32 * var(--u)) 0 calc(8 * var(--u));
+}
+.signature span {
+  display: block;
+  padding-top: calc(6 * var(--u));
+  border-top: 1px solid;
+  color: var(--color-soft);
+}
+
+/* ---------- Timelines ---------- */
+
+.bars {
+  --name: calc(104 * var(--u));
+  position: relative;
+}
+.ticks {
+  position: relative;
+  height: calc(24 * var(--u));
+  margin-left: var(--name);
+  color: var(--color-soft);
+  font-size: calc(12 * var(--u));
+  white-space: nowrap;
+}
+.ticks span {
+  position: absolute;
+  padding-left: calc(5 * var(--u));
+  border-left: 1px solid var(--color-edge);
+  line-height: calc(17 * var(--u));
+}
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--name) minmax(0, 1fr);
+  align-items: center;
+  border-top: 1px solid var(--color-line);
+}
+.row:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+.track {
+  position: relative;
+  height: calc(34 * var(--u));
+}
+.bar {
+  position: absolute;
+  inset-block: calc(6 * var(--u));
+  display: flex;
+  align-items: center;
+  padding-inline: calc(8 * var(--u));
+  overflow: hidden;
+  font-size: calc(12.5 * var(--u));
+  line-height: 1.1;
+}
+.ink {
+  background: var(--color-ink);
+  color: #fff;
+}
+.fox {
+  background: var(--color-fox);
+  color: var(--color-coal);
+}
+.open {
+  border: max(1px, calc(1.25 * var(--u))) solid;
+}
+.moment {
+  width: calc(10 * var(--u));
+  padding: 0;
+}
+.beside {
+  position: absolute;
+  inset-block: 0;
+  display: flex;
+  align-items: center;
+  font-size: calc(12.5 * var(--u));
+  white-space: nowrap;
+}
+
+/* ---------- Architecture ---------- */
+
+.architecture {
+  display: grid;
+  grid-template-columns: calc(136 * var(--u)) calc(34 * var(--u)) minmax(0, 1fr) calc(34 * var(--u)) calc(126 * var(--u));
+  align-items: center;
+}
+.systems li {
+  padding: calc(7 * var(--u)) calc(10 * var(--u));
+  border: 1px solid var(--color-edge);
+  font-size: calc(13 * var(--u));
+  line-height: 1.25;
+}
+.systems li + li {
+  margin-top: calc(6 * var(--u));
+}
+.sideTitle {
+  margin-bottom: calc(8 * var(--u));
+  color: var(--color-soft);
+  font-size: calc(13 * var(--u));
+}
+.arrow {
+  position: relative;
+  align-self: center;
+  height: 0;
+  margin-inline: calc(6 * var(--u));
+  border-top: max(1px, calc(1.5 * var(--u))) solid;
+}
+.arrow::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: calc(7 * var(--u));
+  height: calc(7 * var(--u));
+  border: solid;
+  border-width: max(1px, calc(1.5 * var(--u))) max(1px, calc(1.5 * var(--u))) 0 0;
+  transform: translateY(calc(-50% - 0.75 * var(--u))) rotate(45deg);
+}
+.environment {
+  padding: calc(14 * var(--u));
+  border: max(1.5px, calc(2 * var(--u))) solid var(--color-fox);
+}
+.environment > p:first-child {
+  margin-bottom: calc(10 * var(--u));
+  font-weight: 500;
+}
+.stage {
+  padding: calc(10 * var(--u)) calc(12 * var(--u));
+  border: 1px solid;
+  line-height: 1.35;
+}
+.stage + .stage {
+  margin-top: calc(18 * var(--u));
+}
+.stage + .stage::before {
+  content: '';
+  display: block;
+  position: absolute;
+  height: calc(18 * var(--u));
+  margin-top: calc(-29 * var(--u));
+  margin-left: calc(10 * var(--u));
+  border-left: max(1px, calc(1.5 * var(--u))) solid var(--color-ink);
+}
+.stage strong {
+  font-weight: 500;
+}
+.person {
+  border: 0;
+  background: var(--color-ink);
+  color: #fff;
+}
+.rail {
+  margin-top: calc(12 * var(--u));
+  padding-top: calc(8 * var(--u));
+  border-top: 1px dashed;
+  font-size: calc(13 * var(--u));
+}
+
+/* ---------- Where a page appears ---------- */
+
+.viewer::backdrop {
+  background: rgb(23 25 27 / 0.72);
+}
+.viewer[open] {
+  animation: arrive 360ms var(--ease-out);
+}
+.viewer[open]::backdrop {
+  animation: dim 300ms ease-out;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@keyframes dim {
+  from {
+    opacity: 0;
+  }
+}
+html:has(.viewer[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.reader .page {
+  border: 1px solid var(--color-line);
+}
+.reader .page + .page {
+  margin-top: 1.25rem;
+}
+
+/* A phone gets the same words at reading size, in one column, with each table row as a small block of its own. */
+@media screen and (max-width: 47.99rem) {
+  .page {
+    --u: calc(100cqw / 400);
+    min-height: 0;
+    padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(24 * var(--u));
+  }
+  .reader .page {
+    --u: 1.125px;
+    border-width: 1px 0;
+  }
+  .letterhead {
+    flex-wrap: wrap;
+    gap: calc(8 * var(--u)) calc(12 * var(--u));
+  }
+  .sample {
+    order: 1;
+  }
+  .number {
+    order: 2;
+    width: 100%;
+  }
+  .footer {
+    margin-top: calc(12 * var(--u));
+  }
+  .cover {
+    padding-top: calc(28 * var(--u));
+  }
+  .title {
+    font-size: calc(30 * var(--u));
+  }
+  .meta {
+    grid-template-columns: 1fr 1fr;
+  }
+  .part,
+  .lists {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+  }
+  .heading {
+    font-size: calc(18 * var(--u));
+    grid-template-columns: calc(26 * var(--u)) 1fr;
+  }
+  .table,
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+  }
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table tr {
+    padding: calc(10 * var(--u)) 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .table tbody th,
+  .table td,
+  .table .pick > * {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .table td {
+    display: grid;
+    grid-template-columns: calc(104 * var(--u)) minmax(0, 1fr);
+    gap: calc(12 * var(--u));
+    margin-top: calc(4 * var(--u));
+  }
+  .table td::before {
+    content: attr(data-label);
+    color: var(--color-soft);
+  }
+  .table .pick {
+    padding-left: calc(12 * var(--u));
+    border-left: calc(4 * var(--u)) solid var(--color-fox);
+    background: #f5f4f0;
+  }
+  .table .pick > :first-child {
+    padding: 0;
+    box-shadow: none;
+  }
+  .bars {
+    --name: 0px;
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: calc(6 * var(--u));
+  }
+  .ticks span:nth-child(even) {
+    display: none;
+  }
+  .architecture {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .arrow {
+    width: calc(30 * var(--u));
+    margin: calc(22 * var(--u)) auto;
+    rotate: 90deg;
+  }
+  .systems ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(6 * var(--u));
+  }
+  .systems li + li {
+    margin-top: 0;
+  }
+}
+
+/*
+ * Printing with the viewer open prints a second copy of the pages, kept outside the page’s layout, and nothing else.
+ * Without the viewer open, the homepage prints as it always has.
+ */
+.print {
+  display: none;
+}
+@page deliverable {
+  size: 8.5in 11in;
+  margin: 0;
+}
+@media print {
+  body:has(> .print) {
+    background: #fff;
+  }
+  body:has(> .print) > *:not(.print) {
+    display: none !important;
+  }
+  .print {
+    display: block;
+    page: deliverable;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .print .page {
+    --u: 1px;
+    width: 816px;
+    height: 1056px;
+    min-height: 0;
+    overflow: hidden;
+    break-inside: avoid;
+  }
+  .print .page:not(:last-child) {
+    break-after: page;
+  }
+}

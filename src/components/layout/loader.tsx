@@ -85,7 +85,7 @@ export function Loader() {
       <div className="loader" aria-hidden="true">
         <div className="loader-sheet loader-sheet-edge" />
         <div className="loader-sheet" />
-        <div className="loader-mark">
+        <div className="loader-mark" suppressHydrationWarning>
           <div className="loader-legs">
             <Part className="loader-leg-left" d="M-1.8 112.7 50 29.2V69.1L22.7 112.7z" />
             <Part className="loader-leg-right" d="M101.8 112.7 50 29.2V69.1L77.3 112.7z" />

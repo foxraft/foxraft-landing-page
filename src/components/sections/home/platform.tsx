@@ -2,59 +2,47 @@
 
 import clsx from 'clsx'
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
 import { useState } from 'react'
-import { Stack } from '@/components/drawing/stack'
-import { Note } from '@/components/ui/note'
-import { Section, SectionHead } from '@/components/ui/section'
-import { ProductMark } from '@/components/brand/product-mark'
-import { StatusMark } from '@/components/ui/status'
-import { capabilities, type CapabilityId } from '@/data/platform'
-import { products } from '@/data/products'
-import { statusById } from '@/data/status'
+import { Live } from '@/components/drawing/live'
+import { PlatformLayers } from '@/components/sections/home/platform-layers'
+import { PlatformSteps } from '@/components/sections/home/platform-steps'
+import { Reveal } from '@/components/ui/reveal'
+import { Section } from '@/components/ui/section'
+import { Sim } from '@/components/ui/sim'
+import { capabilities, partNames, type CapabilityId } from '@/data/platform'
 
-/** The platform at a glance: one drawing, six numbered layers. Each row lights its layer and leads to the product it becomes part of. */
+/** The six layers of the platform, and one sentence about the one you select. The detail is on the Platform page. */
 export function Platform() {
-  const [lit, setLit] = useState<CapabilityId | null>(null)
+  const [selected, setSelected] = useState<CapabilityId>('data')
+  const [pointed, setPointed] = useState<CapabilityId | null>(null)
+  const lit = pointed ?? selected
+
   return (
     <Section id="platform" titled="platform-title">
-      <SectionHead id="platform-title" title={<><span className="block">One intelligence layer.</span> <span className="block text-soft">Your entire operation.</span></>}>
-        <p>Bring organizational systems, data and intelligence together in an independently engineered environment.</p>
-      </SectionHead>
-
-      <div className="mt-14 lg:mt-24 lg:grid lg:grid-cols-12 lg:gap-x-8">
-        <div className="lg:col-span-5">
-          <Stack parts={lit ? [lit] : []} className="mx-auto w-full max-w-[26rem] lg:sticky lg:top-28 lg:max-w-none" />
-        </div>
-        <div className="mt-12 lg:col-span-7 lg:mt-0">
-        <ol className="border-b border-line" onPointerLeave={() => setLit(null)}>
-          {capabilities.map(({ id, short, summary, status }, index) => {
-            const product = products.find(({ parts }) => parts.includes(id))!
-            return (
-            <li key={id}>
-              <Link
-                href={`/products/${product.id}`}
-                onPointerEnter={(event) => event.pointerType === 'mouse' && setLit(id)}
-                onFocus={() => setLit(id)}
-                onBlur={() => setLit(null)}
-                className="group relative grid grid-cols-[2.75rem_1fr_auto] gap-x-2 border-t border-line py-6 sm:grid-cols-[4rem_1fr_11.5rem_6.5rem] lg:py-7"
+      <Live className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[1fr_auto] lg:gap-x-8">
+        <Reveal><h2 id="platform-title" className="text-plate">An intelligence architecture built for real operations.</h2></Reveal>
+        <PlatformLayers selected={selected} pointed={pointed} onSelect={setSelected} onPoint={setPointed} className="[--drawing:26rem] max-lg:mt-14 max-md:hidden lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:[--drawing:66%]" />
+        <PlatformSteps brief className="mt-10 md:hidden" />
+        <div className="max-md:mt-10 md:max-lg:mt-8">
+          <div className="grid max-md:hidden">
+            {capabilities.map(({ id, does }) => (
+              <p
+                key={id}
+                id={`layer-${id}-detail`}
+                role="tabpanel"
+                aria-labelledby={`layer-${id}`}
+                className={clsx('col-start-1 row-start-1 max-w-[20ch] self-end text-head transition-[opacity,visibility] duration-300 md:max-lg:max-w-none', id === lit ? 'visible opacity-100' : 'invisible opacity-0')}
               >
-                <span aria-hidden="true" className={clsx('absolute -top-px left-0 h-px bg-fox transition-[width] duration-500 ease-out', lit === id ? 'w-full' : 'w-0')} />
-                <span aria-hidden="true" className={clsx('pt-1 text-[0.9375rem] tabular-nums transition-colors duration-200', lit === id ? 'text-fox' : 'text-soft')}>0{index + 1}</span>
-                <div>
-                  <h3 className="text-head">{short}</h3>
-                  <span className="mt-2 block max-w-[40ch] text-soft">{summary}</span>
-                </div>
-                <span className="flex items-center gap-2 self-start text-sm text-soft max-sm:order-1 max-sm:col-start-2 max-sm:mt-4 sm:mt-1.5"><StatusMark id={status} className="size-2.5" /> {statusById(status).name}</span>
-                <span className="flex items-center gap-2 self-start font-medium sm:mt-1 sm:justify-self-end"><ProductMark id={product.id} className="size-4 max-sm:hidden" /><span className="max-sm:sr-only">{product.name}</span><ArrowRight size={17} aria-hidden="true" className="text-soft transition duration-200 group-hover:translate-x-1 group-hover:text-ink max-sm:mt-1.5" /></span>
-              </Link>
-            </li>
-            )
-          })}
-        </ol>
-        <Note className="mt-6 max-w-[64ch] sm:pl-[4.5rem]">“Built per engagement” is engineered for one organization, with scope agreed first. “Platform direction” is what we’re developing towards.</Note>
+                <span className="font-medium">{partNames[id]}</span> <span className="text-soft">{does}</span>
+              </p>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-1 md:mt-6">
+            <Link href="/products/#layers" className="textlink inline-flex min-h-11 items-center">See every layer</Link>
+            <Sim>Platform concept</Sim>
+          </div>
         </div>
-      </div>
+      </Live>
     </Section>
   )
 }

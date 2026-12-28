@@ -5,20 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 
 type State = 'waiting' | 'playing' | 'paused' | 'ended'
 const WIDE = '(min-width: 64rem)'
-
-/** What each scene shows, and the second it ends. They name the picture; they never claim anything is live. */
-const scenes: [until: number, label: string][] = [
-  [2, 'Infrastructure / Urban'],
-  [4, 'Healthcare / Surgery'],
-  [6, 'Manufacturing / Production'],
-  [7.83, 'Data systems / Compute'],
-  [9.66, 'Infrastructure / Rail'],
-  [11.5, 'Public sector / Administration'],
-  [13.33, 'Research / Laboratory'],
-  [15.16, 'Agriculture / Harvest'],
-  [17, 'Energy / Generation'],
-  [Infinity, 'Infrastructure / Logistics'],
-]
+const picture = 'absolute inset-0 size-full object-cover'
 
 /**
  * Ten places where organizations do real work, from a city to a port at night. It plays once and rests on the port.
@@ -29,7 +16,6 @@ export function HeroFilm() {
   const film = useRef<HTMLVideoElement>(null)
   const [shape, setShape] = useState<'wide' | 'square' | null>(null)
   const [state, setState] = useState<State>('waiting')
-  const [scene, setScene] = useState(0)
 
   useEffect(() => {
     const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
@@ -75,17 +61,6 @@ export function HeroFilm() {
     }
   }, [shape])
 
-  // The caption changes on the cut. The film's own time event is up to a quarter of a second late.
-  useEffect(() => {
-    if (state !== 'playing') return
-    let frame = requestAnimationFrame(function look() {
-      const time = film.current?.currentTime ?? 0
-      setScene(scenes.findIndex(([until]) => time < until))
-      frame = requestAnimationFrame(look)
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [state])
-
   const press = () => {
     const video = film.current!
     held.current = state === 'playing'
@@ -95,14 +70,15 @@ export function HeroFilm() {
   const [Glyph, label] = { waiting: [Play, 'Play'] as const, playing: [Pause, 'Pause'] as const, paused: [Play, 'Play'] as const, ended: [RotateCcw, 'Replay'] as const }[state]
 
   return (
-    <div className="relative max-lg:mt-10 lg:absolute lg:inset-0">
-      <div aria-hidden="true" className="film relative overflow-hidden max-lg:aspect-square max-lg:max-h-[80svh] max-lg:w-full lg:absolute lg:inset-0">
+    // Full width on phones, out of the page margins of `shell`. On wide screens it fills the whole section.
+    <div className="relative max-lg:-mx-[clamp(1.25rem,4vw,3rem)] max-lg:mt-10 lg:absolute lg:inset-0">
+      <div aria-hidden="true" className="film relative overflow-hidden max-lg:aspect-square max-lg:max-h-[80svh] max-lg:w-full sm:max-lg:aspect-[4/3] lg:absolute lg:inset-0">
         <picture>
           <source media={`(prefers-reduced-motion: reduce) and ${WIDE}`} srcSet="/hero/wide-end.webp" />
           <source media="(prefers-reduced-motion: reduce)" srcSet="/hero/square-end.webp" />
           <source media={WIDE} srcSet="/hero/wide-start.webp" />
           {/* A static export has no image server, and this needs a different crop per screen. */}
-          <img src="/hero/square-start.webp" alt="" fetchPriority="high" className="absolute inset-0 size-full object-cover" />
+          <img src="/hero/square-start.webp" alt="" fetchPriority="high" className={picture} />
         </picture>
         {shape && (
           <video
@@ -112,13 +88,10 @@ export function HeroFilm() {
             playsInline
             preload="auto"
             tabIndex={-1}
-            className="absolute inset-0 size-full object-cover"
+            className={picture}
             onPlay={() => setState('playing')}
             onPause={(event) => !event.currentTarget.ended && setState('paused')}
-            onEnded={() => {
-              setState('ended')
-              setScene(scenes.length - 1)
-            }}
+            onEnded={() => setState('ended')}
           >
             <source src={`/hero/${shape}-av1.mp4`} type='video/mp4; codecs="av01.0.08M.10"' />
             <source src={`/hero/${shape}.mp4`} type="video/mp4" />
@@ -126,10 +99,9 @@ export function HeroFilm() {
         )}
       </div>
       {shape && (
-        // On the page grid, in the bottom corner.
-        <div className="shell pointer-events-none absolute inset-x-0 bottom-3 z-20 flex justify-end lg:bottom-10">
-          <p aria-hidden="true" className="flex items-center bg-night/60 pl-4 pr-1 text-[0.8125rem] font-medium uppercase tracking-[0.06em] text-[#d5d6d6] lg:max-xl:hidden">{scenes[scene]![1]}</p>
-          <button type="button" onClick={press} aria-label={`${label} the background film`} className="pointer-events-auto grid size-11 place-items-center bg-night/60 text-[#d5d6d6] transition-colors hover:bg-night/85 hover:text-ink">
+        // In the corner of the picture on phones. On wide screens, on the page grid under the words.
+        <div className="shell pointer-events-none absolute inset-x-0 top-3 z-20 flex justify-end lg:bottom-6 lg:top-auto">
+          <button type="button" onClick={press} aria-label={`${label} the background film`} className="pointer-events-auto grid size-11 place-items-center bg-night/60 text-ink/85 transition-colors hover:bg-night hover:text-ink lg:-mr-3.5 lg:bg-transparent">
             <Glyph size={16} aria-hidden="true" />
           </button>
         </div>

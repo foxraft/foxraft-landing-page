@@ -7,15 +7,15 @@ import { nightViewport, pageMeta } from '@/lib/metadata'
 
 export const metadata = pageMeta({
   title: 'Contact',
-  description: 'Tell Foxraft how your organization works today and what you’d like to be different.',
+  description: 'Start a conversation with Foxraft. Tell us which problem you’d like settled and how the work happens today.',
   path: '/contact',
 })
 export const viewport = nightViewport
 
 const next = [
   { title: 'We read it', text: 'A person does, and we’ll say so if it isn’t something we can help with.' },
-  { title: 'We talk it through', text: 'A short call about how the work happens today, what you’d like to change and what we can deliver now.' },
-  { title: 'You get a written outline', text: 'It covers the outcome, the first phase, and its deliverables and cost. You decide whether to go ahead.' },
+  { title: 'We talk it through', text: 'A short call about how the work happens today, the result you want and what we can deliver now.' },
+  { title: 'You get a written outline', text: 'It covers the result we’d agree on, the first phase, and its deliverables and cost. You decide whether to go ahead.' },
 ]
 
 export default function ContactPage() {
@@ -25,7 +25,7 @@ export default function ContactPage() {
         <p>You don’t need a brief. A few honest sentences about how the work happens today are enough to start.</p>
         {channel !== 'preview' && contactEmail && <p>Prefer email? Write to <a href={`mailto:${contactEmail}`} className="textlink text-ink">{contactEmail}</a>.</p>}
       </Intro>
-      <section className="border-t border-line" aria-label="Enquiry form">
+      <section className="border-t border-line" aria-label="Inquiry form">
         <div className="shell pb-24 pt-12 lg:pb-32 lg:pt-16">
           <Suspense fallback={<EnquiryForm />}><EnquiryFormFromUrl /></Suspense>
         </div>

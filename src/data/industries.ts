@@ -1,6 +1,20 @@
 import type { Industry } from '@/types'
+import { answer, hospital, responses, scattered } from './hospital'
+import { finding, northstar, plans, sources, type SourceId } from './northstar'
 
-/** One worked example for each industry, on one product. The organizations, records and numbers are all invented. */
+const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1)
+const recommends = 'Bearing recommends this one.'
+const fromPump = (id: SourceId) => {
+  const source = sources.find((entry) => entry.id === id)!
+  return { source: source.name, says: source.finding }
+}
+
+/**
+ * One worked example for each industry, on the product that would do the main part of it. The other two carry the same case on, in `others`.
+ * Span finds and connects, Bearing sets out options and a person decides, Den carries out what was approved.
+ * `then` is a few short sentences: the page sets each on its own line.
+ * The organizations, records and numbers are all invented. Manufacturing and healthcare take theirs from northstar.ts and hospital.ts.
+ */
 export const industries: Industry[] = [
   {
     id: 'financial-services', name: 'Financial Services',
@@ -17,19 +31,19 @@ export const industries: Industry[] = [
       finding: 'One group, 118 million, and 18 million over the limit. No single system could show it.',
       who: 'The head of credit risk',
       options: [
-        { id: 'reduce', name: 'Reduce it', then: 'Span shows which positions could close first, and tracks the total back under the limit.' },
-        { id: 'accept', name: 'Accept it for now', then: 'The reason, the name and the review date stay attached to the group’s record.' },
+        { id: 'reduce', name: 'Reduce it', then: 'Shows every position behind the 118 million. Lists the ones that could close first. Tracks the total back under the limit.' },
+        { id: 'accept', name: 'Accept it for now', then: 'Keeps the reason with the group’s record. Adds the name and the review date. Raises it again if the total grows.' },
       ],
     },
-    others: { bearing: 'A suspicious payment held, with the case ready for an investigator.', den: 'Client files read by a model that never leaves the bank’s servers.' },
+    others: { bearing: 'Compares ways back under the limit, with the cost of each.', den: 'Carries out the reduction that’s approved, and records every step.' },
     care: 'Decisions on credit, cover and advice stay with your qualified people.',
   },
   {
     id: 'public-sector', name: 'Government & Public Institutions',
-    headline: 'One operating picture when several agencies have to move',
-    summary: 'Public bodies hold what they need in separate departments. In an emergency, the time goes on finding out who knows what.',
+    headline: 'One approved plan when several agencies have to move',
+    summary: 'Public bodies hold what they need in separate departments. In an emergency, the time goes on finding out who is doing what.',
     example: {
-      product: 'bearing', place: 'A regional emergency office', name: 'A river rising toward the only bridge',
+      product: 'den', place: 'A regional emergency office', name: 'A river rising toward the only bridge',
       signals: [
         { source: 'River gauge', says: '2.6 m, rising 12 cm an hour' },
         { source: 'Roads', says: 'The bridge closes at 3.2 m' },
@@ -39,55 +53,47 @@ export const industries: Industry[] = [
       finding: 'The bridge closes in about five hours, and 46 people need transport before it does.',
       who: 'The duty officer',
       options: [
-        { id: 'now', name: 'Move them now', then: 'Agents assign vehicles, tell the shelters who’s coming and give every agency the same list.' },
-        { id: 'wait', name: 'Prepare and wait', then: 'Vehicles stand by. Bearing raises it again as soon as the river reaches 2.9 m.' },
+        { id: 'now', name: 'Move them now', then: 'Gives each of the 46 residents a place in a vehicle. Sends both shelters the list of who’s coming. Records every step under the officer’s approval.' },
+        { id: 'wait', name: 'Prepare and wait', then: 'Puts vehicles and drivers on standby. Watches the river gauge. Asks the officer again at 2.9 m, before anyone moves.' },
       ],
     },
-    others: { span: 'One record of a building, its permits, inspections and owners.', den: 'A record of who opened a restricted file, and why.' },
+    others: { span: 'Joins the gauge, the roads, the care register and the shelters.', bearing: 'Compares moving now with waiting, and the time each one leaves.' },
     care: 'Decisions that affect someone’s rights or safety stay with an accountable officer.',
   },
   {
     id: 'manufacturing', name: 'Manufacturing',
-    headline: 'Trace any part, in both directions',
-    summary: 'A plant’s history is split between suppliers, stock, production and shipping. When something goes wrong, the question crosses all four.',
+    headline: 'Protect the order, not only the machine',
+    summary: 'A plant’s warnings are split between sensors, service history, stock and the production plan. One failing part can stop a line that an order depends on.',
     example: {
-      product: 'span', place: 'A maker of vehicle parts', name: 'A supplier recalls one batch of steel',
-      signals: [
-        { source: 'Supplier notice', says: 'Batch 4471 may crack under load' },
-        { source: 'Goods received', says: 'Three coils arrived on 2 June' },
-        { source: 'Production', says: 'They became 612 brackets' },
-        { source: 'Shipping', says: '380 went to two customers' },
-      ],
-      finding: '612 brackets are affected. 380 are with two customers, and 232 are still on site.',
-      who: 'The quality manager',
-      options: [
-        { id: 'recall', name: 'Recall all 612', then: 'Span lists every order, pallet and contact, each with the record it came from.' },
-        { id: 'test', name: 'Hold and test first', then: 'The 232 on site are marked as held, and the test results join the same record.' },
-      ],
+      product: 'bearing', place: northstar.name, name: 'A cooling pump that could stop a line',
+      signals: (['sensors', 'maintenance', 'erp', 'schedule'] as const).map(fromPump),
+      finding: `${finding.title}, the day ${northstar.order.id} is due.`,
+      who: `The ${lower(northstar.approver)}`,
+      options: plans.map((plan) => ({ id: plan.id, name: plan.name, then: `${plan.line} Cost: ${plan.cost}. ${plan.impact}.${plan.recommended ? ` ${recommends}` : ''}` })),
     },
-    others: { bearing: 'A line stoppage, with three ways to protect the week’s orders.', den: 'Engineering drawings searched without sending them outside.' },
+    others: { span: 'Joins the six systems that each hold one piece of the warning.', den: 'Opens the work order, reserves the kit and books two technicians.' },
     care: 'Machine control and safety systems stay out of scope. We work with the information around them.',
   },
   {
     id: 'logistics', name: 'Logistics',
-    headline: 'Replan the network while there’s still time',
-    summary: 'Ports, carriers, depots and customers each see their own part of a journey. A disruption needs one plan that covers all of them.',
+    headline: 'Reroute the cargo while there’s still time',
+    summary: 'Ports, carriers, depots and customers each see their own part of a journey. When one part breaks, all of them need the same new plan.',
     example: {
-      product: 'bearing', place: 'A freight forwarder', name: 'A port closes for two days',
+      product: 'den', place: 'A freight forwarder', name: 'A port closes for two days',
       signals: [
         { source: 'Port notice', says: 'Closed until Thursday, high winds' },
         { source: 'Bookings', says: '31 containers due through it' },
         { source: 'Contracts', says: 'Six have penalties for lateness' },
         { source: 'Rail operator', says: 'Eight places free tonight' },
       ],
-      finding: 'Six containers can’t wait, and all six fit on tonight’s train. The other 25 can.',
+      finding: 'Six containers can’t wait, and all six fit on tonight’s train. The other 25 can stay booked.',
       who: 'The duty planner',
       options: [
-        { id: 'rail', name: 'Send six by rail', then: 'Agents book the places, move the depot slots and give each customer a new arrival time.' },
-        { id: 'hold', name: 'Hold everything', then: 'All 31 stay booked. Bearing shows the cost of the penalties before anyone confirms.' },
+        { id: 'rail', name: 'Send six by rail', then: 'Books six places on tonight’s train. Moves the depot slots to match. Sends each customer a new arrival time, and records it.' },
+        { id: 'hold', name: 'Hold everything', then: 'Leaves all 31 bookings as they are. Tells the customers who will be late. Asks the planner again before the train is full.' },
       ],
     },
-    others: { span: 'Every shipment joined to its order, contract and carrier.', den: 'Agents that can book a carrier but can’t see your prices.' },
+    others: { span: 'Joins each container to its contract, customer and carrier.', bearing: 'Compares rail, road and waiting, with the penalties each one risks.' },
     care: 'Carrier and port systems differ. We’d agree which ones are covered before anything is connected.',
   },
   {
@@ -95,44 +101,36 @@ export const industries: Industry[] = [
     headline: 'Match beds, staff and patients hour by hour',
     summary: 'A hospital’s capacity changes all day, across wards, theaters and transport. Each team knows its own part of it.',
     example: {
-      product: 'bearing', place: 'A city hospital', name: 'More patients than beds on a Friday evening',
-      signals: [
-        { source: 'Emergency', says: '14 patients need a bed tonight' },
-        { source: 'Wards', says: 'Nine beds are free' },
-        { source: 'Discharges', says: 'Five patients are cleared to leave' },
-        { source: 'Transport', says: 'None of the five has a ride booked' },
-      ],
-      finding: 'The hospital is five beds short, and five patients are only waiting for a ride home.',
-      who: 'The site manager',
-      options: [
-        { id: 'ride', name: 'Book the rides', then: 'Agents book transport, tell the wards and show each bed as it becomes free.' },
-        { id: 'ward', name: 'Open another ward', then: 'Agents ask the staff on call, and the plan waits until enough of them say yes.' },
-      ],
+      product: 'bearing', place: hospital.name, name: hospital.title,
+      signals: scattered.map(({ name, row, value }) => ({ source: name, says: value ? `${row}: ${lower(value)}` : row })),
+      finding: answer,
+      who: `The ${lower(hospital.decider)}`,
+      options: responses.map(({ id, name, beds, ready, needs, tradeoff, recommended }) => ({ id, name, then: `${beds} beds, ready at ${ready}. Needs ${lower(needs)}. Trade-off: ${lower(tradeoff)}.${recommended ? ` ${recommends}` : ''}` })),
     },
-    others: { span: 'Equipment joined to its location, service history and next booking.', den: 'Patient letters summarized inside the hospital’s own boundary.' },
+    others: { span: 'Joins patient records, bed counts, ward email and transport.', den: 'Books the rides, tells the wards and shows each bed as it becomes free.' },
     care: 'Diagnosis, treatment and discharge are always decided by clinicians. This is about the operation around them.',
   },
   {
     id: 'professional-services', name: 'Professional Services',
-    headline: 'Use every file you’re allowed to, and none that you aren’t',
-    summary: 'Law, audit and advisory firms hold knowledge their clients would never want mixed. A model has to respect the same walls as the people.',
+    headline: 'Find the conflict before the work begins',
+    summary: 'Law, audit and advisory firms have to know who they already act for. The links that matter are spread across client lists, open matters and company registers.',
     example: {
-      product: 'den', place: 'A law firm', name: 'Two teams, on opposite sides of a merger',
+      product: 'span', place: 'A law firm', name: 'A new request against a current client',
       signals: [
-        { source: 'Request', says: 'Summarize the merger file' },
-        { source: 'Access rules', says: 'The file belongs to Team A' },
-        { source: 'Conflict register', says: 'Team B acts for the other side' },
-        { source: 'Models', says: 'One is cleared for client files' },
+        { source: 'New request', says: 'Advise a buyer on taking over a supplier' },
+        { source: 'Client list', says: 'The supplier has never been a client' },
+        { source: 'Company register', says: 'It has had a new parent since April' },
+        { source: 'Open matters', says: 'That parent is a client, in two matters' },
       ],
-      finding: 'Team A gets its summary. The same request from Team B stops before a model sees anything.',
+      finding: 'The seller is already a client. A search for the supplier’s name would have missed it.',
       who: 'The risk partner',
       options: [
-        { id: 'keep', name: 'Keep the wall', then: 'Both requests are logged, with the rule that let one through and stopped the other.' },
-        { id: 'grant', name: 'Allow one person', then: 'One named person gets access until a set date, and the exception is recorded.' },
+        { id: 'decline', name: 'Decline the work', then: 'Keeps the finding and its sources with the request. Links the supplier to its parent from now on. Gives the next partner who asks the same answer.' },
+        { id: 'consent', name: 'Ask both for consent', then: 'Lists the two matters and the people on them. Shows the records behind the link. Keeps each reply with the request.' },
       ],
     },
-    others: { span: 'Clients, matters and companies linked, so a conflict shows up early.', bearing: 'A deal timetable that flags the step holding up the rest.' },
-    care: 'Professional advice stays with your professionals. We’d agree where client data lives before the first file moves.',
+    others: { bearing: 'Compares declining, asking for consent and separating the teams.', den: 'Sets up the separation that’s approved, and records who opens which file.' },
+    care: 'Judging a conflict, like all professional advice, stays with your professionals. We’d agree where client data lives before the first file moves.',
   },
   {
     id: 'retail-ecommerce', name: 'Retail & E‑commerce',
@@ -149,11 +147,12 @@ export const industries: Industry[] = [
       finding: 'The south will be empty for five days, while a truck with room leaves the north tonight.',
       who: 'The stock manager',
       options: [
-        { id: 'move', name: 'Move it tonight', then: 'Agents reserve the space, send picking lists to the stores and correct both counts.' },
-        { id: 'online', name: 'Sell it online only', then: 'Southern stores point customers to the website, and orders ship from the north.' },
+        { id: 'move', name: 'Move it tonight', then: `On southern shelves tomorrow. Needs space on a truck that’s already going. Trade-off: the north drops to about two weeks of stock. ${recommends}` },
+        { id: 'online', name: 'Sell it online only', then: 'Orders ship from the north. Needs a notice in every southern store. Trade-off: each sale carries a delivery cost.' },
+        { id: 'wait', name: 'Wait for the supplier', then: 'Back on southern shelves in six days. Needs nothing from anyone. Trade-off: five days with nothing to sell there.' },
       ],
     },
-    others: { span: 'One true margin for each product, after returns, shipping and fees.', den: 'Customer data used by approved models only, and only for approved work.' },
+    others: { span: 'Joins the counts from 60 stores, the supplier and the fleet.', den: 'Books the space, sends the picking lists and corrects both counts.' },
     care: 'Prices, promises to customers and spending above a limit you set always go to a person.',
   },
   {
@@ -171,33 +170,33 @@ export const industries: Industry[] = [
       finding: '96 students have a timetable that can’t happen, and it’s only June.',
       who: 'The dean',
       options: [
-        { id: 'evening', name: 'Add evening sessions', then: 'Span shows which staff, rooms and courses the change touches before it’s agreed.' },
-        { id: 'later', name: 'Move lab work later', then: 'Span finds every course with the week-three rule, and who can approve an exception.' },
+        { id: 'evening', name: 'Add evening sessions', then: 'Shows the staff, rooms and courses the change touches. Finds the clashes before it’s agreed. Cites the record behind each one.' },
+        { id: 'later', name: 'Move lab work later', then: 'Finds every course with the week-three rule. Shows who can approve an exception. Links it to the 96 students it covers.' },
       ],
     },
-    others: { bearing: 'A burst pipe in exam week, and a new room for every exam.', den: 'Research data kept with the group that’s allowed to use it.' },
+    others: { bearing: 'Compares evening sessions, other rooms and a later start.', den: 'Updates the timetable that’s approved, and tells students and staff.' },
     care: 'Admissions and grading decisions stay with staff. Records about minors would need extra safeguards.',
   },
   {
     id: 'recruitment', name: 'Recruitment',
-    headline: 'Use AI in hiring, and be able to show how',
-    summary: 'Hiring teams are under pressure to use AI, and to prove it was fair. That takes rules set before a model reads anything.',
+    headline: 'Fill the site, and be able to show how',
+    summary: 'Staffing a site takes dozens of small steps against a deadline: replies, documents, briefings, changes. Someone will ask later whether each one was done.',
     example: {
-      product: 'den', place: 'A staffing group', name: '640 applications, and one set of rules',
+      product: 'den', place: 'A staffing group', name: 'Forty people on site by Monday',
       signals: [
-        { source: 'Request', says: 'Compare 640 applications with the role' },
-        { source: 'Data rules', says: 'Hide names, ages and photos' },
-        { source: 'Hiring policy', says: 'No one is rejected by a model' },
-        { source: 'Models', says: 'One is cleared for personal data' },
+        { source: 'Client order', says: '40 people, Monday at 06:00' },
+        { source: 'Replies', says: '52 people said yes' },
+        { source: 'Documents', says: '31 have everything in order' },
+        { source: 'Site rules', says: 'Nobody starts without a safety briefing' },
       ],
-      finding: 'Every application is compared with the same written criteria, and the reasoning is kept.',
-      who: 'The hiring manager',
+      finding: '31 people are ready. Nine places are open, and 21 people only need their documents finished.',
+      who: 'The staffing manager',
       options: [
-        { id: 'review', name: 'Review the comparison', then: 'The manager makes the shortlist, and can open the evidence behind each line.' },
-        { id: 'stop', name: 'Pause the model', then: 'Requests stop at once. The record shows which applications it had already read.' },
+        { id: 'finish', name: 'Confirm 31, finish the rest', then: 'Confirms the 31 and books their briefings. Asks the other 21 for what’s missing. Leaves the last nine places for the manager to fill.' },
+        { id: 'tell', name: 'Confirm 31, tell the client', then: 'Confirms the 31 and books their briefings. Drafts a note to the client about the other nine. Waits for the manager to read it before it goes.' },
       ],
     },
-    others: { span: 'People, skills and past placements linked in one picture.', bearing: 'A large site to staff by Monday, with the gaps shown shift by shift.' },
+    others: { span: 'Joins people, skills, documents and past placements.', bearing: 'Compares finishing nine checks, borrowing from another site and asking for time.' },
     care: 'People make every hiring decision. Laws on AI in hiring differ, so we’d settle what’s allowed before starting.',
   },
 ]

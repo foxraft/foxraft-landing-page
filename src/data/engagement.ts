@@ -59,13 +59,21 @@ export const tenants = [
   { id: 'city', name: 'A city permits office', uses: [0, 1, 3, 5], own: ['Applications and drawings', 'A graph of building rules', 'A model tuned on past permits', 'A checklist for officers'] },
 ] as const
 
+/** The four questions that close the homepage. How we work opens its longer list with the same ones. */
+export const homeFaqs: Faq[] = [
+  { question: 'What does Foxraft do?', answer: 'We engineer intelligence systems around business problems. Each one connects an organization’s data, systems and operations, and takes its shape from how that organization already works. It can start with a single decision that matters to you. We’re an early‑stage company, and our products are still in development.' },
+  { question: 'How does Results‑as‑a‑Service work?', answer: 'We start from the outcome you want, such as every permit checked within a day, and organize the technology and the people around reaching it. Progress is measured against a definition of done that we write together. You review each phase and decide whether to proceed. Payments are tied to milestones agreed before work begins.' },
+  { question: 'How do the products work together?', answer: 'Span connects your systems into one picture. Bearing sets out the options, so a person can decide. Den carries out what was approved, and records every step. Each can be a starting point, with the others added when you need them. All three are in development, so we’d agree together what the first version has to do.' },
+  { question: 'How does an engagement begin?', answer: 'With a conversation. You don’t need a brief: a few honest sentences about how the work happens today are enough. After a short call you get a written outline of the result we’d agree on, the first phase, and its deliverables and cost. You decide whether to go ahead.' },
+]
+
 export const faqs: Faq[] = [
-  { question: 'What would we be buying?', answer: 'An intelligence system engineered around your organization. It can start with one product, such as Span, Bearing or Den, set up for one decision or operation that matters to you. The products are still in development, so we’d agree together what the first version has to do.' },
+  ...homeFaqs,
   { question: 'How are fees and payments handled?', answer: 'Every phase has clearly defined deliverables and agreed costs. Payments are tied to the milestones and terms established before work begins.' },
   { question: 'What happens if we decide not to go on after a phase?', answer: 'You review the outcomes at the end of each phase and decide whether to proceed to the next. Deliverables, fees and any transition requirements are agreed upfront, so both sides know what finishing there involves.' },
   { question: 'Does our data help your other customers?', answer: 'What we want to reuse is engineering: component code, tests and patterns, not customer data. How your data is stored, who can reach it, who owns any model adapted to it and what happens when an engagement ends are written into the agreement before any data is shared.' },
   { question: 'Do we have to replace the systems we already use?', answer: 'Usually not. The platform is designed to connect to what you have. We suggest replacing a system only when it blocks the outcome, and we’ll show you why.' },
   { question: 'Can it run without an outside model provider?', answer: 'That’s the direction we’re designing for: private and open-source models, served from agreed infrastructure. What’s practical for you depends on the work and the environment. It’s settled in the Understand phase and tested on your own cases in Engineer.' },
   { question: 'Is all of the work done by AI?', answer: 'No. We use AI where it’s reliable, plain automation where rules are enough and people where judgment matters. We agree with you where those lines fall.' },
-  { question: 'Is the platform already running somewhere?', answer: 'Foxraft is early. The platform on this site is a concept we’re engineering towards, the example organizations are invented and the timings are indicative. The labels on this site separate what’s available today from what’s built per engagement and what’s still a direction.' },
+  { question: 'Is the platform already running somewhere?', answer: 'Foxraft is early. The platform on this site is a concept we’re engineering toward, the example organizations are invented and the timings are indicative. The labels on this site separate what’s available today from what’s built per engagement and what’s still a direction.' },
 ]

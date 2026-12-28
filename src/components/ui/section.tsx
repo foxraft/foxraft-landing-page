@@ -7,9 +7,9 @@ export function NightPage({ children }: { children: ReactNode }) {
 }
 
 /** One band of a page, ruled off from the one above. `titled` is the id of its heading. */
-export function Section({ id, titled, deck, className, children }: { id?: string; titled?: string; /** A slightly raised ground. */ deck?: boolean; className?: string; children: ReactNode }) {
+export function Section({ id, titled, deck, day, className, children }: { id?: string; titled?: string; /** A slightly raised ground. */ deck?: boolean; /** Warm white, for a pause between dark sections. */ day?: boolean; className?: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={titled} className={clsx('border-t border-line', deck && 'bg-paper', className)}>
+    <section id={id} aria-labelledby={titled} className={clsx(day ? 'day' : 'border-t border-line', deck && 'bg-paper', className)}>
       <div className="shell pb-24 pt-20 lg:pb-32 lg:pt-28">{children}</div>
     </section>
   )

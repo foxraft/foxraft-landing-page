@@ -8,7 +8,7 @@ const looks: Record<Look, string> = {
   primary: 'bg-fox text-ink hover:bg-ember',
   secondary: 'bg-white text-ink ring-1 ring-inset ring-ink/20 hover:ring-ink',
   ink: 'bg-ink text-white hover:bg-ink/85',
-  line: 'text-ink ring-1 ring-inset ring-ink/35 hover:bg-ink hover:text-night hover:ring-ink',
+  line: 'text-ink ring-1 ring-inset ring-ink/35 hover:bg-ink hover:text-ground hover:ring-ink',
 }
 
 const base =

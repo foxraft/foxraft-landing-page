@@ -20,13 +20,16 @@
   /* Edges of things you type into or switch, which need 3:1. */
   --color-edge: #8d8d89;
 
-  /* The dark homepage, header and footer. */
-  --color-night: #111315;
-  --color-deck: #191c1f;
-  --color-raised: #222629;
-  --color-bone: #f4f4f2;
-  --color-ash: #a0a3a5;
-  --color-seam: #303437;
+  /* The colour of the ground a component stands on. `night` and `day` set it. */
+  --color-ground: #ffffff;
+
+  /* Graphite and warm white, the two grounds. */
+  --color-night: #17191b;
+  --color-deck: #1e2123;
+  --color-raised: #282c2f;
+  --color-bone: #f2f0eb;
+  --color-ash: #a8a9a6;
+  --color-seam: #373c3f;
 
   --font-*: initial;
   --font-display: var(--font-geist), 'Arial', sans-serif;
@@ -129,6 +132,7 @@
  */
 @utility night {
   --focus: var(--color-fox);
+  --color-ground: var(--color-night);
   --track: var(--color-seam);
   --color-ink: var(--color-bone);
   --color-soft: var(--color-ash);
@@ -136,21 +140,22 @@
   --color-line: var(--color-seam);
   --color-paper: var(--color-deck);
   --color-white: var(--color-raised);
-  --color-edge: #767d82;
+  --color-edge: #7d8386;
   --radius-lg: 0;
   background-color: var(--color-night);
   color: var(--color-ink);
 }
 
-/* A light area inside a dark page. */
+/* A light area on a dark page: whole sections of the homepage, and `Closing` elsewhere. */
 @utility day {
   --focus: var(--color-ink);
-  --track: #dededa;
+  --track: #dcd8cf;
+  --color-ground: var(--color-bone);
   --color-ink: var(--color-coal);
-  --color-soft: #5f6264;
+  --color-soft: #5d5e5b;
   --color-mute: #777777;
-  --color-line: #d9d9d5;
-  --color-paper: #eaeae6;
+  --color-line: #d8d4ca;
+  --color-paper: #e9e6de;
   --color-white: #ffffff;
   --color-edge: #8d8d89;
   background-color: var(--color-bone);
@@ -292,8 +297,8 @@ body:has(.page-night) {
 @media (min-width: 64rem) {
   .film::after {
     background:
-      linear-gradient(rgb(17 19 21 / 0.88), rgb(17 19 21 / 0.76) 9%, transparent 26%, transparent 72%, var(--color-night)),
-      linear-gradient(90deg, rgb(17 19 21 / 0.86), rgb(17 19 21 / 0.62) 40%, rgb(17 19 21 / 0.3) 64%, transparent 84%);
+      linear-gradient(rgb(23 25 27 / 0.88), rgb(23 25 27 / 0.76) 9%, transparent 26%, transparent 72%, var(--color-night)),
+      linear-gradient(90deg, rgb(23 25 27 / 0.86), rgb(23 25 27 / 0.62) 40%, rgb(23 25 27 / 0.3) 64%, transparent 84%);
   }
 }
 
@@ -324,6 +329,12 @@ body:has(.page-night) {
 }
 [data-live='true'] .nudge {
   animation-play-state: running;
+}
+/* The keyboard's ring comes first. */
+.nudge:focus-visible {
+  animation: none;
+  outline-color: var(--focus);
+  outline-offset: 3px;
 }
 @keyframes nudge {
   0% {
@@ -407,7 +418,7 @@ body:has(.page-night) {
 /* Signals along a route, and agents along a track. They run only while their drawing is on screen. */
 .pulse {
   stroke-dasharray: 7 93;
-  animation: pulse 3.6s linear infinite paused;
+  animation: signal 3.6s linear infinite paused;
 }
 .glide {
   animation: glide 7s var(--ease-out) infinite paused;
@@ -418,7 +429,8 @@ body:has(.page-night) {
 [data-live='true'] :is(.pulse, .glide, .blink) {
   animation-play-state: running;
 }
-@keyframes pulse {
+/* Not called `pulse`: Tailwind has one of its own by that name, and it wins. */
+@keyframes signal {
   from {
     stroke-dashoffset: 100;
   }

@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react'
 import { ButtonLink } from './button'
 
 /** Takes what someone worked out on the page with them: into the enquiry form, or onto the clipboard. */
-export function Carry({ text, action, look, className }: { text: string; action: string; look?: 'primary' | 'ink'; className?: string }) {
+export function Carry({ text, action = 'Start a conversation', look, className }: { text: string; action?: string; look?: 'primary' | 'ink'; className?: string }) {
   const [copied, setCopied] = useState<string | null>(null)
   useEffect(() => {
     if (copied === null) return

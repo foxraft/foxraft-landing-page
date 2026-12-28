@@ -43,7 +43,7 @@ export interface UseCase {
 export interface Product {
   /** Who it's for, after “For”. */
   users: string
-  /** What it plugs into, without either of the other products. */
+  /** What it plugs into. */
   connects: string
   id: ProductId
   name: string
@@ -51,9 +51,9 @@ export interface Product {
   short: string
   line: string
   summary: string
-  /** The two platform capabilities it's built from. */
+  /** The platform layers it uses. */
   parts: CapabilityId[]
-  screen: { title: string; hint: string }
+  screen: { title: string }
   does: { title: string; text: string }[]
   cases: UseCase[]
 }

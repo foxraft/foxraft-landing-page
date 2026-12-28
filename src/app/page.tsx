@@ -1,25 +1,32 @@
-import { Closing } from '@/components/sections/closing'
-import { Deployment } from '@/components/sections/home/deployment'
+import { Control } from '@/components/sections/home/control'
+import { Deliverables } from '@/components/sections/home/deliverables'
+import { Engagement } from '@/components/sections/home/engagement'
 import { Hero } from '@/components/sections/home/hero'
 import { Industries } from '@/components/sections/home/industries'
 import { Platform } from '@/components/sections/home/platform'
+import { Problem } from '@/components/sections/home/problem'
 import { Products } from '@/components/sections/home/products'
+import { QuestionsContact } from '@/components/sections/home/questions-contact'
 import { NightPage } from '@/components/ui/section'
 import { site } from '@/data/site'
 import { nightViewport, pageMeta } from '@/lib/metadata'
 
-export const metadata = pageMeta({ title: `${site.name}: Enterprise intelligence platforms`, description: site.description, path: '/' })
+export const metadata = pageMeta({ title: `${site.name}: Intelligence that moves your business forward`, description: site.description, path: '/' })
 export const viewport = nightViewport
 
+/** One story: a problem, its answer, how the answer is made, who controls it, how it's delivered, and where it applies. */
 export default function HomePage() {
   return (
     <NightPage>
       <Hero />
-      <Platform />
+      <Problem />
       <Products />
-      <Deployment />
+      <Platform />
+      <Control />
+      <Engagement />
+      <Deliverables />
       <Industries />
-      <Closing title="Build the intelligence infrastructure your organization needs." text="Tell us where your organization wants to go. Let’s engineer the systems that take you there." />
+      <QuestionsContact />
     </NightPage>
   )
 }

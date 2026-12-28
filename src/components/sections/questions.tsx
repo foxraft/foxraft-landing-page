@@ -9,7 +9,7 @@ export function Questions() {
         <div className="lg:col-span-4">
           <h2 className="text-title">Fair questions</h2>
           <p className="mt-5 text-lead text-soft">
-            Still wondering about something? <Link href="/contact" className="textlink text-ink">Ask us directly</Link>
+            Still wondering about something? <Link href="/contact" className="textlink whitespace-nowrap text-ink">Start a conversation</Link>
           </p>
         </div>
         <div className="lg:col-span-8"><Accordion items={faqs} /></div>

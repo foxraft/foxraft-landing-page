@@ -10,7 +10,7 @@ import { nightViewport, pageMeta } from '@/lib/metadata'
 
 export const metadata = pageMeta({
   title: 'About',
-  description: 'Foxraft is an early-stage company with a long ambition: intelligence and execution infrastructure, engineered around the organization it serves.',
+  description: 'Foxraft is an early-stage company that engineers intelligence systems around business problems and answers for the outcome. Results‑as‑a‑Service.',
   path: '/about',
 })
 export const viewport = nightViewport
@@ -21,7 +21,7 @@ export default function AboutPage() {
       <section className="shell grid items-center gap-x-8 gap-y-14 pb-20 pt-14 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-12 lg:py-16">
         <div className="lg:col-span-7">
           <h1 className="text-display">Every organization should run on its own intelligence</h1>
-          <p className="mt-8 max-w-[46ch] text-lead text-soft lg:mt-10">Foxraft is an early-stage company building intelligence and execution infrastructure for organizations. Each platform is engineered around one organization, from parts designed to be reused and improved.</p>
+          <p className="mt-8 max-w-[46ch] text-lead text-soft lg:mt-10">Foxraft is an early-stage company. We engineer intelligence systems around business problems, and we answer for the operational outcome. Each system is built around one organization, from parts designed to be reused and improved.</p>
         </div>
         <Blueprint className="mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none" />
       </section>
@@ -45,7 +45,7 @@ export default function AboutPage() {
       </Section>
 
       <Section titled="outcomes-title">
-        <SectionHead id="outcomes-title" title="Why we answer for outcomes"><p>What a supplier is paid for shapes what it works towards. Compare three ways to buy the same work.</p></SectionHead>
+        <SectionHead id="outcomes-title" title="Why we answer for outcomes"><p>We call it Results‑as‑a‑Service. What a supplier is paid for shapes what it works toward, so compare three ways to buy the same work.</p></SectionHead>
         <div className="mt-12 lg:mt-16"><Incentives /></div>
       </Section>
 
@@ -54,7 +54,7 @@ export default function AboutPage() {
         <div className="mt-14 lg:mt-20"><Horizon /></div>
       </Section>
 
-      <Closing title="Build one of the first platforms with us." text="We’re looking to partner with a select group of organizations to engineer intelligence systems around their real operational needs." action="Start a conversation" />
+      <Closing title="Build one of the first systems with us." text="We’re looking to partner with a select group of organizations to engineer intelligence systems around their real operational problems." />
     </NightPage>
   )
 }

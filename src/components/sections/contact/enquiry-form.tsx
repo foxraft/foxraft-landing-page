@@ -14,7 +14,7 @@ import { channel, contactEmail, emptyEnquiry, mailto, stageOptions, submitEnquir
 
 const industryOptions = [...industries.map((industry) => ({ value: industry.id as string, label: industry.name })), { value: 'other', label: 'Something else' }]
 const order: (keyof Enquiry)[] = ['problem', 'stage', 'name', 'email', 'company', 'industry', 'more']
-const control = 'w-full rounded-md border bg-white px-4 text-[1.0625rem] outline-none transition-colors placeholder:text-soft focus:border-ink focus:outline-1 focus:outline-ink'
+const control = 'w-full rounded-[2px] border bg-white px-4 text-[1.0625rem] outline-none transition-colors placeholder:text-soft focus:border-ink focus:outline-1 focus:outline-ink'
 
 /** Links across the site arrive with a product, industry or problem. */
 function startFrom(params: URLSearchParams): Enquiry {
@@ -22,7 +22,7 @@ function startFrom(params: URLSearchParams): Enquiry {
   const industry = params.get('industry') ?? ''
   return {
     ...emptyEnquiry,
-    problem: (params.get('problem') ?? (product ? `We’re interested in early access to Foxraft ${product.name}. ` : '')).slice(0, 1200),
+    problem: (params.get('problem') ?? (product ? `We’d like to talk about Foxraft ${product.name}. ` : '')).slice(0, 1200),
     industry: industryOptions.some((option) => option.value === industry) ? industry : '',
   }
 }
@@ -80,7 +80,7 @@ export function EnquiryForm({ start = emptyEnquiry }: { start?: Enquiry }) {
   return (
     <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_23rem] lg:items-start">
       <form ref={form} noValidate onSubmit={submit} className="space-y-8">
-        {channel === 'preview' && <p className="border-l-2 border-fox pl-4 text-lead">Enquiries aren’t open yet. You can try the form, but nothing you write here is sent.</p>}
+        {channel === 'preview' && <p className="border-l-2 border-fox pl-4 text-lead">Inquiries aren’t open yet. You can try the form, but nothing you write here is sent.</p>}
         <Field name="problem" label="What problem are you trying to solve?" error={errors.problem}>
           <textarea {...field('problem')} rows={5} maxLength={1200} onChange={(event) => set('problem')(event.target.value)} placeholder="What happens today, how often, and what would “fixed” look like?" className={clsx(control, 'block resize-y py-3.5', errors.problem ? 'border-ink' : 'border-edge')} />
         </Field>
@@ -91,7 +91,7 @@ export function EnquiryForm({ start = emptyEnquiry }: { start?: Enquiry }) {
             {stageOptions.map((option) => {
               const on = values.stage === option.value
               return (
-                <label key={option.value} className={clsx('flex items-center justify-between gap-3 rounded-md border px-4 py-3.5 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink', on ? 'border-fox bg-fox' : 'border-edge hover:border-ink')}>
+                <label key={option.value} className={clsx('flex items-center justify-between gap-3 rounded-[2px] border px-4 py-3.5 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink', on ? 'border-fox bg-fox' : 'border-edge hover:border-ink')}>
                   <span>
                     <span className="block font-medium">{option.label}</span>
                     <span className={clsx('block text-[0.9375rem]', !on && 'text-soft')}>{option.text}</span>
@@ -133,18 +133,18 @@ export function EnquiryForm({ start = emptyEnquiry }: { start?: Enquiry }) {
         <div>
           <Button type="submit" disabled={sending} className="min-w-44">
             {sending && <LoaderCircle size={18} className="animate-spin" aria-hidden="true" />}
-            {sending ? 'Sending…' : { form: 'Send enquiry', email: 'Open as an email', preview: 'Review my enquiry' }[channel]}
+            {sending ? 'Sending…' : { form: 'Send inquiry', email: 'Open as an email', preview: 'Review my inquiry' }[channel]}
           </Button>
           <p role="alert" className="mt-4 text-[0.9375rem] empty:hidden">
-            {result?.status === 'failed' ? <>That didn’t go through. Your answers are still here, so please try again in a minute{contactEmail ? <>, or <a className="textlink" href={mailto('Enquiry', textOf(values))}>send them by email</a></> : ''}.</> : tried && ready < needed.length ? `Check the ${needed.length - ready === 1 ? 'field' : `${needed.length - ready} fields`} marked above.` : ''}
+            {result?.status === 'failed' ? <>That didn’t go through. Your answers are still here, so please try again in a minute{contactEmail ? <>, or <a className="textlink" href={mailto('Inquiry', textOf(values))}>send them by email</a></> : ''}.</> : tried && ready < needed.length ? `Check the ${needed.length - ready === 1 ? 'field' : `${needed.length - ready} fields`} marked above.` : ''}
           </p>
         </div>
       </form>
 
-      <aside aria-label="Your enquiry so far" className="overflow-hidden rounded-lg border border-line bg-paper lg:sticky lg:top-24">
+      <aside aria-label="Your inquiry so far" className="overflow-hidden border border-line bg-paper lg:sticky lg:top-24">
         <div className="flex items-center justify-between gap-4 border-b border-line p-6">
           <div>
-            <h2 className="text-sub">Your enquiry</h2>
+            <h2 className="text-sub">Your inquiry</h2>
             <p className="mt-0.5 text-[0.9375rem] text-soft">{ready === needed.length ? (channel === 'preview' ? 'Complete' : 'Ready to send') : `${ready} of ${needed.length} parts ready`}</p>
           </div>
           {/* The fox fills in as the form does. */}
@@ -234,7 +234,7 @@ function Done({ values, status, onAgain }: { values: Enquiry; status: 'sent' | '
       role="status"
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      className="grid overflow-hidden rounded-lg border border-line outline-none lg:grid-cols-2"
+      className="grid overflow-hidden border border-line outline-none lg:grid-cols-2"
     >
       <div className="flex flex-col justify-between gap-12 bg-fox p-7 lg:p-12">
         <motion.div initial={{ scale: 0.5, y: -24 }} animate={{ scale: 1, y: 0 }} transition={{ type: 'spring', bounce: 0.45, duration: 0.8 }} className="origin-top-left"><FoxHead className="h-20 w-auto fill-ink" /></motion.div>
@@ -242,8 +242,8 @@ function Done({ values, status, onAgain }: { values: Enquiry; status: 'sent' | '
           <h2 className="text-title">{{ sent: `Thanks, ${first}. We’ve got it.`, drafted: `Nearly there, ${first}. Press send in your mail app.`, preview: `Not sent yet, ${first}.` }[status]}</h2>
           <p className="mt-4 max-w-[44ch] text-lead">
 {status === 'sent' && 'We’ll read it properly and reply by email, with questions or with an honest “this isn’t for us”.'}
-            {status === 'drafted' && <>Your answers are in a new message to <a href={mailto('Enquiry', textOf(values))} className="font-medium underline underline-offset-4">{contactEmail}</a>. If nothing opened, copy them and write to us there.</>}
-            {status === 'preview' && 'Enquiries aren’t open yet, so nothing has been sent or stored. Copy your answers if you’d like to keep them.'}
+            {status === 'drafted' && <>Your answers are in a new message to <a href={mailto('Inquiry', textOf(values))} className="font-medium underline underline-offset-4">{contactEmail}</a>. If nothing opened, copy them and write to us there.</>}
+            {status === 'preview' && 'Inquiries aren’t open yet, so nothing has been sent or stored. Copy your answers if you’d like to keep them.'}
           </p>
         </div>
       </div>

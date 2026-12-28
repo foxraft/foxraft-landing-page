@@ -10,13 +10,13 @@ export const statuses: { id: StatusId; name: string; text: string; examples: str
   },
   {
     id: 'engagement', name: 'Built per engagement',
-    text: 'Engineered and configured for one organization, with the scope and terms agreed first.',
-    examples: ['A first deployment around one use case', 'Connections to your systems', 'Rules, permissions and review steps'],
+    text: 'Engineered around one organization’s problem, with the scope, the measures and the terms agreed first.',
+    examples: ['A first system around one business problem', 'Connections to the systems you run', 'Rules, permissions and review steps'],
   },
   {
     id: 'direction', name: 'Platform direction',
-    text: 'What we’re developing towards as the parts we build become reusable. Products marked “In development” belong here.',
-    examples: ['Span, Bearing and Den', 'One foundation for data, models and agents', 'A choice of where it runs', 'Components that improve across deployments'],
+    text: 'What we’re developing toward as the parts we build become reusable. Products marked “In development” belong here.',
+    examples: ['Span, Bearing and Den', 'One foundation for data, models and agents', 'Private and open-source models, where you choose', 'Components that improve across deployments'],
   },
 ]
 
