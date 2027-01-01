@@ -1,32 +1,26 @@
-import { Control } from '@/components/sections/home/control'
-import { Deliverables } from '@/components/sections/home/deliverables'
-import { Engagement } from '@/components/sections/home/engagement'
-import { Hero } from '@/components/sections/home/hero'
-import { Industries } from '@/components/sections/home/industries'
-import { Platform } from '@/components/sections/home/platform'
-import { Problem } from '@/components/sections/home/problem'
-import { Products } from '@/components/sections/home/products'
-import { QuestionsContact } from '@/components/sections/home/questions-contact'
-import { NightPage } from '@/components/ui/section'
+import { Bar } from '@/components/sections/landing/bar'
+import { Invite } from '@/components/sections/landing/invite'
+import { Latest } from '@/components/sections/landing/latest'
+import { Ring } from '@/components/sections/landing/ring'
+import { Stage } from '@/components/sections/landing/stage'
+import { Statement } from '@/components/sections/landing/statement'
+import { Uses } from '@/components/sections/landing/uses'
 import { site } from '@/data/site'
-import { nightViewport, pageMeta } from '@/lib/metadata'
+import { pageMeta } from '@/lib/metadata'
 
 export const metadata = pageMeta({ title: `${site.name}: Intelligence that moves your business forward`, description: site.description, path: '/' })
-export const viewport = nightViewport
 
-/** One story: a problem, its answer, how the answer is made, who controls it, how it's delivered, and where it applies. */
+/** One large sentence and one picture at a time: what it is, what it's made of, who controls it, where it works, how it's judged, and the way in. */
 export default function HomePage() {
   return (
-    <NightPage>
-      <Hero />
-      <Problem />
-      <Products />
-      <Platform />
-      <Control />
-      <Engagement />
-      <Deliverables />
-      <Industries />
-      <QuestionsContact />
-    </NightPage>
+    <>
+      <Stage />
+      <Statement />
+      <Ring />
+      <Uses />
+      <Bar />
+      <Latest />
+      <Invite />
+    </>
   )
 }

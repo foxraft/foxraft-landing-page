@@ -1,0 +1,66 @@
+/* Starts behind the header, so the frame is the first thing under it. */
+.track {
+  position: relative;
+  height: 560svh;
+  margin-top: -4.5rem;
+  --small: 0.46;
+  --lift: -19svh;
+  --gap: 3.25rem;
+}
+.view {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+}
+.scene {
+  position: absolute;
+  inset: 4.5rem 0.5rem 0.5rem;
+  perspective: 1500px;
+}
+.frame {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+/* The frame is drawn at full size and shown at about a third, so its lines are three times as thick. */
+.sheet {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 4px solid currentColor;
+  border-radius: 30px;
+  transition: opacity 500ms, color 500ms;
+}
+.words {
+  position: absolute;
+  inset-inline: 0;
+  top: 61svh;
+}
+
+@media (min-width: 64rem) {
+  .track {
+    --small: 0.34;
+    --lift: -18svh;
+    --gap: 5rem;
+  }
+  .scene {
+    inset: 4.5rem 0.75rem 0.75rem;
+  }
+  .words {
+    top: 56svh;
+  }
+}
+
+/* Short screens: a smaller picture, further up, so the words and the labels at the bottom both fit. */
+@media (max-height: 46rem) {
+  .track {
+    --small: 0.28;
+    --lift: -25svh;
+  }
+  .words {
+    top: 46svh;
+  }
+}

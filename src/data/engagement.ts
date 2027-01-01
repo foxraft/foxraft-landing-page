@@ -45,11 +45,11 @@ export const phases: Phase[] = [
   },
 ]
 
-/** The four questions that close the homepage. How we work opens its longer list with the same ones. */
+/** The first four questions. The documentation opens its longer list with the same ones. */
 export const homeFaqs: Faq[] = [
-  { question: 'What does Foxraft do?', answer: 'We engineer intelligence systems around business problems. Each one connects an organization’s data, systems and operations, and takes its shape from how that organization already works. It can start with a single decision that matters to you. We’re an early‑stage company, and our products are still in development.' },
+  { question: 'What does Foxraft do?', answer: 'We engineer intelligence systems around business problems. Each one connects an organization’s data, systems and operations, and takes its shape from how that organization already works. It can start with a single decision that matters to you. We’re an early‑stage company, and what we offer is still in development.' },
   { question: 'How does Results‑as‑a‑Service work?', answer: 'We start from the outcome you want, such as every permit checked within a day, and organize the technology and the people around reaching it. Progress is measured against a definition of done that we write together. You review each phase and decide whether to proceed. Payments are tied to milestones agreed before work begins.' },
-  { question: 'How do the products work together?', answer: 'Span connects your systems into one picture. Bearing sets out the options, so a person can decide. Den carries out what was approved, and records every step. Each can be a starting point, with the others added when you need them. All three are in development, so we’d agree together what the first version has to do.' },
+  { question: 'Where can we start?', answer: 'With any of three things: the data a system learns from, an application around one decision, or a test of something you already run. Each can stand alone, and each makes the next one easier.' },
   { question: 'How does an engagement begin?', answer: 'With a conversation. You don’t need a brief: a few honest sentences about how the work happens today are enough. After a short call you get a written outline of the result we’d agree on, the first phase, and its deliverables and cost. You decide whether to go ahead.' },
 ]
 

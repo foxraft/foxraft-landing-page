@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from 'next'
+import type { Metadata } from 'next'
 import { site } from '@/data/site'
 
 /** Title, description, canonical address and share card for one page. */
@@ -14,6 +14,3 @@ export function pageMeta({ title, description, path }: { title: string; descript
     twitter: { card: 'summary_large_image', title: full, description, images: [image.url] },
   }
 }
-
-/** The browser's own bars, for pages inside <NightPage>. */
-export const nightViewport: Viewport = { themeColor: '#17191b', colorScheme: 'dark' }

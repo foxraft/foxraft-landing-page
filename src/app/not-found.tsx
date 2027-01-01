@@ -12,7 +12,7 @@ export default function NotFound() {
         <p className="mt-6 max-w-[42ch] text-lead text-soft">The address may be wrong, or the page has moved.</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <ButtonLink href="/">Go to the homepage</ButtonLink>
-          <ButtonLink href="/products" look="secondary">See the products</ButtonLink>
+          <ButtonLink href="/solutions/enterprise" look="secondary">See what we build</ButtonLink>
         </div>
       </div>
       <StageArt stage={0} className="mx-auto w-full max-w-md" />

@@ -6,25 +6,30 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { Logo } from '@/components/brand/logo'
-import { ButtonLink } from '@/components/ui/button'
 import type { MenuItem } from '@/data/menu'
-import { MainNav, type Shown } from './main-nav'
+import { MainNav } from './main-nav'
 import { PhoneMenu } from './phone-menu'
 
-/** The bar at the top of every page: see-through over the homepage's film, solid as soon as there's anything under it to cover. */
+/** The bar at the top of every page: white, and out of the way while you scroll down. */
 export function Header({ menu }: { menu: MenuItem[] }) {
   const pathname = usePathname()
   // Remembering where the menu was opened closes it as soon as the page changes.
   const [openedAt, setOpenedAt] = useState<string | null>(null)
   const open = openedAt === pathname
   const [scrolled, setScrolled] = useState(false)
-  const [shown, setShown] = useState<Shown>(null)
+  const [shown, setShown] = useState<string | null>(null)
   const toggle = useRef<HTMLButtonElement>(null)
   const { scrollY } = useScroll()
-  useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 8))
+  const [away, setAway] = useState(false)
+  useMotionValueEvent(scrollY, 'change', (y) => {
+    setScrolled(y > 8)
+    const moved = y - (scrollY.getPrevious() ?? 0)
+    if (y < 80 || moved < -2) setAway(false)
+    else if (moved > 2) setAway(true)
+  })
 
   const raised = scrolled || open || shown !== null
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
+  const isActive = (item: MenuItem) => item.groups.some((group) => group.links.some(({ href }) => pathname === href || pathname.startsWith(`${href}/`)))
 
   useEffect(() => {
     if (!open) return
@@ -49,21 +54,18 @@ export function Header({ menu }: { menu: MenuItem[] }) {
   }, [open])
 
   return (
-    <header className="night sticky top-0 z-40 bg-transparent">
+    <header className={clsx('on-white sticky top-0 z-40 bg-transparent transition-transform duration-300 ease-out focus-within:translate-y-0', away && !open && shown === null && '-translate-y-full')}>
       {/* The ground is its own layer, so it can fade in under the words without touching them. */}
-      <span aria-hidden="true" className={clsx('absolute inset-0 -z-10 border-b bg-night transition-[opacity,border-color] duration-500 ease-out', raised ? 'border-seam' : 'border-transparent', pathname === '/' && !raised && 'opacity-0')} />
-      <div className="shell flex h-18 items-center">
-        {/* As wide as the first three columns of a panel, so the menu starts where its panels do. */}
-        <div className="lg:w-[calc(25%+0.5rem)]">
-          <Link href="/" aria-label="Foxraft home" className="-m-2 flex w-fit p-2" onClick={() => setOpenedAt(null)}>
-            <Logo className={clsx('h-7 w-auto origin-left transition-transform duration-300 ease-out sm:h-8', scrolled && 'lg:scale-[0.88]')} />
-          </Link>
-        </div>
+      <span aria-hidden="true" className={clsx('absolute inset-0 -z-10 border-b bg-ground transition-[opacity,border-color] duration-500 ease-out', raised ? 'border-line' : 'border-transparent')} />
+      <div className="flex h-18 items-center px-5 lg:px-6">
+        <Link href="/" aria-label="Foxraft home" className="-m-2 flex w-fit shrink-0 p-2 lg:mr-5 lg:w-32" onClick={() => setOpenedAt(null)}>
+          <Logo className="h-7 w-auto sm:h-8" />
+        </Link>
 
         <MainNav menu={menu} shown={shown} onShow={setShown} isActive={isActive} />
 
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
-          <ButtonLink href="/contact" look="line" className={clsx('max-lg:min-h-11 max-sm:px-3 max-sm:text-sm max-[359px]:hidden sm:px-4 sm:text-[0.9375rem] lg:min-h-10', open && 'invisible')}>Start a conversation</ButtonLink>
+          <Link href="/contact" className={clsx('inline-flex min-h-11 items-center whitespace-nowrap rounded-md bg-coal px-5 text-[0.9375rem] font-medium text-[#ffffff] transition hover:bg-coal/85 active:scale-[0.98]', open && 'invisible')}>Get started</Link>
           <button
             ref={toggle}
             type="button"
@@ -74,8 +76,8 @@ export function Header({ menu }: { menu: MenuItem[] }) {
             onClick={() => setOpenedAt(open ? null : pathname)}
           >
             <span aria-hidden="true" className="relative block h-3.5 w-6">
-              <motion.span className="absolute left-0 top-0 h-0.5 w-6 bg-bone" animate={open ? { y: 6, rotate: 45 } : { y: 0, rotate: 0 }} transition={{ duration: 0.25 }} />
-              <motion.span className="absolute bottom-0 left-0 h-0.5 w-6 bg-bone" animate={open ? { y: -6, rotate: -45 } : { y: 0, rotate: 0 }} transition={{ duration: 0.25 }} />
+              <motion.span className="absolute left-0 top-0 h-0.5 w-6 bg-ink" animate={open ? { y: 6, rotate: 45 } : { y: 0, rotate: 0 }} transition={{ duration: 0.25 }} />
+              <motion.span className="absolute bottom-0 left-0 h-0.5 w-6 bg-ink" animate={open ? { y: -6, rotate: -45 } : { y: 0, rotate: 0 }} transition={{ duration: 0.25 }} />
             </span>
           </button>
         </div>

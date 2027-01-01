@@ -1,48 +1,34 @@
 import Link from 'next/link'
-import { Logo } from '@/components/brand/logo'
-import { mainMenu, type MenuLink } from '@/data/menu'
+import { FoxMark } from '@/components/brand/logo'
+import { mainMenu } from '@/data/menu'
 import { site } from '@/data/site'
 import { contactEmail } from '@/lib/enquiry'
 
-const [platform, industries] = mainMenu.map((item) => item.panel!)
-
-/** The places in the main menu, taken from it so the two can't drift apart, and the pages that are only linked from here and the text. */
-const columns: { title: string; links: MenuLink[] }[] = [
-  { title: 'Platform', links: [...platform!.links, ...platform!.more] },
-  { title: 'Industries', links: [...industries!.links.slice(0, 5), ...industries!.more] },
-  { title: 'Company', links: [{ href: '/about', label: 'About' }, { href: '/how-we-work', label: 'How we work' }, { href: '/how-we-work/#questions', label: 'Questions' }, { href: '/contact', label: 'Contact' }, ...(contactEmail ? [{ href: `mailto:${contactEmail}`, label: contactEmail }] : [])] },
-]
+/** The same places as the main menu, one column for each item. */
+const columns = mainMenu.map((item) => ({ title: item.label, links: item.groups.flatMap((group) => group.links) }))
 
 export function Footer() {
   return (
     <footer id="footer" className="night">
-      <div className="shell pb-8 pt-14 lg:pt-20">
-        <Link href="/" aria-label="Foxraft home" className="block">
-          <Logo className="h-auto w-full" />
-        </Link>
-
-        <div className="mt-14 grid gap-x-8 gap-y-14 lg:mt-20 xl:grid-cols-12">
-          <p className="text-balance text-title font-medium max-sm:max-w-[14ch] xl:col-span-4 xl:max-w-[14ch]">{site.tagline}</p>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-3 xl:col-span-8">
+      <div className="px-5 pb-8 pt-14 sm:px-8 lg:px-6 lg:pt-20">
+        <div className="grid gap-x-8 gap-y-12 lg:grid-cols-[8.25rem_1fr]">
+          <Link href="/" aria-label="Foxraft home" className="w-fit"><FoxMark className="h-10 w-auto" /></Link>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-5">
             {columns.map((column) => (
               <nav key={column.title} aria-label={column.title}>
-                <h2 className="text-base font-medium">{column.title}</h2>
+                <h2 className="text-[0.9375rem] font-normal text-ash">{column.title}</h2>
                 <ul className="mt-3">
-                  {column.links.map((link) => (
-                    <li key={link.href}>
-                      <Link href={link.href} className="inline-flex items-center py-1.5 text-[0.9375rem] leading-snug [overflow-wrap:anywhere] text-ash transition-colors hover:text-bone pointer-coarse:min-h-11 pointer-coarse:py-1">{link.label}</Link>
-                    </li>
-                  ))}
+                  {column.links.map((link) => <li key={link.href}><Link href={link.href} className="inline-flex items-center py-1.5 text-[0.9375rem] leading-snug decoration-fox decoration-2 underline-offset-4 hover:underline pointer-coarse:min-h-11 pointer-coarse:py-1">{link.label}</Link></li>)}
                 </ul>
               </nav>
             ))}
           </div>
         </div>
-
+        <p className="mt-20 max-w-[12em] text-[clamp(2.9rem,1rem+8.3vw,9.25rem)] leading-[0.98] tracking-[-0.05em] lg:mt-36">{site.tagline}</p>
         {/* The right side stays free for the button that goes back to the top. */}
-        <div className="mt-14 grid gap-x-8 gap-y-3 border-t border-seam pr-16 pt-6 text-sm text-ash lg:mt-20 xl:grid-cols-12 xl:pr-0">
-          <p className="xl:col-span-4">© {new Date().getFullYear()} {site.name}</p>
-          <p className="max-w-[80ch] xl:col-span-8">Foxraft is an early-stage company. The platform and products on this site are concepts, the examples are fictional, and the figures are illustrative.</p>
+        <div className="mt-14 flex flex-wrap justify-between gap-x-12 gap-y-3 border-t border-seam pr-16 pt-6 text-sm text-ash lg:mt-20">
+          <p>© {new Date().getFullYear()} {site.name}{contactEmail && <> · <a href={`mailto:${contactEmail}`} className="underline underline-offset-4">{contactEmail}</a></>}</p>
+          <p className="max-w-[88ch]">Foxraft is an early-stage company. Much of what this site describes is in development. Examples, screens and figures are samples made up to show how it would work. Some of the film and pictures are made with AI.</p>
         </div>
       </div>
     </footer>

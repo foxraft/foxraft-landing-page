@@ -1,4 +1,4 @@
-/** How real something is. Every offer on the site carries one of these labels, and How we work explains them. */
+/** How real something is. Every offer on the site carries one of these labels, and the documentation explains them. */
 export type StatusId = 'today' | 'engagement' | 'direction'
 
 export const statuses: { id: StatusId; name: string; text: string; examples: string[] }[] = [
@@ -15,8 +15,8 @@ export const statuses: { id: StatusId; name: string; text: string; examples: str
   },
   {
     id: 'direction', name: 'Platform direction',
-    text: 'What we’re developing toward as the parts we build become reusable. Products marked “In development” belong here.',
-    examples: ['Span, Bearing and Den', 'One foundation for data, models and agents', 'Private and open-source models, where you choose', 'Components that improve across deployments'],
+    text: 'What we’re developing toward as the parts we build become reusable. Anything marked “In development” belongs here.',
+    examples: ['Data environments and catalog', 'Evaluation suites and leaderboards', 'One foundation for data, models and agents', 'Private and open-source models, where you choose', 'Components that improve across deployments'],
   },
 ]
 

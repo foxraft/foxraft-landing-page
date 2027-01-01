@@ -1,0 +1,25 @@
+/* Each piece starts a little away from its place, and comes home when the drawing is on screen. */
+.piece {
+  transform: translate(var(--x), var(--y)) rotate(var(--r, 0deg));
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 1800ms cubic-bezier(0.3, 0, 0.1, 1) var(--d, 200ms);
+}
+[data-live='true'] .piece {
+  transform: none;
+}
+.echo {
+  opacity: 0;
+  transition: opacity 900ms ease-out var(--d);
+}
+[data-live='true'] .echo {
+  opacity: var(--o);
+}
+@media (prefers-reduced-motion: reduce) {
+  .piece {
+    transform: none;
+  }
+  .echo {
+    opacity: var(--o);
+  }
+}

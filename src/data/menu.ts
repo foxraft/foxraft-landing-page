@@ -1,42 +1,71 @@
-import type { ProductId } from '@/types'
-import { industries } from './industries'
-import { stages } from './northstar'
+import type { Scene } from '@/components/kit/picture'
 
-export interface MenuLink { href: string; label: string; /** A few words under the label. */ note?: string }
-export interface MenuProduct extends MenuLink { id: ProductId; /** Its one job: Connect, Decide or Execute. */ verb: string }
+export interface MenuLink { href: string; label: string }
+export interface MenuGroup { title?: string; links: MenuLink[] }
+export interface MenuCard { scene: Scene; href: string; label?: string }
+export interface MenuItem { label: string; groups: MenuGroup[]; /** One wide picture, or two smaller ones with a line under each. */ cards: MenuCard[] }
 
-/** What opens under an item: a line about it, its main links in their own layout, and a few quieter ones. */
-export type MenuPanel = { line: string; more: MenuLink[] } & (
-  | { look: 'products'; links: MenuProduct[] }
-  | { look: 'list'; links: MenuLink[] }
-)
-
-/** Without a panel, an item is a plain link. */
-export interface MenuItem extends MenuLink { panel?: MenuPanel }
-
-const notes: Record<ProductId, string> = {
-  span: 'Joins your systems, documents and records into one picture you can question.',
-  bearing: 'Sets out the options and what each one costs, then waits for a person to choose.',
-  den: 'Carries out the approved plan with agents, and keeps a record of every step.',
-}
-
-/** The main menu. The layout hands it to the header, so the full product texts never reach the browser with it. */
+/** The main menu. The footer and the sitemap are built from it too, so a page added here is linked everywhere. */
 export const mainMenu: MenuItem[] = [
   {
-    href: '/products', label: 'Platform',
-    panel: {
-      look: 'products', line: 'Three products. Each one can be a starting point.',
-      links: stages.map(({ id, name, verb }) => ({ id, href: `/products/${id}`, label: name, verb, note: notes[id] })),
-      more: [{ href: '/products', label: 'All products' }, { href: '/products/#layers', label: 'The platform’s layers' }, { href: '/products/#control', label: 'Your control' }],
-    },
+    label: 'Frontier Data', cards: [{ scene: 'servers', href: '/data/environments' }],
+    groups: [{ links: [
+      { href: '/data/environments', label: 'RL Environments' },
+      { href: '/data/off-the-shelf', label: 'Off the Shelf' },
+      { href: '/data/experts', label: 'Experts' },
+      { href: '/data/physical-ai', label: 'For Physical AI' },
+      { href: '/data/government', label: 'For Government' },
+    ] }],
   },
   {
-    href: '/industries', label: 'Industries',
-    panel: {
-      look: 'list', line: 'A fictional worked example for each industry.',
-      links: industries.map(({ id, name }) => ({ href: `/industries/?industry=${id}`, label: name })),
-      more: [{ href: '/industries', label: 'All industries' }],
-    },
+    label: 'Solutions', cards: [{ scene: 'port', href: '/solutions/enterprise' }],
+    groups: [
+      { links: [
+        { href: '/solutions/enterprise', label: 'Enterprise' },
+        { href: '/solutions/public-sector', label: 'Public Sector' },
+        { href: '/solutions/global-public-sector', label: 'Global Public Sector' },
+      ] },
+      { title: 'By industry', links: [
+        { href: '/solutions/insurance', label: 'Insurance' },
+        { href: '/solutions/healthcare', label: 'Healthcare' },
+        { href: '/solutions/national-security', label: 'National Security' },
+      ] },
+    ],
   },
-  { href: '/about', label: 'About' },
+  {
+    label: 'Test & Evals', cards: [{ scene: 'line', href: '/evaluation/enterprise' }],
+    groups: [{ links: [
+      { href: '/evaluation/model-developers', label: 'Model Developers' },
+      { href: '/evaluation/public-sector', label: 'Public Sector' },
+      { href: '/evaluation/enterprise', label: 'Enterprise' },
+      { href: '/evaluation/leaderboards', label: 'Frontier Leaderboards' },
+    ] }],
+  },
+  {
+    label: 'Research', cards: [{ scene: 'lab', href: '/research/labs' }],
+    groups: [{ title: 'Research', links: [
+      { href: '/research/papers', label: 'Research Papers' },
+      { href: '/research/labs', label: 'Labs' },
+      { href: '/research/blog', label: 'Research Blog' },
+      { href: '/research/careers', label: 'Research Careers' },
+    ] }],
+  },
+  {
+    label: 'Company',
+    cards: [{ scene: 'city', href: '/docs', label: 'How an engagement runs, phase by phase' }, { scene: 'wind', href: '/blog', label: 'What we’re writing about' }],
+    groups: [
+      { title: 'Discover', links: [
+        { href: '/about', label: 'About' },
+        { href: '/contact', label: 'Contact us' },
+        { href: '/careers', label: 'Careers' },
+        { href: '/blog', label: 'Blog' },
+      ] },
+      { title: 'Resources', links: [
+        { href: '/security', label: 'Security' },
+        { href: '/events', label: 'Events' },
+        { href: '/partnerships', label: 'Partnerships' },
+        { href: '/docs', label: 'Documentation' },
+      ] },
+    ],
+  },
 ]

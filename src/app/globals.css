@@ -62,6 +62,8 @@
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 10px;
+  /* The large panels of the homepage. The same on every ground. */
+  --radius-xl: 14px;
   --radius-full: 999px;
 
   --shadow-*: initial;
@@ -141,12 +143,11 @@
   --color-paper: var(--color-deck);
   --color-white: var(--color-raised);
   --color-edge: #7d8386;
-  --radius-lg: 0;
   background-color: var(--color-night);
   color: var(--color-ink);
 }
 
-/* A light area on a dark page: whole sections of the homepage, and `Closing` elsewhere. */
+/* Warm white, for the ring on the homepage. */
 @utility day {
   --focus: var(--color-ink);
   --track: #dcd8cf;
@@ -283,22 +284,11 @@
   }
 }
 
-/* Behind the page too, so overscroll and the see-through header stay dark. */
-body:has(.page-night) {
-  background: var(--color-night);
-}
-/* The hero film's edges melt into the page. On wide screens the left side darkens too, behind the words. */
-.film::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(var(--color-night), transparent 18%, transparent 75%, var(--color-night));
-}
-@media (min-width: 64rem) {
-  .film::after {
-    background:
-      linear-gradient(rgb(23 25 27 / 0.88), rgb(23 25 27 / 0.76) 9%, transparent 26%, transparent 72%, var(--color-night)),
-      linear-gradient(90deg, rgb(23 25 27 / 0.86), rgb(23 25 27 / 0.62) 40%, rgb(23 25 27 / 0.3) 64%, transparent 84%);
+/* A picture frame. From tablets up, its lower right corner is cut away at the angle of the X's legs. `--tall` is its height. */
+@media (min-width: 48rem) {
+  .cut {
+    --deep: calc(var(--tall) * 0.25);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--deep)), 86.5% calc(100% - var(--deep)), calc(86.5% - var(--deep) * 0.62) 100%, 0 100%);
   }
 }
 
@@ -514,6 +504,11 @@ body:has(.page-night) {
 [data-loader='lift'] .loader-mark {
   transform: var(--fly);
   transition: transform 740ms cubic-bezier(0.65, 0, 0.12, 1);
+}
+/* It lands on white, so its legs turn black on the way. */
+[data-loader='lift']:has(.on-white) .loader-mark {
+  color: var(--color-coal);
+  transition: transform 740ms cubic-bezier(0.65, 0, 0.12, 1), color 200ms 300ms;
 }
 /* The header logo leaves its x open for the mark to land in. */
 :is([data-loader='intro'], [data-loader='lift']) header .logo-x {

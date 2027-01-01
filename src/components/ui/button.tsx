@@ -12,7 +12,7 @@ const looks: Record<Look, string> = {
 }
 
 const base =
-  'group inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-[2px] px-5 py-2.5 text-base font-medium transition duration-150 active:scale-[0.98]'
+  'group inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md px-5 py-2.5 text-base font-medium transition duration-150 active:scale-[0.98]'
 
 export function ButtonLink({ href, look = 'primary', className, children }: { href: string; look?: Look; className?: string; children: ReactNode }) {
   return (

@@ -8,21 +8,25 @@ import { useSearchParams } from 'next/navigation'
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { FoxHead, FoxMark } from '@/components/brand/logo'
 import { Button } from '@/components/ui/button'
-import { industries } from '@/data/industries'
-import { products } from '@/data/products'
+import { mainMenu } from '@/data/menu'
 import { channel, contactEmail, emptyEnquiry, mailto, stageOptions, submitEnquiry, validateEnquiry, type Enquiry, type EnquiryErrors, type EnquiryResult } from '@/lib/enquiry'
 
-const industryOptions = [...industries.map((industry) => ({ value: industry.id as string, label: industry.name })), { value: 'other', label: 'Something else' }]
+const industryOptions = [
+  ['insurance', 'Insurance'], ['healthcare', 'Healthcare'], ['financial-services', 'Financial services'], ['public-sector', 'Government & public sector'], ['national-security', 'National security'],
+  ['manufacturing', 'Manufacturing'], ['logistics', 'Logistics & transport'], ['energy', 'Energy'], ['technology', 'Technology & AI'], ['other', 'Something else'],
+].map(([value, label]) => ({ value: value!, label: label! }))
+/** What someone was reading when they pressed the button. */
+const topics = mainMenu.flatMap((item) => item.groups.flatMap((group) => group.links.map(({ href, label }) => ({ href, name: `${item.label}: ${label}` }))))
 const order: (keyof Enquiry)[] = ['problem', 'stage', 'name', 'email', 'company', 'industry', 'more']
-const control = 'w-full rounded-[2px] border bg-white px-4 text-[1.0625rem] outline-none transition-colors placeholder:text-soft focus:border-ink focus:outline-1 focus:outline-ink'
+const control = 'w-full rounded-md border bg-white px-4 text-[1.0625rem] outline-none transition-colors placeholder:text-soft focus:border-ink focus:outline-1 focus:outline-ink'
 
-/** Links across the site arrive with a product, industry or problem. */
+/** Links can arrive with the page they came from (`?about=/data/experts`), an industry or a problem. */
 function startFrom(params: URLSearchParams): Enquiry {
-  const product = products.find((entry) => entry.id === params.get('product'))
+  const topic = topics.find(({ href }) => href === params.get('about'))
   const industry = params.get('industry') ?? ''
   return {
     ...emptyEnquiry,
-    problem: (params.get('problem') ?? (product ? `We’d like to talk about Foxraft ${product.name}. ` : '')).slice(0, 1200),
+    problem: (params.get('problem') ?? (topic ? `We’d like to talk about ${topic.name}. ` : '')).slice(0, 1200),
     industry: industryOptions.some((option) => option.value === industry) ? industry : '',
   }
 }
@@ -78,8 +82,8 @@ export function EnquiryForm({ start = emptyEnquiry }: { start?: Enquiry }) {
   const field = (key: keyof Enquiry) => ({ id: `enquiry-${key}`, name: key, value: values[key], 'aria-invalid': errors[key] ? true : undefined, 'aria-describedby': errors[key] ? `enquiry-${key}-error` : undefined, onBlur: leave(key) })
 
   return (
-    <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_23rem] lg:items-start">
-      <form ref={form} noValidate onSubmit={submit} className="space-y-8">
+    <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_23rem] lg:items-start">
+      <form ref={form} noValidate onSubmit={submit} className="space-y-8 rounded-xl bg-paper p-6 sm:p-9 lg:p-12">
         {channel === 'preview' && <p className="border-l-2 border-fox pl-4 text-lead">Inquiries aren’t open yet. You can try the form, but nothing you write here is sent.</p>}
         <Field name="problem" label="What problem are you trying to solve?" error={errors.problem}>
           <textarea {...field('problem')} rows={5} maxLength={1200} onChange={(event) => set('problem')(event.target.value)} placeholder="What happens today, how often, and what would “fixed” look like?" className={clsx(control, 'block resize-y py-3.5', errors.problem ? 'border-ink' : 'border-edge')} />
@@ -91,7 +95,7 @@ export function EnquiryForm({ start = emptyEnquiry }: { start?: Enquiry }) {
             {stageOptions.map((option) => {
               const on = values.stage === option.value
               return (
-                <label key={option.value} className={clsx('flex items-center justify-between gap-3 rounded-[2px] border px-4 py-3.5 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink', on ? 'border-fox bg-fox' : 'border-edge hover:border-ink')}>
+                <label key={option.value} className={clsx('flex items-center justify-between gap-3 rounded-md border px-4 py-3.5 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink', on ? 'border-fox bg-fox' : 'border-edge hover:border-ink')}>
                   <span>
                     <span className="block font-medium">{option.label}</span>
                     <span className={clsx('block text-[0.9375rem]', !on && 'text-soft')}>{option.text}</span>
@@ -141,7 +145,7 @@ export function EnquiryForm({ start = emptyEnquiry }: { start?: Enquiry }) {
         </div>
       </form>
 
-      <aside aria-label="Your inquiry so far" className="overflow-hidden border border-line bg-paper lg:sticky lg:top-24">
+      <aside aria-label="Your inquiry so far" className="night overflow-hidden rounded-xl lg:sticky lg:top-24">
         <div className="flex items-center justify-between gap-4 border-b border-line p-6">
           <div>
             <h2 className="text-sub">Your inquiry</h2>
@@ -234,7 +238,7 @@ function Done({ values, status, onAgain }: { values: Enquiry; status: 'sent' | '
       role="status"
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      className="grid overflow-hidden border border-line outline-none lg:grid-cols-2"
+      className="grid overflow-hidden rounded-xl outline-none lg:grid-cols-2"
     >
       <div className="flex flex-col justify-between gap-12 bg-fox p-7 lg:p-12">
         <motion.div initial={{ scale: 0.5, y: -24 }} animate={{ scale: 1, y: 0 }} transition={{ type: 'spring', bounce: 0.45, duration: 0.8 }} className="origin-top-left"><FoxHead className="h-20 w-auto fill-ink" /></motion.div>
@@ -252,7 +256,7 @@ function Done({ values, status, onAgain }: { values: Enquiry; status: 'sent' | '
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line p-6">
           <Button look="ink" onClick={copy}>{copied ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}{copied ? 'Copied' : 'Copy my answers'}</Button>
           <button type="button" className="textlink min-h-11" onClick={onAgain}>Start another</button>
-          <Link href="/products" className="textlink">See the products</Link>
+          <Link href="/docs" className="textlink">See how an engagement runs</Link>
         </div>
       </div>
     </motion.div>
