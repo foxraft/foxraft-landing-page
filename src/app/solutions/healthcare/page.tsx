@@ -24,7 +24,7 @@ const layers = [
 export default function HealthcarePage() {
   return (
     <Page>
-      <Hero title="More of the day for patients" text="Systems that gather, check and schedule, so your staff walk in with the whole picture. Every clinical decision stays with a clinician." scene="theatre" status="engagement" href={contact} />
+      <Hero title="More of the day for patients" text="Systems that gather, check and schedule, so your staff walk in with the whole picture. Every clinical decision stays with a clinician." scene="corridor" status="engagement" href={contact} />
 
       <Block titled="uses-title">
         <Head id="uses-title" title="Help with the work around care." />
@@ -48,8 +48,8 @@ export default function HealthcarePage() {
       <Block titled="more-title" className="lg:-mt-16">
         <Head id="more-title" title="Before a system meets a patient." />
         <LinkCards items={[
-          { href: '/evaluation/enterprise', title: 'How a system is tested on cases you already know', label: 'Test & Evals', scene: 'servers' },
-          { href: '/data/experts', title: 'Why experts should write the questions', label: 'Frontier Data', scene: 'skyline' },
+          { href: '/evaluation/enterprise', title: 'How a system is tested on cases you already know', label: 'Test & Evals', scene: 'books' },
+          { href: '/data/experts', title: 'Why experts should write the questions', label: 'Frontier Data', scene: 'pipette' },
         ]} />
       </Block>
 
@@ -58,7 +58,7 @@ export default function HealthcarePage() {
         <div><p className="max-w-[48ch] text-lead text-soft">Where records are kept, who can open them and what leaves the building is settled with your privacy and security teams in each engagement, before any record is shared.</p><Link href="/security" className="textlink mt-4 inline-flex min-h-11 items-center">How we think about security</Link></div>
       </div></section>
 
-      <div className="pt-8 lg:pt-20"><Band scene="lab" title="Ask your staff what takes them away from patients." text="Then bring us the answer. That’s where we’d begin." href={contact} /></div>
+      <div className="pt-8 lg:pt-20"><Band scene="coast" title="Ask your staff what takes them away from patients." text="Then bring us the answer. That’s where we’d begin." href={contact} /></div>
     </Page>
   )
 }

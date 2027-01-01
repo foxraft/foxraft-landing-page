@@ -19,7 +19,7 @@ const waits = [['Heating support', 42], ['Resident parking', 18], ['Market stall
 export default function PublicSectorPage() {
   return (
     <Page>
-      <Hero title="Public services people can follow" text="We build systems that help an office answer sooner, explain every answer, and leave the decision with an officer." scene="city" status="engagement" href={contact} />
+      <Hero title="Public services people can follow" text="We build systems that help an office answer sooner, explain every answer, and leave the decision with an officer." scene="terminal" status="engagement" href={contact} />
 
       <Block titled="start-title"><Split id="start-title" title="Most of the wait is paperwork looking for a person." text="Requests arrive incomplete, move between desks and come back with questions. That is the part we work on first, because it can be measured and nobody will miss it." /></Block>
 
@@ -57,13 +57,13 @@ export default function PublicSectorPage() {
       <Block titled="more-title">
         <Head id="more-title" title="Where to read on." />
         <LinkCards items={[
-          { href: '/evaluation/public-sector', title: 'Testing a system before the public meets it', label: 'Test & Evals', scene: 'harvest' },
-          { href: '/data/government', title: 'Preparing public records for a system to learn from', label: 'Frontier Data', scene: 'servers' },
-          { href: '/solutions/global-public-sector', title: 'Ten fields where governments can begin', label: 'Solutions', scene: 'skyline' },
+          { href: '/evaluation/public-sector', title: 'Testing a system before the public meets it', label: 'Test & Evals', scene: 'capitol' },
+          { href: '/data/government', title: 'Preparing public records for a system to learn from', label: 'Frontier Data', scene: 'archive' },
+          { href: '/solutions/global-public-sector', title: 'Ten fields where governments can begin', label: 'Solutions', scene: 'cityhall' },
         ]} />
       </Block>
 
-      <Band scene="government" title="Which service has the longest line?" text="Tell us about it. We’ll start with how it works today." href={contact} />
+      <Band scene="delivery" title="Which service has the longest line?" text="Tell us about it. We’ll start with how it works today." href={contact} />
     </Page>
   )
 }

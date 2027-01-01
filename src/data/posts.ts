@@ -22,7 +22,7 @@ export const posts: Post[] = [
     slug: 'why-pilots-stall',
     title: 'Why AI pilots stall, and what the ones that ship do differently',
     summary: 'The model is rarely the problem. The last mile of data, rules and ownership is.',
-    topic: 'Enterprise', date: 'January 2027', scene: 'factory',
+    topic: 'Enterprise', date: 'January 2027', scene: 'railtunnel',
     body: [
       { text: [
         'Picture a maintenance team at a factory that makes pumps. In spring they try an AI system that reads fault reports and suggests which part to order. On the day of the demonstration it reads forty old reports and gets nearly all of them right. People clap. By autumn nobody uses it, and nobody can say exactly when it stopped.',
@@ -53,7 +53,7 @@ export const posts: Post[] = [
     slug: 'definition-of-done',
     title: 'Write the definition of done first',
     summary: 'One sentence, agreed by both sides, saves more time than any tool.',
-    topic: 'Company', date: 'January 2027', scene: 'city',
+    topic: 'Company', date: 'January 2027', scene: 'drafting',
     body: [
       { text: [
         'Two people can agree completely on a project and still want different things from it. Usually they find out at the end.',
@@ -84,7 +84,7 @@ export const posts: Post[] = [
     slug: 'testing-before-trust',
     title: 'How to test an AI system on cases you already know',
     summary: 'Your own past decisions are the best exam you have.',
-    topic: 'Evaluation', date: 'January 2027', scene: 'line', research: true,
+    topic: 'Evaluation', date: 'January 2027', scene: 'workshop', research: true,
     body: [
       { text: [
         'Every organization that makes decisions has an exam lying in a drawer. It’s the pile of cases you’ve already settled: the claim that was paid, the shipment that was held, the application that was turned down and later turned out to be fine.',
@@ -119,7 +119,7 @@ export const posts: Post[] = [
     slug: 'environments-not-examples',
     title: 'Agents need places to practice, not just examples',
     summary: 'What changes when a model has to act, and not only answer.',
-    topic: 'Data', date: 'January 2027', scene: 'servers', research: true,
+    topic: 'Data', date: 'January 2027', scene: 'cockpit', research: true,
     body: [
       { text: [
         'You can learn a lot about sailing from a book. You can learn the names of the ropes, the rules about who gives way, and what to do when the wind turns. Then you step into a boat, pull the wrong rope, and the boat does something the book never mentioned.',
@@ -154,7 +154,7 @@ export const posts: Post[] = [
     slug: 'people-in-the-loop',
     title: 'Where a person belongs in the loop',
     summary: 'Review everything and nothing improves. Review nothing and nobody trusts it.',
-    topic: 'Research', date: 'January 2027', scene: 'surgery', research: true,
+    topic: 'Research', date: 'January 2027', scene: 'loom', research: true,
     body: [
       { text: [
         '“Don’t worry, there’s a human in the loop.” It’s meant to be reassuring. It should make you ask which human, which loop, and what they’re able to do about it.',
@@ -188,7 +188,7 @@ export const posts: Post[] = [
     slug: 'public-services',
     title: 'What public services should ask before buying AI',
     summary: 'Eight questions that separate a demonstration from a service.',
-    topic: 'Public sector', date: 'January 2027', scene: 'government',
+    topic: 'Public sector', date: 'January 2027', scene: 'capitol',
     body: [
       { text: [
         'A demonstration shows what a system can do on its best day. A public service has to work for everyone, on the worst day, and explain itself afterward.',

@@ -27,7 +27,7 @@ const steps: { title: string; text: string; screen: ReactNode }[] = [
 export default function EnterpriseEvaluationPage() {
   return (
     <Page>
-      <Hero title="Know it works before it goes to work" text="Testing for AI systems inside a company, on the cases you already know the answers to." scene="line" status="direction" href={contact} />
+      <Hero title="Know it works before it goes to work" text="Testing for AI systems inside a company, on the cases you already know the answers to." scene="tools" status="direction" href={contact} />
       <Block titled="problem-title">
         <Head id="problem-title" label="The problem" title="A good demo isn’t proof" text="A system can impress a meeting and still fail on an ordinary Tuesday. Without a test, three questions stay open." />
         <Features items={[
@@ -58,7 +58,7 @@ export default function EnterpriseEvaluationPage() {
           ))}
         </div>
       </Block>
-      <Band title="Bring fifty cases you already know the answer to" text="That’s enough to talk about what a first test would look like." scene="dock" href={contact} />
+      <Band title="Bring fifty cases you already know the answer to" text="That’s enough to talk about what a first test would look like." scene="storehouse" href={contact} />
     </Page>
   )
 }

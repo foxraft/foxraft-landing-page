@@ -16,7 +16,7 @@ const contact = '/contact/?about=/evaluation/public-sector'
 export default function PublicSectorEvaluationPage() {
   return (
     <Page>
-      <Hero title="Test it before the public does" text="Evaluation for AI in public services, against the rules you already answer to." scene="government" status="direction" href={contact} />
+      <Hero title="Test it before the public does" text="Evaluation for AI in public services, against the rules you already answer to." scene="hall" status="direction" href={contact} />
       <Block titled="kinds-title">
         <Head id="kinds-title" label="What can be tested" title="Systems that see, and systems that write" text="They fail in different ways, so they need different tests." />
         <ul className="mt-12 grid gap-3 lg:mt-16 lg:grid-cols-2">
@@ -51,7 +51,7 @@ export default function PublicSectorEvaluationPage() {
           { icon: ClipboardList, title: 'Planned attacks', text: 'Testers try to mislead the system and write down every way that worked.' },
         ]} />
       </Block>
-      <Band title="Start with one service and its rules" text="Tell us which decision matters most, and who answers for it today." scene="rail" href={contact} />
+      <Band title="Start with one service and its rules" text="Tell us which decision matters most, and who answers for it today." scene="elevated" href={contact} />
     </Page>
   )
 }

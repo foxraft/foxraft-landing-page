@@ -43,7 +43,7 @@ const beliefs = [
 export default function AboutPage() {
   return (
     <Page>
-      <Hero title="About" scene="city" action={null} />
+      <Hero title="About" scene="bridge" action={null} />
 
       <Block titled="mission-title">
         <div className="mx-auto max-w-[60rem] text-center">
@@ -51,7 +51,7 @@ export default function AboutPage() {
           <Lit className="text-balance text-plate" text="Make AI dependable enough to carry the decisions an organization lives by." />
           <p className="mx-auto mt-8 max-w-[54ch] text-lead text-soft">We build the data, the software and the tests as one piece of work, shaped around how the organization already runs.</p>
         </div>
-        <div className="relative mt-16 aspect-[4/3] overflow-hidden rounded-xl bg-paper sm:aspect-[16/8] lg:mt-28"><Picture scene="skyline" /></div>
+        <div className="relative mt-16 aspect-[4/3] overflow-hidden rounded-xl bg-paper sm:aspect-[16/8] lg:mt-28"><Picture scene="atrium" /></div>
       </Block>
 
       <Block titled="work-title" className="-mt-16 lg:-mt-20">
@@ -100,7 +100,7 @@ export default function AboutPage() {
         </CardRow>
       </section>
 
-      <Band title="Come and build it with us." scene="harvest" action="See careers" href="/careers" />
+      <Band title="Come and build it with us." scene="pass" action="See careers" href="/careers" />
     </Page>
   )
 }

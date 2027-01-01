@@ -17,7 +17,7 @@ const contact = '/contact/?about=/evaluation/model-developers'
 export default function ModelDevelopersPage() {
   return (
     <Page>
-      <Hero title="Find out what your model can’t do" text="Private tests for teams that train models, from everyday skill to deliberate attack." scene="skyline" status="direction" href={contact} />
+      <Hero title="Find out what your model can’t do" text="Private tests for teams that train models, from everyday skill to deliberate attack." scene="wires" status="direction" href={contact} />
       <Block titled="why-title">
         <Head id="why-title" label="The difficulty" title="A high score can hide a lot" />
         <Features items={[
@@ -49,7 +49,7 @@ export default function ModelDevelopersPage() {
         <Head id="reading-title" label="Reading" title="More on testing models" />
         <LinkCards items={posts.filter(({ research }) => research).slice(0, 3).map(({ slug, title, topic, scene }) => ({ href: `/blog/${slug}/`, title, label: topic, scene }))} />
       </Block>
-      <Band title="Put your next version through it" scene="city" href={contact} />
+      <Band title="Put your next version through it" scene="facade" href={contact} />
     </Page>
   )
 }

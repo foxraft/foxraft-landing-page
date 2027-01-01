@@ -24,12 +24,12 @@ export const metadata = pageMeta({
 const contact = '/contact/?about=/solutions/enterprise'
 
 const teams: { scene: Scene; team: string; title: string }[] = [
-  { scene: 'dock', team: 'Supply', title: 'Which shipment should move first when a berth closes?' },
-  { scene: 'factory', team: 'Maintenance', title: 'Which machine should we stop before it stops itself?' },
-  { scene: 'skyline', team: 'Finance', title: 'Which invoices don’t match what was delivered?' },
-  { scene: 'wind', team: 'Field work', title: 'Which repair fits today’s weather, crew and parts?' },
-  { scene: 'harvest', team: 'Planning', title: 'How much should we promise before the season ends?' },
-  { scene: 'lab', team: 'Quality', title: 'Which batch needs a second look before it ships?' },
+  { scene: 'containers', team: 'Supply', title: 'Which shipment should move first when a berth closes?' },
+  { scene: 'workshop', team: 'Maintenance', title: 'Which machine should we stop before it stops itself?' },
+  { scene: 'writing', team: 'Finance', title: 'Which invoices don’t match what was delivered?' },
+  { scene: 'pylon', team: 'Field work', title: 'Which repair fits today’s weather, crew and parts?' },
+  { scene: 'wheat', team: 'Planning', title: 'How much should we promise before the season ends?' },
+  { scene: 'loom', team: 'Quality', title: 'Which batch needs a second look before it ships?' },
 ]
 
 const work = [
@@ -121,7 +121,7 @@ export default function EnterprisePage() {
       <Block titled="control-title">
         <h2 id="control-title" className="text-plate font-normal">You hold the keys.</h2>
         <div className="night relative mt-10 overflow-hidden rounded-xl lg:mt-14 lg:min-h-[40rem]">
-          <div className="relative aspect-[16/10] lg:absolute lg:inset-0 lg:aspect-auto"><Picture scene="servers" /></div>
+          <div className="relative aspect-[16/10] lg:absolute lg:inset-0 lg:aspect-auto"><Picture scene="datacenter" /></div>
           <div className="night relative p-7 sm:p-10 lg:absolute lg:bottom-0 lg:left-0 lg:w-[34rem] lg:rounded-tr-xl">
             <p className="text-lead">Where it runs, who can see what and who owns the result are agreed in each engagement, before any data moves.</p>
             <Link href="/security" className="textlink mt-5 inline-flex min-h-11 items-center gap-2">How we think about security <ArrowRight size={18} aria-hidden="true" /></Link>
@@ -129,7 +129,7 @@ export default function EnterprisePage() {
         </div>
       </Block>
 
-      <Band scene="harvest" title="Bring us the decision everyone avoids." text="A few honest sentences about how it works today are enough to start." href={contact} />
+      <Band scene="street" title="Bring us the decision everyone avoids." text="A few honest sentences about how it works today are enough to start." href={contact} />
     </Page>
   )
 }

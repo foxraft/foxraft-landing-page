@@ -20,7 +20,7 @@ const week = [['Mon', 62], ['Tue', 48], ['Wed', 71], ['Thu', 40], ['Fri', 28]] a
 export default function InsurancePage() {
   return (
     <Page>
-      <Hero title="From a claim file to a decision you can defend" text="Systems that read the whole file, hold it against the policy, and hand your adjuster one clear page." scene="dock" status="engagement" href={contact} />
+      <Hero title="From a claim file to a decision you can defend" text="Systems that read the whole file, hold it against the policy, and hand your adjuster one clear page." scene="flood" status="engagement" href={contact} />
 
       <Block titled="stuck-title">
         <Head id="stuck-title" title="Where a claim loses its days." />
@@ -78,7 +78,7 @@ export default function InsurancePage() {
         </div>
       </Block>
 
-      <div className="pt-8 lg:pt-20"><Band scene="skyline" title="Show us a file that took too long." text="With the names removed, one closed claim is a good first conversation." href={contact} /></div>
+      <div className="pt-8 lg:pt-20"><Band scene="writing" title="Show us a file that took too long." text="With the names removed, one closed claim is a good first conversation." href={contact} /></div>
     </Page>
   )
 }

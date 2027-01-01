@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props) {
 }
 
 /** The closing picture of each article, in the order of `posts`. Never one that an article opens with. */
-const endings: Scene[] = ['harvest', 'skyline', 'lab']
+const endings: Scene[] = ['forest', 'turbines', 'marina']
 
 const idOf = (heading: string) => heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
@@ -53,8 +53,7 @@ export default async function ArticlePage({ params }: Props) {
       </article>
       <Block titled="next-title" grey>
         <Head id="next-title" left title="Keep reading" />
-        {/* Enlarged from the top left, so the mark in the lower right corner of the made pictures falls outside. */}
-        <LinkCards items={next.map((entry) => ({ href: `/blog/${entry.slug}`, title: entry.title, label: entry.topic, scene: entry.scene }))} className="[&_a]:bg-white [&_img]:origin-top-left [&_img]:scale-[1.12]" />
+        <LinkCards items={next.map((entry) => ({ href: `/blog/${entry.slug}`, title: entry.title, label: entry.topic, scene: entry.scene }))} className="[&_a]:bg-white" />
       </Block>
       <div className="pt-16 lg:pt-28"><Band title="Have a problem like one of these?" text="Tell us how the work happens today. A few honest sentences are enough." scene={endings[at % endings.length]!} action="Start a conversation" href="/contact/?about=/blog" /></div>
     </Page>

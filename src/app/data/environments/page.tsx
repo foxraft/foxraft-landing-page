@@ -15,7 +15,7 @@ const contact = '/contact/?about=/data/environments'
 export default function EnvironmentsPage() {
   return (
     <Page>
-      <Hero scene="servers" status="direction" title="A safe place for agents to practice" text="We’re building working copies of everyday offices, where an agent can learn a job from start to finish." action="Ask for a sample" href={contact} />
+      <Hero scene="cockpit" status="direction" title="A safe place for agents to practice" text="We’re building working copies of everyday offices, where an agent can learn a job from start to finish." action="Ask for a sample" href={contact} />
       <div className="pt-16 lg:pt-28">
         <Block titled="office" className="bg-fox">
           <Head id="office" title="Watch an agent settle a ticket" />
@@ -42,7 +42,7 @@ export default function EnvironmentsPage() {
           { title: 'Harder by design', text: 'Every task will come in several levels, so you can see where an agent stops coping, not only that it did.', points: ['More steps and more windows', 'Changes halfway through'], visual: <LevelsArt /> },
         ]} />
       </Block>
-      <Band scene="lab" title="Which job should your agent learn first?" text="Describe it, and we’ll talk through what a practice version would need." action="Ask for a sample" href={contact} />
+      <Band scene="code" title="Which job should your agent learn first?" text="Describe it, and we’ll talk through what a practice version would need." action="Ask for a sample" href={contact} />
     </Page>
   )
 }

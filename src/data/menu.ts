@@ -8,7 +8,7 @@ export interface MenuItem { label: string; groups: MenuGroup[]; /** One wide pic
 /** The main menu. The footer and the sitemap are built from it too, so a page added here is linked everywhere. */
 export const mainMenu: MenuItem[] = [
   {
-    label: 'Frontier Data', cards: [{ scene: 'servers', href: '/data/environments' }],
+    label: 'Frontier Data', cards: [{ scene: 'wires', href: '/data/environments' }],
     groups: [{ links: [
       { href: '/data/environments', label: 'RL Environments' },
       { href: '/data/off-the-shelf', label: 'Off the Shelf' },
@@ -18,7 +18,7 @@ export const mainMenu: MenuItem[] = [
     ] }],
   },
   {
-    label: 'Solutions', cards: [{ scene: 'port', href: '/solutions/enterprise' }],
+    label: 'Solutions', cards: [{ scene: 'containers', href: '/solutions/enterprise' }],
     groups: [
       { links: [
         { href: '/solutions/enterprise', label: 'Enterprise' },
@@ -33,7 +33,7 @@ export const mainMenu: MenuItem[] = [
     ],
   },
   {
-    label: 'Test & Evals', cards: [{ scene: 'line', href: '/evaluation/enterprise' }],
+    label: 'Test & Evals', cards: [{ scene: 'tools', href: '/evaluation/enterprise' }],
     groups: [{ links: [
       { href: '/evaluation/model-developers', label: 'Model Developers' },
       { href: '/evaluation/public-sector', label: 'Public Sector' },
@@ -42,7 +42,7 @@ export const mainMenu: MenuItem[] = [
     ] }],
   },
   {
-    label: 'Research', cards: [{ scene: 'lab', href: '/research/labs' }],
+    label: 'Research', cards: [{ scene: 'pipette', href: '/research/labs' }],
     groups: [{ title: 'Research', links: [
       { href: '/research/papers', label: 'Research Papers' },
       { href: '/research/labs', label: 'Labs' },
@@ -52,7 +52,7 @@ export const mainMenu: MenuItem[] = [
   },
   {
     label: 'Company',
-    cards: [{ scene: 'city', href: '/docs', label: 'How an engagement runs, phase by phase' }, { scene: 'wind', href: '/blog', label: 'What we’re writing about' }],
+    cards: [{ scene: 'bridge', href: '/docs', label: 'How an engagement runs, phase by phase' }, { scene: 'books', href: '/blog', label: 'What we’re writing about' }],
     groups: [
       { title: 'Discover', links: [
         { href: '/about', label: 'About' },

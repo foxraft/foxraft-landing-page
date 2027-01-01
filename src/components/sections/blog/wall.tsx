@@ -24,8 +24,7 @@ export function Wall({ entries }: { entries: Entry[] }) {
               <Link href={`/blog/${entry.slug}`} className={clsx('group relative flex h-full min-h-72 flex-col justify-between gap-10 overflow-hidden rounded-xl p-6 lg:min-h-0', look === 'picture' && 'night', look === 'fox' && 'bg-fox', look === 'paper' && 'bg-paper transition-colors hover:bg-line')}>
                 {look === 'picture' && (
                   <>
-                    {/* Enlarged from the top left, so the mark in the lower right corner of the made pictures falls outside. */}
-                    <Picture scene={entry.scene} first={i === 1} className="absolute inset-0 size-full origin-top-left scale-[1.12] transition-transform duration-700 ease-out group-hover:scale-[1.15]" />
+                    <Picture scene={entry.scene} first={i === 1} className="absolute inset-0 size-full transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
                     <span aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-coal/85 via-coal/35 to-coal/45" />
                   </>
                 )}

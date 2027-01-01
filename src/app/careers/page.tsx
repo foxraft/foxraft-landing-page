@@ -27,16 +27,16 @@ const values: { title: string; text: string; icon: ReactNode }[] = [
 ]
 
 const ways: { scene: Scene; title: string; text: string }[] = [
-  { scene: 'lab', title: 'Close to the work', text: 'Builders should meet the people who will use what they build, early and often, and not hear about them through a ticket.' },
-  { scene: 'harvest', title: 'Long quiet stretches', text: 'Few meetings, clear notes, and enough unbroken time to do something difficult well.' },
-  { scene: 'servers', title: 'One problem, whole', text: 'A small group takes a problem from the first conversation to the running system, instead of passing it along a line.' },
-  { scene: 'government', title: 'Time to get better', text: 'Room to read, to try things that may fail, and to go back and repair what we rushed.' },
+  { scene: 'craft', title: 'Close to the work', text: 'Builders should meet the people who will use what they build, early and often, and not hear about them through a ticket.' },
+  { scene: 'library', title: 'Long quiet stretches', text: 'Few meetings, clear notes, and enough unbroken time to do something difficult well.' },
+  { scene: 'drafting', title: 'One problem, whole', text: 'A small group takes a problem from the first conversation to the running system, instead of passing it along a line.' },
+  { scene: 'tools', title: 'Time to get better', text: 'Room to read, to try things that may fail, and to go back and repair what we rushed.' },
 ]
 
 export default function CareersPage() {
   return (
     <Page>
-      <Hero title="Small for now. Careful from the start." text="We’re not hiring yet. This is what we care about, so you can tell whether you’d like it here when we are." scene="wind" action="Say hello" href="#hello" />
+      <Hero title="Small for now. Careful from the start." text="We’re not hiring yet. This is what we care about, so you can tell whether you’d like it here when we are." scene="lighthouse" action="Say hello" href="#hello" />
 
       <Block titled="read-title">
         <Head id="read-title" label="From the blog" title="Get to know how we think" />
@@ -94,7 +94,7 @@ export default function CareersPage() {
         <Hello />
       </Block>
 
-      <Band title="More interested in the research side?" scene="skyline" action="See research careers" href="/research/careers" />
+      <Band title="More interested in the research side?" scene="pipette" action="See research careers" href="/research/careers" />
     </Page>
   )
 }

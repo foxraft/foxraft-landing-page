@@ -38,7 +38,7 @@ export default function ResearchCareersPage() {
           {[['A question', 'One that you can’t stop thinking about.'], ['Something you made', 'A test, a tool, a dataset or a write-up. Unfinished is fine.'], ['Something you got wrong', 'And what you did when you found out.']].map(([title, text], i) => <li key={title} className="flex flex-col rounded-xl border border-line p-7 lg:min-h-64"><span aria-hidden="true" className="grid size-9 place-items-center rounded-sm bg-fox">{i + 1}</span><h3 className="mt-auto pt-12 text-sub font-medium">{title}</h3><p className="mt-2 text-[1.0625rem] leading-relaxed text-soft">{text}</p></li>)}
         </ol>
       </Block>
-      <Band title="Tell us what you’d like to find out" scene="lab" action="Say hello" href={contact} />
+      <Band title="Tell us what you’d like to find out" scene="forest" action="Say hello" href={contact} />
     </Page>
   )
 }

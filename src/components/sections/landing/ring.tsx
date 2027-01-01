@@ -13,10 +13,10 @@ const scenes = [
   ['rail', 'railways'],
   ['city', 'cities'],
   ['wind', 'energy'],
-  ['lab', 'laboratories'],
-  ['government', 'government'],
-  ['harvest', 'farms'],
-  ['servers', 'data'],
+  ['pipette', 'laboratories'],
+  ['hall', 'government'],
+  ['wheat', 'farms'],
+  ['datacenter', 'data'],
 ] as const
 
 const STEP = (Math.PI * 2) / scenes.length

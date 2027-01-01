@@ -11,14 +11,14 @@ interface Plan { width: number; height: number; spots: Spot[]; joins: [number, n
 const ring: Plan = {
   width: 1440, height: 760,
   spots: [
-    { src: 'port', name: 'Ports', x: 50, y: 90, size: 172 },
-    { src: 'wind', name: 'Energy', x: 348, y: 34, size: 104 },
-    { src: 'factory', name: 'Factories', x: 962, y: 14, size: 118 },
-    { src: 'rail', name: 'Rail', x: 1206, y: 104, size: 168 },
-    { src: 'harvest', name: 'Farming', x: 1112, y: 372, size: 104 },
-    { src: 'surgery', name: 'Hospitals', x: 1240, y: 548, size: 140 },
-    { src: 'servers', name: 'Data', x: 236, y: 372, size: 100 },
-    { src: 'lab', name: 'Laboratories', x: 66, y: 540, size: 148 },
+    { src: 'containers', name: 'Ports', x: 50, y: 90, size: 172 },
+    { src: 'turbines', name: 'Energy', x: 348, y: 34, size: 104 },
+    { src: 'mill', name: 'Factories', x: 962, y: 14, size: 118 },
+    { src: 'train', name: 'Rail', x: 1206, y: 104, size: 168 },
+    { src: 'wheat', name: 'Farming', x: 1112, y: 372, size: 104 },
+    { src: 'corridor', name: 'Hospitals', x: 1240, y: 548, size: 140 },
+    { src: 'datacenter', name: 'Data', x: 236, y: 372, size: 100 },
+    { src: 'pipette', name: 'Laboratories', x: 66, y: 540, size: 148 },
   ],
   joins: [[0, 1], [0, 6], [6, 7], [2, 3], [3, 4], [4, 5], [1, 2], [3, 5]],
 }
@@ -26,18 +26,18 @@ const ring: Plan = {
 const above: Plan = {
   width: 390, height: 176,
   spots: [
-    { src: 'port', name: 'Ports', x: 18, y: 26, size: 92 },
-    { src: 'wind', name: 'Energy', x: 156, y: 8, size: 60 },
-    { src: 'rail', name: 'Rail', x: 270, y: 44, size: 100 },
+    { src: 'containers', name: 'Ports', x: 18, y: 26, size: 92 },
+    { src: 'turbines', name: 'Energy', x: 156, y: 8, size: 60 },
+    { src: 'train', name: 'Rail', x: 270, y: 44, size: 100 },
   ],
   joins: [[0, 1], [1, 2]],
 }
 const below: Plan = {
   width: 390, height: 176,
   spots: [
-    { src: 'lab', name: 'Laboratories', x: 24, y: 40, size: 100 },
-    { src: 'harvest', name: 'Farming', x: 172, y: 84, size: 60 },
-    { src: 'surgery', name: 'Hospitals', x: 280, y: 14, size: 92 },
+    { src: 'pipette', name: 'Laboratories', x: 24, y: 40, size: 100 },
+    { src: 'wheat', name: 'Farming', x: 172, y: 84, size: 60 },
+    { src: 'corridor', name: 'Hospitals', x: 280, y: 14, size: 92 },
   ],
   joins: [[0, 1], [1, 2]],
 }
@@ -79,7 +79,6 @@ export function Opening({ title, text, href }: { title: string; text: string; hr
         </div>
         <Drawing plan={below} className="relative lg:hidden" />
       </Live>
-      <p className="px-5 pb-4 pt-6 text-right text-sm text-soft">Some pictures made with AI</p>
     </section>
   )
 }

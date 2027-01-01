@@ -25,15 +25,15 @@ const bodies = [
   { art: <YourMachine />, name: 'The machine you run', text: 'Your hardware, your task and the sensors it already carries.' },
 ]
 const places: { scene: Scene; name: string; text: string }[] = [
-  { scene: 'line', name: 'Workshops', text: 'Short, exact movements, repeated with small differences.' },
-  { scene: 'rail', name: 'Yards', text: 'Heavy loads, long distances and people on foot.' },
-  { scene: 'harvest', name: 'Open ground', text: 'Dust, weather and surfaces that are never flat.' },
+  { scene: 'craft', name: 'Workshops', text: 'Short, exact movements, repeated with small differences.' },
+  { scene: 'containers', name: 'Yards', text: 'Heavy loads, long distances and people on foot.' },
+  { scene: 'fields', name: 'Open ground', text: 'Dust, weather and surfaces that are never flat.' },
 ]
 
 export default function PhysicalAiPage() {
   return (
     <Page>
-      <Hero scene="factory" status="direction" title="Data for machines that move" text="A robot can’t learn a job from text. We’re developing a way to record the work itself." action="Talk to us" href={contact} />
+      <Hero scene="mill" status="direction" title="Data for machines that move" text="A robot can’t learn a job from text. We’re developing a way to record the work itself." action="Talk to us" href={contact} />
       <Block titled="overview">
         <Head id="overview" label="What we’re building" title="From one good movement to a dataset" />
         <ul className="mx-auto mt-12 grid max-w-5xl gap-x-16 gap-y-12 sm:grid-cols-2 lg:mt-16">
@@ -72,7 +72,7 @@ export default function PhysicalAiPage() {
           { icon: PackageCheck, title: 'Settle who keeps what', text: 'Storage, ownership and security terms are agreed in each engagement.' },
         ]} className="[&>li>span]:bg-white" />
       </Block>
-      <div className="pt-8 lg:pt-20"><Band scene="harvest" title="What should your machine learn to do?" text="Describe one movement. That’s enough to start the conversation." action="Talk to us" href={contact} /></div>
+      <div className="pt-8 lg:pt-20"><Band scene="dam" title="What should your machine learn to do?" text="Describe one movement. That’s enough to start the conversation." action="Talk to us" href={contact} /></div>
     </Page>
   )
 }

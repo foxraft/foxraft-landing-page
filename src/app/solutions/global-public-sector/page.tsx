@@ -36,7 +36,7 @@ const parts = [
 export default function GlobalPublicSectorPage() {
   return (
     <Page>
-      <Hero title="Systems a country can call its own" text="Built around your laws and languages, and designed to be run by the people who answer for them." scene="government" status="engagement" href={contact} />
+      <Hero title="Systems a country can call its own" text="Built around your laws and languages, and designed to be run by the people who answer for them." scene="cityhall" status="engagement" href={contact} />
 
       <Block titled="own-title"><Split id="own-title" title="Every government starts from a different place." text="Different laws, different registers, different languages in one waiting room. We begin with what’s there, and agree where the system runs and who holds it before any data moves." /></Block>
 
@@ -75,7 +75,7 @@ export default function GlobalPublicSectorPage() {
         <div className="mt-12 lg:mt-16"><Permit /></div>
       </Block>
 
-      <div className="pt-8 lg:pt-20"><Band scene="skyline" title="Begin with one service your country is waiting on." href={contact} /></div>
+      <div className="pt-8 lg:pt-20"><Band scene="station" title="Begin with one service your country is waiting on." href={contact} /></div>
     </Page>
   )
 }

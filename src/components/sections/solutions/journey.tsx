@@ -31,7 +31,7 @@ export function Journey() {
         <div className="mt-12 grid gap-x-16 lg:mt-20 lg:grid-cols-[3fr_2fr]">
           <div className="sticky top-0 z-10 self-start bg-night py-4 lg:top-[calc(50svh-15rem)] lg:py-0">
             <div aria-hidden="true" className="relative aspect-[16/10] overflow-hidden rounded-xl text-fox">
-              <Picture scene="rail" />
+              <Picture scene="train" />
               <div className="absolute inset-0 bg-coal/45" />
               {steps.map(({ layer }, i) => layer && <div key={layer} className={clsx('absolute inset-0 transition-opacity duration-500', i === at ? 'opacity-100' : 'opacity-0')}><StageLayer id={layer} /></div>)}
             </div>

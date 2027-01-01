@@ -26,7 +26,7 @@ const report = `/contact/?about=/security&problem=${encodeURIComponent('I’d li
 export default function SecurityPage() {
   return (
     <Page>
-      <Hero title="Security, agreed before we start" text="Trust starts with knowing exactly who can touch what. We settle that with you first, then build to it." scene="servers" status="engagement" action={null} />
+      <Hero title="Security, agreed before we start" text="Trust starts with knowing exactly who can touch what. We settle that with you first, then build to it." scene="datacenter" status="engagement" action={null} />
 
       <Block titled="layers-title">
         <Head left id="layers-title" label="Our approach" title="Every layer answers for itself" text="No single wall has to hold everything. This is what we plan for at each level, and adapt to the rules you already have." />
@@ -81,7 +81,7 @@ export default function SecurityPage() {
         <Head id="report-title" label="Report a problem" title="Found something that looks wrong?" text={<>Tell us through the <Link href={report} className="textlink text-ink">contact form</Link>. Say where you saw it and how to repeat it, and leave passwords and personal data out of the message.</>} />
       </Block>
 
-      <Band title="Bring your security questions first." text="It’s a good way to begin. The answers shape what gets built." scene="government" action="Ask us" href="/contact/?about=/security" />
+      <Band title="Bring your security questions first." text="It’s a good way to begin. The answers shape what gets built." scene="atrium" action="Ask us" href="/contact/?about=/security" />
     </Page>
   )
 }

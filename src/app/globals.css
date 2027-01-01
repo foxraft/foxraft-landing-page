@@ -284,7 +284,33 @@
   }
 }
 
-/* A picture frame. From tablets up, its lower right corner is cut away at the angle of the X's legs. `--tall` is its height. */
+/* Large pictures are never quite still: the first one on a page settles into place, and later ones move slowly against the scroll. */
+@media (prefers-reduced-motion: no-preference) {
+  .settle {
+    animation: settle 7s var(--ease-out) both;
+  }
+  @supports (animation-timeline: view()) {
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.09);
+  }
+}
+@keyframes drift {
+  from {
+    transform: scale(1.14) translateY(-5%);
+  }
+  to {
+    transform: scale(1.14) translateY(5%);
+  }
+}
+
+/* The homepage film's frame. From tablets up, its lower right corner is cut away at the angle of the X's legs. `--tall` is its height. */
 @media (min-width: 48rem) {
   .cut {
     --deep: calc(var(--tall) * 0.25);

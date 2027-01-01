@@ -18,9 +18,9 @@ export const metadata = pageMeta({
 const contact = '/contact/?about=/solutions/national-security'
 
 const panels: { scene: Scene; place: string }[] = [
-  { scene: 'servers', place: 'left-[62%] top-0' },
-  { scene: 'rail', place: 'left-[31%] top-[9%]' },
-  { scene: 'dock', place: 'left-0 top-[18%]' },
+  { scene: 'dish', place: 'left-[62%] top-0' },
+  { scene: 'pass', place: 'left-[31%] top-[9%]' },
+  { scene: 'shipping', place: 'left-0 top-[18%]' },
 ]
 
 const limits = [
@@ -48,7 +48,6 @@ export default function NationalSecurityPage() {
                 </div>
               ))}
             </div>
-            <p className="px-5 pb-6 text-right text-sm text-soft">Some pictures made with AI</p>
           </div>
         </div>
       </section>
@@ -94,12 +93,12 @@ export default function NationalSecurityPage() {
       <Block titled="more-title">
         <Head id="more-title" title="Read on." />
         <LinkCards items={[
-          { href: '/evaluation/public-sector', title: 'Testing a system before people depend on it', label: 'Test & Evals', scene: 'government' },
-          { href: '/security', title: 'How we think about security', label: 'Company', scene: 'skyline' },
+          { href: '/evaluation/public-sector', title: 'Testing a system before people depend on it', label: 'Test & Evals', scene: 'hall' },
+          { href: '/security', title: 'How we think about security', label: 'Company', scene: 'datacenter' },
         ]} />
       </Block>
 
-      <Band scene="servers" title="Start with a question, not a secret." text="Please don’t send sensitive material through this site." href={contact} />
+      <Band scene="seaplane" title="Start with a question, not a secret." text="Please don’t send sensitive material through this site." href={contact} />
     </Page>
   )
 }

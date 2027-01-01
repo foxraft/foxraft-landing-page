@@ -21,11 +21,11 @@ const why = [
   ['People decide', 'Someone who knows the subject makes the call, and the reason stays with the record.'],
 ] as const
 const more: { href: string; scene: Scene; name: string; text: string }[] = [
-  { href: '/solutions/public-sector', scene: 'city', name: 'Public sector', text: 'Everyday services, from permits to repairs' },
-  { href: '/evaluation/public-sector', scene: 'skyline', name: 'Testing for agencies', text: 'Knowing what a system does before people rely on it' },
-  { href: '/solutions/national-security', scene: 'port', name: 'National security', text: 'Scattered reports, one sourced picture' },
-  { href: '/security', scene: 'servers', name: 'Security', text: 'The questions to settle before any data moves' },
-  { href: '/docs', scene: 'rail', name: 'How an engagement runs', text: 'Phase by phase, with what you receive' },
+  { href: '/solutions/public-sector', scene: 'terminal', name: 'Public sector', text: 'Everyday services, from permits to repairs' },
+  { href: '/evaluation/public-sector', scene: 'cityhall', name: 'Testing for agencies', text: 'Knowing what a system does before people rely on it' },
+  { href: '/solutions/national-security', scene: 'dish', name: 'National security', text: 'Scattered reports, one sourced picture' },
+  { href: '/security', scene: 'wires', name: 'Security', text: 'The questions to settle before any data moves' },
+  { href: '/docs', scene: 'drafting', name: 'How an engagement runs', text: 'Phase by phase, with what you receive' },
 ]
 
 /** Three parts that pass work around: software to model, model to person, person back to software. */
@@ -47,7 +47,7 @@ function Loop() {
 export default function GovernmentDataPage() {
   return (
     <Page>
-      <Hero scene="government" status="direction" title="Public data, made ready to use" text="We’re developing tools that help agencies label, sort and test the data their AI depends on." action="Talk to us" href={contact} />
+      <Hero scene="archive" status="direction" title="Public data, made ready to use" text="We’re developing tools that help agencies label, sort and test the data their AI depends on." action="Talk to us" href={contact} />
       <Block titled="overview">
         <Head id="overview" label="What we’re building" title="Three jobs, one place" text="Pictures, video, maps and documents, handled the same careful way." />
         <Features items={[
@@ -81,7 +81,7 @@ export default function GovernmentDataPage() {
           ))}
         </CardRow>
       </section>
-      <Band scene="skyline" title="What does your agency need to see sooner?" text="Where data is kept and who may use it is agreed in each engagement." action="Talk to us" href={contact} />
+      <Band scene="capitol" title="What does your agency need to see sooner?" text="Where data is kept and who may use it is agreed in each engagement." action="Talk to us" href={contact} />
     </Page>
   )
 }

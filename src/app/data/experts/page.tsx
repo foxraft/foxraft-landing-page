@@ -28,7 +28,7 @@ const marks = ['1101101110', '1101001100']
 export default function ExpertsPage() {
   return (
     <Page>
-      <Hero scene="lab" status="direction" title="Some answers need someone who knows" text="We’re working out how specialists can teach and test AI in their own field. The network is still ahead of us." action="Talk to us" href={contact} />
+      <Hero scene="pipette" status="direction" title="Some answers need someone who knows" text="We’re working out how specialists can teach and test AI in their own field. The network is still ahead of us." action="Talk to us" href={contact} />
       <Block titled="choose">
         <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.5fr]">
           <Head id="choose" left title="How we’d choose, and check" className="[&_h2]:text-title" />
@@ -64,13 +64,13 @@ export default function ExpertsPage() {
             <span className="flex items-end justify-between gap-4"><span className="max-w-[16em] text-title">Curious how research work will look here?</span>{arrow}</span>
           </Link>
           <Link href="/data/environments" className={`${tile} min-h-80 bg-paper !p-3 lg:col-span-2 lg:row-span-2`}>
-            <span className="relative block min-h-48 grow overflow-hidden rounded-lg"><Picture scene="skyline" className="absolute inset-0 size-full transition-transform duration-700 ease-out group-hover:scale-[1.03]" /></span>
+            <span className="relative block min-h-48 grow overflow-hidden rounded-lg"><Picture scene="loom" className="absolute inset-0 size-full transition-transform duration-700 ease-out group-hover:scale-[1.03]" /></span>
             <span className="flex items-end justify-between gap-4 p-3 pt-5"><span className="text-sub font-medium">Practice offices for agents</span>{arrow}</span>
           </Link>
           {[['/data/off-the-shelf', 'Datasets we plan to offer'], ['/evaluation/model-developers', 'Tests for people who build models']].map(([href, name]) => <Link key={href} href={href!} className={`${tile} min-h-44 bg-paper`}>{arrow}<span className="text-sub font-medium">{name}</span></Link>)}
         </div>
       </Block>
-      <Band scene="servers" title="Which question does your model keep getting wrong?" text="Tell us the field. We’ll talk about who would know the answer, and how to check it." action="Talk to us" href={contact} />
+      <Band scene="library" title="Which question does your model keep getting wrong?" text="Tell us the field. We’ll talk about who would know the answer, and how to check it." action="Talk to us" href={contact} />
     </Page>
   )
 }

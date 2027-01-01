@@ -28,7 +28,7 @@ export function Footer() {
         {/* The right side stays free for the button that goes back to the top. */}
         <div className="mt-14 flex flex-wrap justify-between gap-x-12 gap-y-3 border-t border-seam pr-16 pt-6 text-sm text-ash lg:mt-20">
           <p>© {new Date().getFullYear()} {site.name}{contactEmail && <> · <a href={`mailto:${contactEmail}`} className="underline underline-offset-4">{contactEmail}</a></>}</p>
-          <p className="max-w-[88ch]">Foxraft is an early-stage company. Much of what this site describes is in development. Examples, screens and figures are samples made up to show how it would work. Some of the film and pictures are made with AI.</p>
+          <p className="max-w-[88ch]">Foxraft is an early-stage company. Much of what this site describes is in development. Examples, screens and figures are samples made up to show how it would work. The homepage film and some of the pictures around it are made with AI.</p>
         </div>
       </div>
     </footer>
