@@ -2,14 +2,15 @@
 
 import clsx from 'clsx'
 import Link from 'next/link'
-import { useEffect, useRef, type KeyboardEvent, type MouseEvent } from 'react'
-import { Picture } from '@/components/kit/picture'
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
+import { MenuPicture } from './menu-picture'
 import type { MenuItem } from '@/data/menu'
 
-/** The menu on wide screens. Each label opens a panel under the bar, on hover or on click, and the other labels step back while it's open. */
+/** The menu on wide screens. Each label opens a panel under the bar, on hover or on click, and the other labels step back while it's open. Pointing at a link shows that page's picture. */
 export function MainNav({ menu, shown, onShow, isActive }: { menu: MenuItem[]; shown: string | null; onShow: (next: string | null) => void; isActive: (item: MenuItem) => boolean }) {
   const nav = useRef<HTMLElement>(null)
   const hovering = useRef(false)
+  const [pointed, setPointed] = useState<string | null>(null)
   // Opening and closing both wait a moment, so the pointer can cross other labels on its way to a panel.
   const waiting = useRef<ReturnType<typeof setTimeout>>(undefined)
   const turnTo = (label: string | null) => {
@@ -54,7 +55,14 @@ export function MainNav({ menu, shown, onShow, isActive }: { menu: MenuItem[]; s
         {menu.map((item, index) => {
           const open = shown === item.label
           return (
-            <li key={item.label} onPointerEnter={(event) => event.pointerType === 'mouse' && soon(item.label, shown ? 90 : 60)}>
+            <li
+              key={item.label}
+              onPointerEnter={(event) => {
+                if (event.pointerType !== 'mouse') return
+                setPointed(null)
+                soon(item.label, shown ? 90 : 60)
+              }}
+            >
               <button
                 type="button"
                 aria-expanded={open}
@@ -70,20 +78,11 @@ export function MainNav({ menu, shown, onShow, isActive }: { menu: MenuItem[]; s
                     {item.groups.map((group, i) => (
                       <div key={group.title ?? i}>
                         {group.title ? <p className="mb-2 text-sm text-soft">{group.title}</p> : null}
-                        <ul>{group.links.map((link) => <li key={link.href}><Link href={link.href} className="flex min-h-9 items-center whitespace-nowrap text-[1.0625rem] decoration-fox decoration-2 underline-offset-[6px] hover:underline pointer-coarse:min-h-11">{link.label}</Link></li>)}</ul>
+                        <ul>{group.links.map((link) => <li key={link.href}><Link href={link.href} onPointerEnter={() => setPointed(link.href)} onFocus={() => setPointed(link.href)} className="flex min-h-9 items-center whitespace-nowrap text-[1.0625rem] decoration-fox decoration-2 underline-offset-[6px] hover:underline pointer-coarse:min-h-11">{link.label}</Link></li>)}</ul>
                       </div>
                     ))}
                   </div>
-                  <ul className={clsx('col-span-6 grid gap-3', item.cards.length > 1 && 'grid-cols-2')}>
-                    {item.cards.map((card) => (
-                      <li key={card.href}>
-                        <Link href={card.href} tabIndex={card.label ? undefined : -1} aria-hidden={card.label ? undefined : true} className={clsx('group/card block h-full', card.label && 'rounded-xl bg-paper p-3')}>
-                          <span className={clsx('relative block overflow-hidden', card.label ? 'aspect-[16/9] rounded-lg' : 'h-full min-h-60 rounded-xl')}><Picture scene={card.scene} className="absolute inset-0 size-full transition-transform duration-700 ease-out group-hover/card:scale-[1.03]" /></span>
-                          {card.label && <span className="mt-3 block text-[0.9375rem] font-medium">{card.label}</span>}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+                  <MenuPicture links={item.groups.flatMap(({ links }) => links)} pointed={pointed} open={open} />
                 </div>
               </div>
             </li>
